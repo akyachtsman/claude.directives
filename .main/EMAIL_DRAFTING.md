@@ -44,6 +44,9 @@ EVERY ONE PERSONALLY.** The rule: [GUARDRAILS.md](GUARDRAILS.md) section 3.
 
 ## 5. Content
 
+- **The minimum.** A draft gives the receiver only what they need to act or answer. No background,
+  history, reasoning or detail beyond that; the rest goes to the user in the thread.
+- **The fewest attachments.** Attach only the files the receiver asked for or cannot act without.
 - Keep the correct sender, recipients, cc, subject, dates, amounts, links and attachments.
 - A reply to someone who answered our question opens with a short thank-you in its own sentence.
 - Never add a third party to a routine email. Never mix unrelated matters in one email.

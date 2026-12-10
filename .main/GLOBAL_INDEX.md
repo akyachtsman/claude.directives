@@ -57,7 +57,9 @@ Only a code project reads these.
 
 | Work | Read |
 | --- | --- |
+| Writing code: stack, safety, evidence, stops, before a push | [CODE_RULES.md](CODE_RULES.md) |
 | Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
+| Review rounds and when they end | [REVIEW_ROUNDS.md](REVIEW_ROUNDS.md) |
 | Two things at the same moment | [SAME_MOMENT_CONFLICTS.md](SAME_MOMENT_CONFLICTS.md) |
 | Git, branches, pull requests and merges | [git.md](../directives/git.md) |
 | Screens, words, icons and components | [design.md](../directives/design.md) |

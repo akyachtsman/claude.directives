@@ -57,6 +57,8 @@ Only a code project reads these.
 
 | Work | Read |
 | --- | --- |
+| Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
+| Two things at the same moment | [SAME_MOMENT_CONFLICTS.md](SAME_MOMENT_CONFLICTS.md) |
 | Git, branches, pull requests and merges | [git.md](../directives/git.md) |
 | Screens, words, icons and components | [design.md](../directives/design.md) |
 | Tests and test runs | [test.md](../directives/test.md) |

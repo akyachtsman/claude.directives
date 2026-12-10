@@ -9,7 +9,7 @@ Drive, plus the sign-ins. Every script named here is in chat.workspaces, under t
 | --- | --- | --- | --- |
 | Claude browser ("Penguin") and `claude remote-control` | `.main/tools/claude-browser-up.sh` | `~/claude-browser/up.sh`, timer `claude-browser.timer` | [PENGUIN_BROWSER.md](../PENGUIN_BROWSER.md), chat.workspaces `.main/tools/README.md` |
 | What Claude Code on Penguin is told and what its permission check trusts | `.main/tools/penguin-claude-config.sh` | `~/claude-browser/CLAUDE.md`, the `autoMode` section of `~/.claude/settings.json` | [PENGUIN_BROWSER.md](../PENGUIN_BROWSER.md), chat.workspaces `.main/tools/README.md` |
-| DoorDash job (Avanti adjustments, daily 8 PM PT) | `.main/projects/business/doordash-job/doordash-watch.mjs`, `.main/projects/business/doordash-job/doordash-watch-install.sh` | `~/claude-jobs/doordash-watch.mjs`, timer `doordash-watch.timer` | chat.workspaces `.main/projects/business/DOORDASH.md`, [doordash-job/README.md](../projects/business/doordash-job/README.md) |
+| DoorDash job (Avanti adjustments, daily 8 PM PT) | `.main/projects/business/doordash-job/doordash-watch.mjs`, `.main/projects/business/doordash-job/doordash-watch-install.sh` | `~/claude-jobs/doordash-watch.mjs`, timer `doordash-watch.timer` | chat.workspaces `.main/projects/business/DOORDASH.md`, chat.workspaces `.main/projects/business/doordash-job/README.md` |
 | Billing-site PDF downloads into `___TODO` | `.main/tools/chromebook-download-prefs.sh` | a setting in the Claude Chrome profile | [PENGUIN_BROWSER.md](../PENGUIN_BROWSER.md) |
 
 The Google Apps Scripts (Assistant Monitor, Email log, attachment drop) run in the user's Google

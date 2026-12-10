@@ -68,7 +68,9 @@ Home: [DRIVE_RULES.md](DRIVE_RULES.md).
 ## 5. **DATABASES**
 
 1. **WORK ONLY IN THE DATABASE OF THE SESSION'S OWN PROJECT.** A login that reaches another
-   project's database is not permission to touch it: never read, write or query it.
+   project's database is not permission to touch it: never read, write or query it, except for
+   read-only queries of a database the project's entry file names for reading on the user's own
+   decision.
 2. **BEFORE THE FIRST DATABASE CALL OF A SESSION, MEASURE WHAT THE LOGIN REACHES.** Report anything
    wider than the project's entry file records.
 3. **THE PROJECT THAT OWNS A DATABASE FOLLOWS THE WRITE RULE IN ITS ENTRY FILE. EVERY OTHER SESSION

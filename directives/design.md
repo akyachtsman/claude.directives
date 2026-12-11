@@ -1,130 +1,84 @@
 # Design Standard
 
-This is the exported design directive for all projects. Import it via:
-https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/design.md
-
-**There is one house style, and it binds every project** (owner rulings,
-2026-10-19). It was built and proven in the RSO project, and it replaces the
-2026-10-16 ruling that each project owned its own look and patterns:
-- *"RSO's style is the house style for all projects."*
-- *"Use familiar, universal controls and icons; never invent a custom design.
-  The same act gets the same word, icon, place and confirmation everywhere.
-  A case the standard does not cover gets asked, then added to the standard."*
-
-The standard groups every kind of thing a person sees or presses and gives each
-group ONE way of working, taken from conventions people already know from the
-apps they use every day (Gmail, Google Drive, iOS, Windows, Material, Apple's
-Human Interface Guidelines). Every screen of every project follows it.
-
-How to use it:
-- **Building or changing a screen:** find the group below and do exactly what it
-  says, with the shared component it names (→ *Tokens & components*). Never
-  write a second one beside it.
-- **A group does not fit what you are building:** do not invent a pattern. Ask
-  the owner in product terms, record the answer as an owner ruling in the
-  project's `CLAUDE.md`, and tell the owner it belongs here, so the next project
-  gets it too. This file grows by those answers.
-- **A project ruling and this file disagree:** the project's ruling wins in that
-  project; say so to the owner so this file can be corrected or the ruling
-  recorded here as an exception.
-- **Known gaps:** a project that does not yet meet the standard lists where it
-  breaks it in its own `DESIGN-GAPS.md` at the repo root, one line per screen
-  and group, each with the file it lives in. That list is the project's, never
-  this file's. A change that touches a listed screen brings it up to the
-  standard, or says in the PR why not, and deletes the line it fixes.
+**One house style binds every project** (owner rulings, 2026-10-19): familiar,
+universal controls and icons; never a custom design. The same act gets the same
+word, icon, place and confirmation everywhere. Each group below gives ONE way,
+from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
+- **Building a screen:** do what its group says, with the shared component it
+  names (→ *Tokens & components*). Never a second one beside it.
+- **No group fits:** never invent. Ask the owner in product terms, record the
+  answer as a ruling in the project's `CLAUDE.md`, and send it here as an issue so
+  it joins the standard.
+- **A project ruling disagrees:** it wins in that project; tell the owner so this
+  file is corrected or the exception recorded here.
+- **Known gaps:** the project's own `DESIGN-GAPS.md` at the repo root, one line
+  per screen and group with its file. A change touching a listed screen fixes it
+  and deletes the line it fixes, or says in the PR why not and keeps the line.
 
 ## Establishing your project's look
-Every project starts from the house look: `templates/styles/tokens.css`,
-`templates/styles/components.css` and the shared page script
-`templates/styles/components.js`, which `/new-repo` copies into `styles/`.
-`/design-intake` (`/kickoff` calls it) adopts them, builds one approved
-**reference page** from them, and the remaining pages are built against that
-contract so every page matches page one.
-
-**A project that already exists** moves to the house style once, by owner
-ruling (2026-10-19), with `/design-intake`'s step 1c, *Move an existing project* (#470),
-never at refresh time. Three steps, each its own change:
-1. **Make room, with no visible change.** Every class the project's own
-   stylesheets define under a house name (`.btn`, `.card`, `.input`, …) is
-   renamed `legacy-<name>` in its CSS, HTML and JS, so the old screens keep
-   their exact look. The house `components.css` goes in at
-   `styles/components.css`, verbatim, loaded before the project's own
-   stylesheets, with the shared page script beside it at `styles/components.js`,
-   loaded by each screen as it moves; `styles/tokens.css` declares every house token name; every
-   screen not yet on the house components gets its lines in `DESIGN-GAPS.md`;
-   and the project is marked as on the house style (→ *Tokens & components*).
-   Screenshots of every screen before and after are the proof.
-2. **Move the screens**, one or a few per change: each takes the house
-   components and the patterns below, drops its `legacy-` classes, and deletes
-   its `DESIGN-GAPS.md` lines.
-3. **Finish:** once no `legacy-` class is used, the legacy stylesheet goes, and
-   so does the emptied `DESIGN-GAPS.md`.
-
-Renaming the old classes is what keeps the two sets apart. Swapping the
-stylesheets broke every screen not yet rebuilt, and loading the old files beside
-the house ones let the house rules win every shared name (#469 review).
-
-A project changes its **palette or fonts** (tokens only) only by owner ruling,
-for example a client's brand colour. `/design-intake` then imports that look
-from an image or screenshot (default, read by the `frontend-design` skill),
-Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP (owner
-ruling, 2026-10-12). The components, words, icons and patterns below never
-change with the palette. A project offering several themes (a per-customer
-accent) keeps every theme's tokens complete and still follows every group.
-Generator setup: `docs/guides/design-tooling.md`.
+- New project: `/new-repo` copies `templates/styles/` (`tokens.css`,
+  `components.css`, `components.js`) into `styles/`; `/design-intake` (`/kickoff`
+  calls it) builds one approved **reference page**; every other page matches it.
+- **An existing project** moves once, by owner ruling (2026-10-19), with
+  `/design-intake` step 1c, *Move an existing project* (#470), never at refresh.
+  Three changes:
+  1. **Make room, no visible change:** rename every own class under a house name
+     (`.btn`, `.card`, `.input`, …) to `legacy-<name>` in CSS, HTML and JS; add
+     the house `styles/components.css` verbatim, loaded before the project's
+     sheets, and `styles/components.js` beside it (loaded by each screen as it
+     moves); `styles/tokens.css` declares every house token name; list every
+     unmoved screen in `DESIGN-GAPS.md`; mark the project (→ *Tokens &
+     components*). Proof: before/after screenshots of every screen.
+  2. **Move the screens**, one or a few per change: house components and
+     patterns, `legacy-` classes dropped, `DESIGN-GAPS.md` lines deleted.
+  3. **Finish:** no `legacy-` class left: delete the legacy stylesheet and the
+     empty `DESIGN-GAPS.md`.
+- **Palette or fonts** (tokens only) change only by owner ruling. `/design-intake`
+  imports the look from an image or screenshot (default, `frontend-design`
+  skill), Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP
+  (owner ruling, 2026-10-12). Components, words, icons and patterns never change
+  with the palette. Several themes: each theme's tokens complete. Setup:
+  `docs/guides/design-tooling.md`.
 
 ## Tokens & components (the consistency contract)
-Two committed files are the single source of truth for a project's look:
-- **`styles/tokens.css`**: brand primitives as CSS custom properties
-  (`--color-*`, `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`). Every rule
-  uses `var(--…)`, never a hardcoded value. A token means what its name says: a
-  token named green is green.
-  The house font is Inter where a project loads it; otherwise `--font-sans`
-  falls back to the platform's own UI font, by design. The shared files load no
-  outside font, because an outside request breaks offline use and sandboxed
-  test runs.
-- **`styles/components.css`**: the standard's components, built once and used
-  on every page: the page base (canvas, text, font, headings, links), the
-  action link (`.link-action`, for Back, Clear filters and any link standing on
-  its own), buttons
-  (`.btn` plus `.btn-primary`, `.btn-secondary`, `.btn-danger`, `.btn-delete`),
-  card with its opening title (`.card-open`) and corner actions, the Add card,
-  a table that scrolls inside its own box (its sortable headers' `.th-sort` button, its rows' `.row-open` and `.row-actions`),
-  field and label, checkbox, status pill and tag, empty state, dialog shell,
-  Archived (N) pop-over, the ⋮ menu, the type-ahead list (`.list-pop`), upload box, inline message, toast, segmented control,
-  section header, search box and toolbar (`.search`, `.toolbar`, `.toolbar-add`), and the
-  page's content box (`.page`).
-
-A screen never adds its own button, card, pill or dialog class; a size or layout
-need is a modifier on the shared one. **Never edit `styles/components.css` or
-`styles/components.js`:** they are the house files, kept current by
-`/refresh-repo`. A project's own modifiers and layout live in its own stylesheet
-(`styles/project.css`, say), loaded after it, and its page code in its own script.
-
-**The marker.** `.claude/directive-sync.json` → `"house_style": true` says this
-project's files are the house's: `components.css` and `components.js` verbatim,
-and `tokens.css` declaring every house token name, with the project's values. `/new-repo`,
-`/design-intake` and the move above write it. On a marked project
-`/refresh-repo` keeps them current (components and script exactly, tokens by
-name) and requires each, and the contrast guardrail measures every house pair. An unmarked
-project's stylesheets are its own, and nothing compares them. Script behaviour that every page shares
-(the confirmation dialog, the archived pop-over, the ⋮ menu, the empty state, the inline
-message, the icon set, the table comparator, the segmented control's keys,
-the dialog's focus, the `aria-disabled` guard)
-lives in ONE shared script loaded by every page, never copied into a page:
-**`styles/components.js`**, plain JS with no build, loaded with
-`<script src="styles/components.js" defer>` and called as `House.*` from page
-code that runs on `DOMContentLoaded`. Its header lists what it does, by section.
-A screen that needs one of these behaviours calls it; it never writes its own.
-Every generator is told to **use this project's `tokens.css` and `components.css`**, never to invent a parallel
-system.
+- **`styles/tokens.css`:** brand primitives as custom properties (`--color-*`,
+  `--font-*`, `--space-*`, `--radius-*`, `--shadow-*`). Every rule uses `var(--…)`;
+  no hardcoded value. A token means what its name says. House font: Inter where
+  loaded, else `--font-sans` falls back to the platform UI font; the shared files
+  load no outside font.
+- **`styles/components.css`:** the page base (canvas, text, font, headings,
+  links), `.link-action` (Back, Clear filters, any standalone link), buttons
+  (`.btn`, `.btn-primary`, `.btn-secondary`, `.btn-danger`, `.btn-delete`), card
+  with `.card-open` and corner actions, the Add card, a self-scrolling table
+  (`.th-sort`, `.row-open`, `.row-actions`), field and label, checkbox, status
+  pill and tag, empty state, dialog shell, Archived (N) pop-over, ⋮ menu,
+  type-ahead list (`.list-pop`), upload box, inline message, toast, segmented
+  control, section header, search box and toolbar (`.search`, `.toolbar`,
+  `.toolbar-add`), page box (`.page`).
+- A screen never adds its own button, card, pill or dialog class; a size or
+  layout need is a modifier on the shared one, in the project's own stylesheet
+  (e.g. `styles/project.css`) loaded after it; page code in its own script.
+- **Never edit `styles/components.css` or `styles/components.js`:** house files,
+  kept current by `/refresh-repo`.
+- **The marker:** `.claude/directive-sync.json` → `"house_style": true` = the
+  components and script verbatim, `tokens.css` declaring every house token name
+  with the project's values. `/new-repo`, `/design-intake` and the move write it.
+  Marked: `/refresh-repo` keeps them current (exact; tokens by name) and the
+  contrast guardrail measures every house pair. Unmarked: nothing compares them.
+- **`styles/components.js`**, ONE shared script, plain JS, no build, loaded with
+  `<script src="styles/components.js" defer>`, called as `House.*` from code on
+  `DOMContentLoaded`: confirmation dialog, archived pop-over, ⋮ menu, empty state,
+  inline message, icon set, table comparator, segmented-control keys, dialog
+  focus, `aria-disabled` guard; its header lists them by section. A screen calls
+  it; never writes its own.
+- Every generator uses this project's `tokens.css` and `components.css`; never a
+  parallel system.
 
 ## Stack
-Plain HTML, CSS and vanilla JS on GitHub Pages, no build by default. This is set
-by `global.md` → *Hosting & Deployment* (owner ruling, 2026-08-21; build rule
-2026-10-06), which owns it. Tokens and components are plain CSS; a utility
-library such as Tailwind needs the CI-build opt-in, and replacing `tokens.css`
-and `components.css` with one is a further owner decision.
+Plain HTML, CSS, vanilla JS on GitHub Pages, no build by default; owned by
+`global.md` → *Hosting & Deployment*. A utility library (Tailwind) needs the
+CI-build opt-in; replacing `tokens.css`/`components.css` with one is a further
+owner decision.
 
 ## 1. Principles
 1. **Familiar over clever.** Use the control and icon a person already
@@ -317,10 +271,8 @@ Every screen uses this for anything a person can put away and get back.
   typed text, or nothing on Cancel; and a notice with one **Close** button.
   Disable the control that asked while the question is open, and re-check
   anything that may have changed once the answer comes back.
-- **No native `confirm()`, `alert()` or `prompt()` anywhere:** they look
-  different on every browser, cannot be styled, and break the person's place on
-  a phone. Every project's QA fails one (the native-dialog guard,
-  `docs/standards/cicd-setup.md` → *Step 2*).
+- **No native `confirm()`, `alert()` or `prompt()` anywhere.** Every project's QA fails one (the
+  native-dialog guard, `docs/standards/cicd-setup.md` → *Step 2*).
 - Ask only when the act loses something or is hard to reverse (archive, delete,
   revoke, send to everyone, lock down). Never confirm Restore, Save or Cancel.
 - The title is a question naming the act and the thing: "Archive Walk-in
@@ -508,12 +460,10 @@ colour across the whole product, each from its own token pair in `tokens.css`:
   undo.
 
 ## Script loading
-**Inline scripts run after their DOM.** An inline `<script>` that binds event
-listeners goes at the very end of `<body>`, or wraps its bindings in a
-`DOMContentLoaded` handler (with a `document.readyState` fast-path). Binding to
-a not-yet-parsed element throws and silently kills every handler after it,
-while the page still looks rendered. (`test.md`'s console-error gate catches
-this.)
+An inline `<script>` that binds listeners goes at the end of `<body>`, or wraps
+its bindings in `DOMContentLoaded` (with a `document.readyState` fast-path).
+Binding to an unparsed element kills every later handler silently (`test.md`'s
+console-error gate catches it).
 
 ## Cross-platform & responsive
 Every UI works on desktop, tablet and phone. Design responsive-first:
@@ -530,43 +480,32 @@ Every UI works on desktop, tablet and phone. Design responsive-first:
   on focus).
 
 ### iPhone and iPad (owner ruling, 2026-10-25)
-*"Make sure all the designs, all the projects are iPhone compatible."* Every
-browser on an iPhone or iPad is Safari's engine, WebKit, and a screen that works
-on a laptop can still fail there. The ruling came from a type-ahead list in a
-composer that was cut off and could not be scrolled by finger. So:
+Every design works on iPhone and iPad (WebKit, whatever the browser):
 - **Lists that pop up scroll by finger and fit the screen.** Every pop-over,
-  ⋮ menu, type-ahead list and dialog fits the part of the screen that is
-  showing, and a list longer than that scrolls inside itself by finger. The
-  house components do this: pop-overs are `position: fixed` (no card, sheet or
-  dialog with `overflow: hidden` can cut them off) and placed by the shared fit;
-  their lists and the dialog body scroll with `overscroll-behavior: contain`, so
-  a swipe at the end of a list never moves the page behind it.
+  ⋮ menu, type-ahead list and dialog fits the visible screen; a longer list
+  scrolls inside itself. House: pop-overs `position: fixed`, placed by the shared
+  fit; lists and dialog body `overscroll-behavior: contain`.
 - **Picking from a fixed list is a native `<select>`**: on a phone it opens the
   phone's own picker, which always fits and scrolls. Choices that filter as you
   type (a /command, an @mention, an autocomplete) use the house type-ahead list
   (`.list-pop`, section 16), never a list a screen builds itself.
 - **Heights tied to the screen use `dvh`**, after a `vh` fallback (`max-height:
-  88vh; max-height: 88dvh`). On an iPhone, `vh` measures the screen with the
-  address bar hidden, so a box sized in `vh` alone runs under the bar.
+  88vh; max-height: 88dvh`).
 - **The on-screen keyboard shrinks the screen; the layout does not move.** A
   pop-over opened from a field is placed inside `window.visualViewport`, the
   part not under the keyboard, and is placed again when it changes.
 - **Never lock scrolling by cancelling `touchmove`**, and never set
-  `touch-action: none` on anything that scrolls: both stop a finger while a
-  mouse wheel still works, so the bug passes on a laptop. The house stops the
-  page scrolling behind an open dialog with CSS (`overflow: hidden` on the page
-  while one is open).
+  `touch-action: none` on anything that scrolls. Behind an open dialog the house
+  uses `overflow: hidden` on the page.
 - **Clear of the notch and the home bar.** Anything fixed to an edge (a toast,
   a bottom bar) adds `env(safe-area-inset-*)`, which the house toast and
   `.page` already do; a page opts in to the full screen with `viewport-fit=cover`.
-- **Never stop zooming.** The viewport meta is `width=device-width,
-  initial-scale=1` (plus `viewport-fit=cover` where wanted), never
-  `maximum-scale=1` or `user-scalable=no`; the 16px input font is what stops the
-  zoom on focus.
-- **Proof:** the UI kit's `iphone` project runs every scenario in WebKit at an
-  iPhone's size, and its DISMISS scenario checks every overlay it opens fits and
-  scrolls (`test.md` → *UI coverage gates*). An overlay opened by typing gets
-  the same check from the project's own scenario.
+- **Never stop zooming.** Viewport meta `width=device-width, initial-scale=1`
+  (plus `viewport-fit=cover` where wanted), never `maximum-scale=1` or
+  `user-scalable=no`; the 16px input font stops zoom on focus.
+- **Proof:** the UI kit's `iphone` project runs every scenario in WebKit at iPhone
+  size; DISMISS checks every overlay fits and scrolls (`test.md` → *UI coverage
+  gates*); an overlay opened by typing gets it from the project's own scenario.
 
 ## Accessibility
 Non-negotiable, whatever the palette:
@@ -581,19 +520,17 @@ Non-negotiable, whatever the palette:
   `:focus-visible`.
 - Honor `prefers-reduced-motion`.
 - Status is never conveyed by colour alone.
-- Use `textContent` for DOM text from any backend or user input, never
-  `innerHTML` (per `global.md`). And never HTML-escape what goes into
-  `textContent`, a `title`, a field's value or a dialog: it is shown as given,
-  so the person reads `&amp;`. Escape only for `innerHTML`; every project's QA
-  fails the other (the escape-sink guard).
+- `textContent` for DOM text from any backend or user input, never `innerHTML`
+  (`global.md`). Never HTML-escape what goes into `textContent`, a `title`, a
+  field's value or a dialog; escape only for `innerHTML`. QA fails the other (the
+  escape-sink guard).
 
-The per-project contrast guardrail (`templates/scripts/check-contrast.js`,
-installed as `.github/scripts/check-contrast.js` for local runs such as `/design-intake`'s,
-with `.github/scripts/package.json` beside it, and run in CI against `styles/tokens.css`) is **a floor, not a coverage report**: it measures
-a hand-written list of token pairs, so a token used in a different role passes
-while rendering wrong. Every other text pair the house components draw is
-checked by hand at 4.5:1 whenever one of its tokens changes. This is the full
-list, from reading `components.css`:
+The contrast guardrail (`templates/scripts/check-contrast.js`, installed as
+`.github/scripts/check-contrast.js` with `.github/scripts/package.json` for
+local runs such as `/design-intake`'s, run in CI against `styles/tokens.css`) is
+**a floor, not a coverage report**: it measures a fixed pair list, so a token in
+another role passes while rendering wrong. Every other text pair the house draws
+is checked by hand at 4.5:1 whenever one of its tokens changes; the full list:
 - each status colour on its own `-bg` (section 14): the pills, the banner, the
   selected tab and a hovered Danger button;
 - `--color-success` on `--color-surface` and `--color-bg`: the inline success
@@ -608,30 +545,26 @@ list, from reading `components.css`:
   24px: links, Back, the Add card and a sort header. The guardrail holds
   accent/surface only to 3.0 and does not measure accent/bg;
 
-The control edge, `--color-border-input` on `--color-surface` and `--color-bg`
-at 3:1 (above), is the guardrail's: required on a marked project (the marker
-is under *Tokens & components*), measured wherever the token is declared, and left out only where it is
-not, which is a project still on the older starter `tokens.css` (#470).
-
-A change to `components.css` that draws a new pair adds it to this list in the
-same change. Read the guardrail's pair list against your own token roles. A themed project gives **each theme its own complete
-tokens file** and lists every one. Its limits and every file shape it refuses:
-`docs/standards/contrast-guardrail.md`.
+- The control edge (`--color-border-input` on `--color-surface` and `--color-bg`,
+  3:1) is the guardrail's: required on a marked project (→ *Tokens &
+  components*), skipped only where the token is undeclared (older starter
+  `tokens.css`, #470).
+- A `components.css` change drawing a new pair adds it here in the same change.
+- Read the guardrail's pairs against your token roles. A themed project gives
+  each theme its own complete tokens file and lists every one. Limits and refused
+  shapes: `docs/standards/contrast-guardrail.md`.
 
 ## Motion
 Short, calm transitions (≈0.15s ease). No bounce, spin, flash or heavy
 keyframes. Always honor `prefers-reduced-motion`.
 
 ## Charts & data display (owner ruling, 2026-09-24)
-Use the native **`dataviz`** skill (built in, nothing to install) for chart type,
-palettes, legends, axes and tooltips. Swap its placeholder palette for this
-project's `--color-*` tokens, keeping section 14's colour meanings. The
-accessibility rules above apply to series colours and legends too.
+Use the native **`dataviz`** skill for chart type, palettes, legends, axes and
+tooltips, with this project's `--color-*` tokens in place of its placeholder
+palette and section 14's colour meanings. *Accessibility* applies to series and legends.
 
 ## Diagrams & connectors (owner ruling, 2026-09-24)
-For any node-and-edge surface, **every connector stays individually traceable to
-exactly one source→target pair**, at any zoom. The native `artifact-diagramming`
-skill owns the rest (when a diagram earns its place, routing, legibility in both
-themes); read it before drawing one. Verify from the edge geometry, not by eye:
-no two edges from different sources overlap collinearly, and no edge crosses a
-node.
+Any node-and-edge surface: **every connector stays individually traceable to exactly one
+source→target pair**, at any zoom. The native `artifact-diagramming` skill owns
+the rest; read it first. Verify from edge geometry: no collinear overlap between
+edges of different sources, no edge through a node.

@@ -29,7 +29,7 @@ replacement. Record every native evaluated and declined in `EXPORTS.json` →
 - Retire a rule once Claude ships it natively (the upkeep mandate above).
 - Once the consolidation ends, only this repo's own sessions change the shared directives; projects send requests as issues (`directives/global.md` → *Projects and claude.directives Talk in Issues*).
 
-**`docs/standards/inboxes.md` is chat.GIT's file (owner ruling, 2026-11-12).** Neither side gets access to the other's repo: keep it word for word, change it only with text chat.GIT sends, and if this repo's checks need a change, ask chat.GIT first (its *Upkeep of this file*).
+**`docs/standards/inboxes.md` is a pointer to the issue channel (owner ruling, 2026-12-11).** The Drive mailboxes it described are retired.
 
 ## Layout
 | Path | Role |

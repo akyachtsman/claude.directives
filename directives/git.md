@@ -83,12 +83,12 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   Don't fix it locally (breaks the `/refresh-repo` copy): answer the thread with
   the traced path (the file, its upstream source, the PR's diff not touching it),
   send the finding to claude.directives as an issue, hold the PR until the owner
-  releases it in a PR comment or the upstream fix lands. The release is the
-  owner's, never the session's.
+  releases it in a PR comment or the upstream fix lands and the project takes
+  it. The release is the owner's, never the session's.
 - The checks:
   - **A Codex response naming the current head:** a review, a comment naming the
-    commit, or an inline reply in a review thread (`pull_request_review_comment`). Absence is *pending*. A bare 👍
-    is not one (below).
+    commit, or an inline reply in a review thread (`pull_request_review_comment`).
+    Absence is *pending*. A bare 👍 is not one (below).
   - ⚠️ **The *Codex Review Summary* comment is a progress table, never a verdict.**
     **Running** = pending, however green CI is; a just-undrafted PR has no verdict
     yet. **Completed** = finished, not clean; it can also mean no verdict at all.

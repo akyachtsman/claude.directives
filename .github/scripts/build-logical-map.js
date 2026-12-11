@@ -441,7 +441,7 @@ const FLOW = [
   ['global.md', '/commit-chk', 'gov', 'verifies with'],
   ['global.md', 'hosting-mechanics.md', 'det', 'details in'],
   ['global.md', 'automations.md', 'det', 'details in'],
-  ['automations.md', 'inboxes.md', 'det', 'project mailboxes: details in', 'a', 'Project mailboxes'],
+  ['automations.md', 'inboxes.md', 'det', 'messages between projects: details in', 'a', 'Messages between projects'],
   ['global.md', 'pages-deploy.yml', 'gov', 'requires (Actions-source only)'],
   ['global.md', 'qa.yml', 'gov', 'requires'],
   ['global.md', 'qa-live.yml', 'gov', 'requires'],

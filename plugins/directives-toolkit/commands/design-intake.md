@@ -3,6 +3,9 @@ description: "Set up a project's look — adopt the house tokens.css + component
 phase: build
 benefits-from: [kickoff]
 ---
+
+In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+
 Set up this project's **design contract**. Run at kickoff (`/kickoff` calls
 this) or when the owner rules a re-theme. Per `design.md`: there is ONE house
 style for every project (owner rulings, 2026-10-19), so this command adopts it;

@@ -71,7 +71,7 @@ replacement. Record every native evaluated and declined in `EXPORTS.json` →
 | `scripts/` | Hosted helper scripts fetched by environments (`install-toolkit.sh` — the one-line env setup-script install, see `NEW-REPO-USER-INSTRUCTIONS.md` Step 0) |
 
 ## How it's imported downstream
-Projects import the five `directives/` files by raw URL; the URL list is `directives/global.md` → *Imported Directives* (plus `global.md`'s own).
+A project's `CLAUDE.md` names the shared index (`.main/GLOBAL_INDEX.md`) and lists the five `directives/` raw URLs it routes to; the list is `directives/global.md` → *Imported Directives* (plus `global.md`'s own). Layout: `.main/REPO_RULES.md` section 10.
 When you change an exported directive, edit the file under `directives/` — never
 relocate the export into this file.
 

@@ -6,8 +6,9 @@ model: inherit
 color: cyan
 ---
 
-Read `CLAUDE.md` first. Every project-specific value — URLs, IDs, paths,
-workflow names — comes from there; hardcode none of them here. Secrets are the
+Read `CLAUDE.md` first; in a project split per `.main/REPO_RULES.md` section 10,
+"`CLAUDE.md`" below means `.main/PROJECT.md` and `.main/TESTING.md`. Every
+project-specific value — URLs, IDs, paths, workflow names — comes from there; hardcode none of them here. Secrets are the
 exception: they come from the environment, never from a file in the repo.
 
 ## When to invoke
@@ -231,7 +232,7 @@ from `templates/ui-tests/tests/lib/auth.js` and the `renderWitness` fixture from
 requests `renderWitness` without CALLING it as its first statement records no
 witness and can only ever count as SCHEDULED (`test.md` → *UI coverage gates (blocking)*).
 
-If the table is missing from `CLAUDE.md`, stop and report that to the orchestrator in the Feedback Loop result (`Escalate: yes`, reason: the table is missing) — you cannot ask anyone mid-run, and project-specific scenarios are not guessed.
+If the table is missing from `CLAUDE.md` (`.main/TESTING.md` in a split project), stop and report that to the orchestrator in the Feedback Loop result (`Escalate: yes`, reason: the table is missing) — you cannot ask anyone mid-run, and project-specific scenarios are not guessed.
 
 ### Feedback Loop Protocol
 

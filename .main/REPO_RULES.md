@@ -117,7 +117,8 @@ rule stay as written.
 
 ## 8. Named exceptions
 
-- A project departs from a shared rule only by a line in its entry file, under the heading
+- A project departs from a shared rule only by a line in its project index (its entry file before
+  the section 10 split), under the heading
   "Exceptions", that names the shared rule, says what the project does instead, and rests on the
   user's own decision.
 - A guardrail takes no exception. A standing approval is recorded as [GUARDRAILS.md](GUARDRAILS.md)
@@ -132,3 +133,23 @@ rule stay as written.
 - Change the design whenever it makes the work easier, more logical and cleaner, without waiting
   to be asked, inside the session's own write scope and through the normal checks. No guardrail is
   lifted. Tell the user in one plain sentence.
+
+## 10. One layout in every repository
+
+Every project repository is laid out the same way:
+
+| File | Holds |
+| --- | --- |
+| `CLAUDE.md` | The entry only: read the shared [GLOBAL_INDEX.md](GLOBAL_INDEX.md), then the project's own `.main/GLOBAL_INDEX.md`; plus the directive URL list and its fallback, which `/env-chk` reads. Nothing else. |
+| `.main/GLOBAL_INDEX.md` | The project index: the files every session reads, a "Read before the work" table routing each kind of work to one file, and the project's "Exceptions" (section 8). |
+| `.main/PROJECT.md` | A code project, always read: scope, stack, live URL, required commands, accepted security residuals. |
+| `.main/RULINGS.md` | Always read, when the project has rulings: the user's standing rulings, the rule alone. |
+| `.main/<TOPIC>.md` | One subject each, read only when the index routes the work there. |
+
+- A session reads the two indexes and then only the files they route its work to. Never load
+  every file, or every directive, at start.
+- A file a session reads at every start stays under 8 KB; split it when it grows.
+- Shared text never repeats in a project file; the project file points to it.
+- In every rule and tool, "the project's `CLAUDE.md`" means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). A project not
+  split yet keeps its whole `CLAUDE.md` and reads it whole.
+- Templates: `templates/CLAUDE-template.md` and `templates/project/`.

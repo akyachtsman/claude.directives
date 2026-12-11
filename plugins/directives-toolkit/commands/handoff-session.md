@@ -2,6 +2,9 @@
 description: "Write a delta-only handoff for a fresh session."
 phase: reflect
 ---
+
+In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+
 Produce a session handoff as a **paste-ready chat message** — never write a
 handoff file (anything durable belongs in CLAUDE.md, not a sidecar that goes
 stale the moment the repo changes).

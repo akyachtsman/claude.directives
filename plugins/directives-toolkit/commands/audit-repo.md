@@ -2,6 +2,9 @@
 description: "Audit the repo for directive drift, code correctness, duplication, and structural soundness. Reports findings; changes nothing without approval."
 phase: review
 ---
+
+In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+
 Precondition note: this audits code against the directives as currently
 imported. If you suspect the rulebook itself is stale, run /env-chk first —
 self-audit does not verify upstream directive freshness.

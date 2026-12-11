@@ -83,6 +83,23 @@ Batch it: run the sequence once over a batch of finished tasks, not per task.
 ⛔ Nothing else writes the checkout while the agents read it; other work goes
 into an isolated worktree and lands after.
 
+## Agent workflow, reports and safety
+- Workflow: `claude/<name>` branch, draft PR on first push (`git.md` → *PR Lifecycle*);
+  a non-trivial feature runs `/sdd-loop` (`specify` → `plan` → `implement`) first;
+  the project's required commands (`.main/PROJECT.md`) all pass; QA agents per
+  *QA before merge*; ready once CI is green; merge per `git.md` → *Conditional Auto-Merge on Green*.
+- Reports go to `.agent-reports/`: `implementation-summary.md`, `test-report.md`,
+  `ui-test-report.md`, `playwright-results.json`, `screenshots/` (on failure, and
+  before/during/after at 1440×900 for every new interaction, *Layered UI*),
+  `code-review-report.md`, `test-coverage-report.md`, `security-review-report.md`,
+  `pr-readiness-report.md`.
+- Reviewer agents never edit code unless explicitly told to.
+- Test commands never need production credentials.
+- A check that cannot run locally: say why and name the closest substitute.
+- Destroying data and backend changes: `data.md` → *Reversible-by-Design Backend Changes*.
+- Scheduling allowlist: `.claude/settings.json` copied verbatim from
+  `templates/claude-settings.json`, never hand-edited (`global.md` → *Scheduling Tools Never Prompt*).
+
 ## Session start — required actions
 
 Execute these before any task work:

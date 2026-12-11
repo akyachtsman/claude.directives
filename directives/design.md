@@ -13,7 +13,7 @@ from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
   file is corrected or the exception recorded here.
 - **Known gaps:** the project's own `DESIGN-GAPS.md` at the repo root, one line
   per screen and group with its file. A change touching a listed screen fixes it
-  (or says why not in the PR) and deletes the line.
+  and deletes the line it fixes, or says in the PR why not and keeps the line.
 
 ## Establishing your project's look
 - New project: `/new-repo` copies `templates/styles/` (`tokens.css`,

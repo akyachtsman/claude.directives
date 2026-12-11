@@ -24,7 +24,8 @@ to read for each kind of work. Read a file only when the work needs it.
 | Trading | `claude.trading` | `CLAUDE.md` | A web app |
 | Property | `claude.prop` | `CLAUDE.md` | A web app |
 
-- The Desk Assistant, RSO, Insurance, Trading and Property are the code projects.
+- The Desk Assistant, RSO, Insurance, Trading and Property are the code projects, as is every
+  repository `/new-repo` bootstraps, listed here or not.
 - A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
   its named exceptions ([REPO_RULES.md](REPO_RULES.md)).
 - When the project cannot be identified, use the shared rules and ask only if routing matters.

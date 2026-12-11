@@ -2,6 +2,8 @@
 
 <!-- The project's `.main/GLOBAL_INDEX.md`. Read after the shared index. -->
 
+This is a code project: the shared index's "Code work" table applies in full.
+
 ## Every start
 
 1. [PROJECT.md](PROJECT.md).

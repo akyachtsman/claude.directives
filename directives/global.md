@@ -145,7 +145,8 @@ Between claude.directives and a project an issue replaces the paste (→ *Projec
 - In chat, inside a fenced code block; never a file to copy from.
 - Outer fence longer than the longest backtick run inside.
 - First line inside: `→ SEND TO: <session or repo>`. A format that opens by
-  naming its destination (`/handoff-session`'s `SESSION HANDOFF — <repo-name>`) counts.
+  naming its destination (`/handoff-session`'s `SESSION HANDOFF — <repo-name>`)
+  counts; its one-line empty form is exempt.
 - A deliverable that IS a file (to commit, run, open) stays a file.
 
 ## Progress Visibility (owner ruling, 2026-07-17)
@@ -166,7 +167,7 @@ ONE all-caps word alone on the last line, below the ask ledger:
 - **MERGED**: merged, deploy verified live, nothing running. Deploy still
   building or unverified is WORKING.
 - **QUESTION**: the owner must answer; the question sits directly above.
-- Precedence: QUESTION > MERGED > DONE.
+- Precedence: QUESTION > MERGED > DONE. A stop with no final word is a violation.
 - Above WORKING, one phrase names what runs: `Waiting for CI (PR #845) — 12m
   elapsed`, optionally `: PR #845 → merge → deploy-verify`; or "Merged" while
   the deploy builds. Say what you started or what blocks the rest.
@@ -213,7 +214,8 @@ For `/handoff-session` and any successor summary. Test each line before writing:
 
 ## A Knowing Deviation Is an Escalation (owner ruling, 2026-09-02)
 - Departing knowingly from a clear instruction (overruling, partial, deferred,
-  done differently): say so in bold at the top of the reply, as a question.
+  done differently): say so in bold at the top of the reply, as a question:
+  which part, why.
   The ledger tracks it; it is not where it is raised.
 - Test: could the owner miss it skimming? Then it was not raised.
 - A commit, PR body or design doc note is not raising it.
@@ -271,7 +273,8 @@ frequently"*.
 
 ### The moments that pay most
 Not exhaustive; a moment not listed is not exempt.
-- Work arrives (one request with independent sub-parts is the commonest miss).
+- Work arrives: scan before the first sub-part starts and before reporting
+  state (one request with independent sub-parts is the commonest miss).
 - Work is handed to an external system (PR, review, CI, deploy, migration):
   that handoff is the trigger.
 - A task finishes; mid-task when sub-parts appear; a turn ends.
@@ -314,6 +317,7 @@ Every Agent call names the cheapest model that can do the job:
 - **`fable` sparingly**, only when all hold: (1) very long, complicated work one
   agent must hold whole; (2) building or fixing code; (3) a cheaper tier would
   cost more in rework (best evidence: it already failed). Say why in one line.
+  Such a job is the one exception to small, tightly scoped tasks.
 - Unsure: cheaper for read-only, stronger for anything that writes.
 - Changes which model runs, never whether work fans out.
 - An agent's `model:` frontmatter is only a fallback; the call overrides it.
@@ -347,7 +351,8 @@ Fires when starting a thread, waking one, resuming an agent, and past about 250k
 - Two or more independent asks pending in a turn: decompose at once.
   1. Name each as a task with `depends:`.
   2. Spawn a background subagent for each that shares no files with in-flight
-     work and is investigation or authoring of about three or more calls.
+     work and is investigation or authoring of about three or more calls; tell
+     it exactly what to report.
   3. Inline only: cheaper-than-spawn items, commit/push/merge/deploy, database
      writes, anything needing the owner mid-flight.
 - A mid-turn ask gets one sentence and a slot: spawned, started, or parked with
@@ -378,10 +383,13 @@ Fires when starting a thread, waking one, resuming an agent, and past about 250k
      sized to the operation, re-armed until terminal.
      - Ask "could this run end with no wake?" over every outcome still
        possible; for in-flight CI the answer is yes (`docs/standards/session-mechanics.md` → *The in-flight test*).
+     - Where nothing wakes you, the check-in is the only observer; that is not
+       the polling `git.md` bans.
      - A check-in is a snapshot: verify any SHA, PR state or item in it before acting.
      - The six scheduling tools are pre-approved (→ *Scheduling Tools Never Prompt*).
        Deployment tools (`mcp__Supabase__deploy_edge_function` and any push to
-       a live backend) stay prompt-gated; batch deploys instead.
+       a live backend) stay prompt-gated (owner, 2026-07-12): never offer to
+       allow them; batch deploys instead.
      - An older repo without the current `permissions` block: at Session Start
        check the file exists; PR the template's whole block (`allow` + `ask`,
        both spellings) into it; it applies from the next session
@@ -425,7 +433,8 @@ Self-scheduling resumes work after CI; never schedule a wake for liveness alone
   for `/refresh-repo`. Going public removes them in the same change.
 - **`search_*` stays gated everywhere** (owner ruling, 2026-10-07): a search
   spans all of GitHub. Residual: https://github.com/akyachtsman/claude.directives/blob/main/docs/internal/accepted-residuals.md.
-- A project keeps every template entry; leaving one out is a deviation
+- A project keeps every template entry (`/refresh-repo` holds its stamp while
+  one is missing); leaving one out is a deviation
   (→ *A Knowing Deviation Is an Escalation*), recorded in `refresh_declined` once agreed.
 - Remote-server entries carry both spellings (`mcp__Claude_Code_Remote__*`,
   `mcp__claude-code-remote__*`); GitHub tools one.
@@ -453,8 +462,8 @@ Self-scheduling resumes work after CI; never schedule a wake for liveness alone
 - `scope-chk` fires before any cross-repo offer; `/env-chk` verifies at start.
 
 ## One Session, One Repo (owner ruling, 2026-08-18)
-- Work only in the repository the session was opened for. Never attach, clone
-  to write, or write to another mid-session.
+- Work only in the repository the session was opened for. Never attach or
+  write to another mid-session; reading stays open (→ *Repository Scope*).
 - A request for another repo: say which, do none of it, then message that
   session (heads-up first) or write a paste-ready hand-off when the session is
   unknown or the owner should judge it.
@@ -595,7 +604,8 @@ styles/          ← tokens.css + components.css
 - Every change: a `claude/<name>` branch and a PR to `main`.
 - A fresh branch per change from updated `main` after each squash-merge.
   Update with `git fetch --prune origin` (clears stale refs the stop hook misreads).
-- PR activity arrives on its own; the harness drops it at merge (`git.md` → *PR Lifecycle*).
+- Opening a PR subscribes the session; leave it alone, the harness drops it at
+  merge (`git.md` → *PR Lifecycle*).
 - Fix CI before marking ready.
 - Deploy to **GitHub Pages** only (→ *Hosting & Deployment*).
 
@@ -633,10 +643,13 @@ Lives in `directives/git.md` → *Conditional Auto-Merge on Green* (owner ruling
   misplaced; revert or redesign, don't patch a third time. Shared labels on
   independent bugs are ordinary iteration.
 - A redesign reproducing the mechanism or invariant: revert the whole change and
-  stop pending escalation. Owner-directed change: the owner rules on the revert.
+  stop pending escalation. Owner-directed change: raise it; the owner rules on
+  the revert, never revert before the answer.
 - **Prove the environment under test is the tree under test**, baseline too:
-  compare served bytes to disk, or a content-derived digest when built. A
-  separate port is not a separate tree; a checkout named `main` may be stale.
+  compare served bytes to disk, or, when built, a content-derived digest or a
+  sentinel the build carries (derived, not declared). Reachability and
+  hand-kept version strings prove nothing. A separate port is not a separate
+  tree; a checkout named `main` may be stale.
 
 ## Hosting & Deployment (owner ruling, 2026-08-21; amended 2026-08-26, 2026-10-06)
 **GitHub Pages is the target.** Plain HTML/CSS/JS; dynamic via client-side Supabase + RLS.

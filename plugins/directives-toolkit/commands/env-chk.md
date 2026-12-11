@@ -2,6 +2,9 @@
 description: "Session readiness — git health, CI status, validation gates, directive freshness, skill shadowing, tool inventory, and repo-scope verification."
 phase: cross-cutting
 ---
+
+In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+
 Run a comprehensive environment readiness check and report a single pass/fail
 verdict. Read-only — do NOT modify files. Execute in order:
 
@@ -35,7 +38,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    `head_sha` + `conclusion` — a live-URL 200 only where the session's network
    policy allows that host (per the `update-pages` caveat).
 4. Validation gates — Detect and run the repo's configured validation
-   commands (from CLAUDE.md "Required Commands" or equivalent: tests, lint,
+   commands (from "Required Commands" in `.main/PROJECT.md`, or CLAUDE.md in a project not yet split: tests, lint,
    syntax/schema checks) and report results.
 5. Infra monitors — Confirm any monitoring workflows declared in the repo's
    automation spec exist on the default branch.

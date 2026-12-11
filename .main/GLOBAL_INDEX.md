@@ -6,8 +6,8 @@ to read for each kind of work. Read a file only when the work needs it.
 ## Startup
 
 1. Read [GUARDRAILS.md](GUARDRAILS.md), then [REPO_RULES.md](REPO_RULES.md).
-2. Find the session's project under "Project routing". Read its entry file and the exceptions that
-   file names.
+2. Find the session's project under "Project routing". Read its entry file, then the project index
+   it names ([REPO_RULES.md](REPO_RULES.md) section 10).
 3. A `cmd` command goes through [COMMANDS.md](COMMANDS.md) first.
 4. Read the file "Read before the work" names for the work at hand. A code project also reads
    "Code work". Never load another project's rules.
@@ -24,8 +24,9 @@ to read for each kind of work. Read a file only when the work needs it.
 | Trading | `claude.trading` | `CLAUDE.md` | A web app |
 | Property | `claude.prop` | `CLAUDE.md` | A web app |
 
-- The Desk Assistant, RSO, Insurance, Trading and Property are the code projects.
-- A project's entry file holds only what is its own: its scope, its files, its product rules and
+- The Desk Assistant, RSO, Insurance, Trading and Property are the code projects, as is every
+  repository `/new-repo` bootstraps, listed here or not.
+- A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
   its named exceptions ([REPO_RULES.md](REPO_RULES.md)).
 - When the project cannot be identified, use the shared rules and ask only if routing matters.
 
@@ -58,6 +59,7 @@ Only a code project reads these.
 
 | Work | Read |
 | --- | --- |
+| Session start, conduct, escalation, async work | [global.md](../directives/global.md) |
 | Writing code: stack, safety, evidence, stops, before a push | [CODE_RULES.md](CODE_RULES.md) |
 | Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
 | Review rounds and when they end | [REVIEW_ROUNDS.md](REVIEW_ROUNDS.md) |

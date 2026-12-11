@@ -4,6 +4,7 @@
     "inherited-rules": {
       "mode": "fetched live by raw URL at session start \u2014 changes propagate immediately",
       "paths": [
+        ".main/GLOBAL_INDEX.md",
         "directives/global.md",
         "directives/git.md",
         "directives/design.md",
@@ -98,6 +99,8 @@
     "templates/workflows/pages-deploy.yml": { "domain": "global", "compartment": "deploy", "class": "mechanical" },
     ".github/workflows/shared-pages-deploy.yml": { "domain": "global", "compartment": "deploy", "class": "mechanical" },
     "templates/CLAUDE-template.md": { "domain": "global", "compartment": "starter", "class": "artifact" },
+    "templates/project/": { "domain": "global", "compartment": "starter", "class": "artifact" },
+    ".main/GLOBAL_INDEX.md": { "domain": "global", "compartment": "starter", "class": "reference" },
     "directives/git.md": { "domain": "git", "compartment": "lifecycle", "class": "standard", "swap": "permanent" },
     "docs/standards/pr-mechanics.md": { "domain": "git", "compartment": "lifecycle", "class": "reference", "swap": "permanent" },
     "templates/pr-checklist.md": { "domain": "git", "compartment": "lifecycle", "class": "artifact" },

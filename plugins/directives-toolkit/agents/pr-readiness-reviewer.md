@@ -6,7 +6,7 @@ model: sonnet
 color: blue
 ---
 
-Read `CLAUDE.md` first. Every project-specific value — URLs, IDs, paths,
+Read `CLAUDE.md` first; the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). Every project-specific value — URLs, IDs, paths,
 workflow names — comes from there; hardcode none of them here. Secrets are the
 exception: they come from the environment, never from a file in the repo.
 

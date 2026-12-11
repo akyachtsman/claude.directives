@@ -13,14 +13,18 @@
 - GitHub: https://github.com/akyachtsman
 
 ## Session Start
-1. Read this file fully; fetch every imported directive URL.
+1. Read the shared index (`.main/GLOBAL_INDEX.md`), then the project index it
+   names, then the files they route the work to: this file always, each other
+   directive only when the work needs it (`.main/REPO_RULES.md` section 10). No
+   project index yet: read `CLAUDE.md` whole.
    - A URL fails (a private claude.directives answers 404): run
      `claude plugin marketplace update claude-directives`, then read
      `~/.claude/plugins/marketplaces/claude-directives/<path>`.
    - Say which copy you read. Never start work on directives you could not read.
 2. Verify the `directives-toolkit` plugin attached (→ *Skill Bootstrap*). Run
    `/env-chk`'s scope verification before promising anything cross-repo.
-3. Confirm the active branch is not `main` before writing code.
+3. Confirm the active branch is not `main` (`git branch --show-current`) before
+   writing code. Run `/env-chk` and report its status.
 4. Review open PRs for this repo before starting new work.
 5. Do not subscribe to PR activity at start: opening a PR subscribes the session.
    `subscribe_pr_activity` is for a PR this session did not open; calling it on
@@ -69,14 +73,16 @@ A command whose frontmatter sets `owner-request-only: true` (today `/refresh-rep
   fails: tell the owner to start a new thread.
 
 ## Imported Directives
-Downstream consumers of this file, not overrides:
+Routed by the shared index (`.main/GLOBAL_INDEX.md` → Code work), read when the
+work needs them; downstream consumers of this file, not overrides:
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/git.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/design.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/test.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/data.md
 
 ## Behavior Rules
-- Read CLAUDE.md and every imported directive before any task.
+- Before any task, read what the indexes route that task to (→ *Session Start*).
+  In every rule and tool, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
 - **Universal UI standards** (owner ruling, 2026-10-19): familiar controls and
   icons (the standard upload icon, a visible **Choose file** button), never
   custom inventions. Detail: `design.md`. A palette changes only by owner
@@ -343,8 +349,9 @@ Fires when starting a thread, waking one, resuming an agent, and past about 250k
 **Models (owner, 2026-11-16):**
 - Coordinators and threads default to Sonnet 5.5 (`claude-sonnet-5-5`).
 - Whoever starts a thread picks its model; a session never switches its own.
-- Opus only for jobs on the project's **Opus-start list** in its `CLAUDE.md`
-  (`templates/CLAUDE-template.md` → *Opus-Start List*). No list: all Sonnet.
+- Opus only for jobs on the project's **Opus-start list** in its `.main/PROJECT.md`
+  (its `CLAUDE.md` before the split)
+  (`templates/project/PROJECT.md` → *Opus-Start List*). No list: all Sonnet.
 - Haiku only for search subagents (→ *Subagent Model Selection*).
 
 ## Burst Intake — Multiple Asks at Once (owner ruling, 2026-08-18)

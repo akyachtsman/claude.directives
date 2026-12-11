@@ -49,12 +49,14 @@ Execute in order:
 4. **Create `CLAUDE.md`** in the repo root from the canonical scaffold
    `templates/CLAUDE-template.md` in this repo — read it at step 1's SHA:
    `git -C "$d" show <SHA>:templates/CLAUDE-template.md`
-   Write it as `CLAUDE.md`, drop the scaffold's HTML comment, fill in the repo
+   Write it as `CLAUDE.md` and copy each file of `templates/project/` (same SHA)
+   to `.main/` (`.main/REPO_RULES.md` section 10). Drop the scaffolds' HTML
+   comments, fill in the repo
    name and live URL from context (`APP_URL` variable / repo name), and leave
    the [bracketed] sections as placeholders for the human to complete
    post-merge. The project's **look is the house style** (`directives/design.md`),
    set up later by `/design-intake`; a different palette needs an owner ruling.
-   Record the deployment target — **GitHub Pages** — on CLAUDE.md's `Stack:`
+   Record the deployment target — **GitHub Pages** — on `.main/PROJECT.md`'s `Stack:`
    bullet, and leave `Build:` at none. The project is a single-page
    `index.html` app on GitHub Pages — the only deployment path
    (`global.md` → *Hosting & Deployment*): no framework, no build, no tier to

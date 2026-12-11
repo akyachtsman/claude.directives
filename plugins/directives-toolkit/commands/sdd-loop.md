@@ -30,7 +30,7 @@ phase first **reads the prior artifact** and refuses if it's missing — order i
 specify → plan → implement.
 
 **Constitution: inherited, never regenerated.** spec-kit's first phase writes a
-constitution of principles. We already have one — the directives imported via
+constitution of principles. We already have one — the directives routed from
 `CLAUDE.md` (`global.md`, `git.md`, `design.md`, `data.md`, `test.md`). Every phase treats
 those as binding: read them, cite the relevant rules, flag any violation. Do not
 generate a fresh principles file.
@@ -56,7 +56,7 @@ Now HOW. Write `specs/<slug>/plan.md`: tech stack, architecture, data shapes,
 key decisions and their trade-offs. Must honor the constitution: the global
 directive's stack, plain HTML + JS with no framework and no build
 (`global.md` → *Hosting & Deployment*). A build is allowed only
-when the `Build:` bullet under *Project Overview* records it, with its need and
+when the `Build:` bullet under *Project Overview* (`.main/PROJECT.md`, or `CLAUDE.md` before the split) records it, with its need and
 the owner's sign-off; read it there rather than asking again, and treat a
 missing bullet as no build. A plan that needs a build the project has not opted
 into then follows the opt-in procedure in `global.md` (confirmation, record, and

@@ -487,6 +487,11 @@ Messages between claude.directives and a project are issues on
   send back; numbered steps when several.
 - Public repo: no secrets, keys, user data, or more private code than needed;
   otherwise a paste-ready hand-off.
+- **Attachments:** a link in the body; the API uploads no files. Markdown or
+  text up to ~60k characters goes inline. Anything private or larger: a Google
+  Drive file or a claude.ai artifact (every session on the owner's account can
+  open either). Never a link the reader cannot open: a project's own files, or
+  a private repo the reader lacks.
 - After opening one, tell the owner in one line with the link and the line to
   send: `check issues` (directives) or `check directives issues` (project).
 - Read the issue back; add a missing label before telling the owner.

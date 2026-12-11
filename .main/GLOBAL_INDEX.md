@@ -50,6 +50,7 @@ to read for each kind of work. Read a file only when the work needs it.
 | The monthly size check of startup files | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
 | A lesson learned, in any project | [learnings.jsonl](../learnings.jsonl) |
 | Writing or changing a rule | [REPO_RULES.md](REPO_RULES.md) |
+| A message, finding or request to claude.directives, with attachments | [global.md](../directives/global.md) "Projects and claude.directives Talk in Issues" |
 
 ## Code work
 

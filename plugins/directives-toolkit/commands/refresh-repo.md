@@ -506,7 +506,8 @@ Such a project checks that directory by hand; the set is not widened per spellin
 3. `AFFECTED` → apply that entry's **Minimal fix** — that hunk only, never the
    surrounding upstream rewrite, which stays per-file diff work — **unless the
    project states why the defect does not apply here**. Record that reason as one
-   line in the project's `CLAUDE.md` naming the entry id (`KD-1 declined: …`).
+   line under "Exceptions" in the project index (`.main/GLOBAL_INDEX.md`; `CLAUDE.md`
+   before the split) naming the entry id (`KD-1 declined: …`).
    **A recorded decline never skips the check** — step 2 runs every entry every
    time. On a later `AFFECTED`, re-read the recorded reason against the code you
    just checked and report whether it still holds; if the code changed or the

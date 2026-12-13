@@ -258,7 +258,9 @@ jobs:
     concurrency:
       group: shared-qa-live-${{ github.event_name == 'workflow_dispatch' && format('manual-{0}', github.run_id) || github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' && format('skipped-{0}', github.run_id) || github.event_name == 'workflow_run' && github.event.workflow_run.event != 'dynamic' && (github.event.workflow_run.head_branch != github.event.repository.default_branch || github.event.workflow_run.head_repository.full_name != github.repository) && format('offbranch-{0}', github.run_id) || inputs.every-commit && format('commit-{0}', github.event.workflow_run.head_sha) || github.ref }}
       cancel-in-progress: true
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: Playwright does not install its browsers on
+    # Ubuntu 26.04, which ubuntu-latest now is. Move with qa.yml's pin (TIME-SENSITIVE.md).
+    runs-on: ubuntu-24.04
     # 120 is the fleet FLOOR for a ui-suite caller. Set HIGHER if your suite
     # needs it, never lower, and raise it BEFORE adding projects. Why 120 (measurements, arithmetic, what it does NOT cover): the
     # CALLER BOUND section of templates/actions/ui-suite/action.yml's header.

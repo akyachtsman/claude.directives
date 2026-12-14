@@ -57,7 +57,7 @@ key decisions and their trade-offs. Must honor the constitution: the global
 directive's stack, plain HTML + JS with no framework and no build
 (`global.md` → *Hosting & Deployment*). A build is allowed only
 when the `Build:` bullet under *Project Overview* (`.main/PROJECT.md`, or `CLAUDE.md` before the split) records it, with its need and
-the owner's sign-off; read it there rather than asking again, and treat a
+the user's sign-off; read it there rather than asking again, and treat a
 missing bullet as no build. A plan that needs a build the project has not opted
 into then follows the opt-in procedure in `global.md` (confirmation, record, and
 every switch obligation); it is not restated here.

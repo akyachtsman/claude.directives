@@ -1,5 +1,5 @@
 ---
-description: "Set up a project's look — adopt the house tokens.css + components.css (or, by owner ruling, import a palette into them), or move an existing project onto them, build an approved reference page, then hand off to /sdd-loop."
+description: "Set up a project's look — adopt the house tokens.css + components.css (or, by user ruling, import a palette into them), or move an existing project onto them, build an approved reference page, then hand off to /sdd-loop."
 phase: build
 benefits-from: [kickoff]
 ---
@@ -7,8 +7,8 @@ benefits-from: [kickoff]
 In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
 
 Set up this project's **design contract**. Run at kickoff (`/kickoff` calls
-this) or when the owner rules a re-theme. Per `design.md`: there is ONE house
-style for every project (owner rulings, 2026-10-19), so this command adopts it;
+this) or when the user rules a re-theme. Per `design.md`: there is ONE house
+style for every project (user rulings, 2026-10-19), so this command adopts it;
 it never invents a look. Browser-only throughout.
 
 ## 1. Adopt the house style (default)
@@ -25,11 +25,11 @@ jq '.house_style = true' .claude/directive-sync.json > .claude/directive-sync.tm
 
 From then on `/refresh-repo` keeps the three files current. A project that already
 has its own stylesheets does not start here: it moves with 1c. A palette the
-owner ruled keeps its values (1b). The words, icons, components and patterns in
+user ruled keeps its values (1b). The words, icons, components and patterns in
 `design.md` (sections 1 to 19) apply as they are.
 
-## 1b. Import a palette (only by owner ruling)
-Only when the owner has ruled this project gets its own palette or fonts (a
+## 1b. Import a palette (only by user ruling)
+Only when the user has ruled this project gets its own palette or fonts (a
 client's brand, say), import them and **replace token values, never names**.
 Components, words, icons and patterns stay the house ones.
 - **Image (default, zero setup):** ask the user to attach a screenshot or
@@ -44,8 +44,8 @@ colour, whatever the new accent is.
 
 ## 1c. Move an existing project (#470)
 For a project that already has screens and stylesheets of its own. It moves
-once, by owner ruling (2026-10-19), in three steps that are each their own PR,
-and never from `/refresh-repo`. Before step 1, the owner's palette decision:
+once, by user ruling (2026-10-19), in three steps that are each their own PR,
+and never from `/refresh-repo`. Before step 1, the user's palette decision:
 keep the project's own colours and fonts (recorded as a palette ruling in its
 `CLAUDE.md`, so 1b applies) or take the house's. Use a ruling `CLAUDE.md`
 already records; otherwise ask once.
@@ -112,7 +112,7 @@ already records; otherwise ask once.
     manifest, a cache-busting version, a `<noscript>` fallback).
 
 **Step 2: move the screens**, one (or a few small ones) per PR, in the order
-the owner picks from `DESIGN-GAPS.md`. Each screen takes the house components
+the user picks from `DESIGN-GAPS.md`. Each screen takes the house components
 and the patterns in `design.md` (words, icons, archive and restore,
 confirmations, never a native `confirm()`), drops its `legacy-` classes and
 `legacy-screen`, and deletes the lines it fixes. Map by meaning, not by name:

@@ -63,9 +63,10 @@ command ([TOOL_USE.md](TOOL_USE.md) section 5).
 
 ## 6. An approved plan
 
-- A plan the user approved covers every task in it. Go from task to task without asking again.
+- A plan the user approved covers every task in it. Go from task to task without asking again;
+  report at checkpoints instead of asking.
 - A started check is the signal to begin the next ready task.
-- No stop in section 5 is lifted by a plan. Work outside the plan needs the user.
+- No stop in section 5 and no merge stop of [git.md](../directives/git.md) is lifted by a plan. Work outside the plan needs the user.
 - When the plan is done, report and stop.
 
 ## 7. Before a push

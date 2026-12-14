@@ -78,7 +78,7 @@ lands after. Reviewers write findings to `.agent-reports/`.
   before/during/after at 1440×900 for every new interaction, *Layered UI*),
   `code-review-report.md`, `test-coverage-report.md`, `security-review-report.md`,
   `pr-readiness-report.md`.
-- Reviewer agents never edit code unless explicitly told to.
+- Reviewer agents never edit code (`.main/testing/CI_AND_PR_WORKFLOW.md`).
 - Test commands never need production credentials.
 - A check that cannot run locally: say why and name the closest substitute.
 - Destroying data and backend changes: `data.md` → *Reversible-by-Design Backend Changes*.
@@ -173,7 +173,7 @@ right after Save, wrong on reopen, right after refresh):
      downstream page). Name them before testing.
   A value that differs between checkpoints is a stale-state bug, even when the
   last checkpoint is right.
-- **An user-reported bug starts as a failing test.** Write the user's exact
+- **A user-reported bug starts as a failing test.** Write the user's exact
   steps as a Playwright test, run it, and see it FAIL before touching the code.
   Fix, then see it pass. The test stays in the suite as the regression guard.
 - **Report it as a grid**: operations down, checkpoints across, PASS/FAIL in

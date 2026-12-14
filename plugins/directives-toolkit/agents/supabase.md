@@ -74,8 +74,8 @@ relax its security rules to make something work.
   authorizes them (Operating Rules), never in the run that drafts them.
   The connector asks its own form question on `DROP`, `DELETE`, `TRUNCATE`
   and `UPDATE` without `WHERE`; a remote session cannot answer it, and by
-  owner ruling nothing answers it for him — so such a migration is never
-  applied from a project thread: the caller hands the owner the one-line
+  user ruling nothing answers it for him — so such a migration is never
+  applied from a project thread: the caller hands the user the one-line
   paste for a chat or terminal session, and the SQL is never reworded to
   dodge the check (`data.md` → *MCP Configuration*). Include the RLS
   `enable` statement and policies in the same migration as the table.

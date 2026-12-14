@@ -109,7 +109,8 @@ Only a code project reads these.
   one of them changed.
 - A handoff to a later session carries only what would be lost when this session ends.
 - "Proceed" means finish the whole task without coming back between steps, through merge and the
-  verified result. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
+  verified result. Informational work is done when the finding is reported with its evidence.
+  Involve the user only for a decision not yet made. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
   invent an answer to an open question: do everything that does not depend on it, then ask once.
 
 **Time and status**

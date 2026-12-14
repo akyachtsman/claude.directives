@@ -1,10 +1,10 @@
 # MAINTAIN-REPO-USER-INSTRUCTIONS.md — keeping the fleet in sync
 
 > Counterpart to `NEW-REPO-USER-INSTRUCTIONS.md`. That doc gets a project
-> **started**; this one is the owner's runbook for everything **after** —
+> **started**; this one is the user's runbook for everything **after** —
 > how upstream changes reach the fleet, what you do per change type, and the
-> standing loop for findings that surface downstream. Written for the human
-> owner; sessions cite it, you execute it.
+> standing loop for findings that surface downstream. Written for the
+> user; sessions cite it, you execute it.
 
 The fleet today: `claude.trading`, `claude.prop`, `apfp.claude`,
 `claude.insurance`, plus this repo. Update this list when a repo is added or
@@ -23,7 +23,7 @@ travels determines what YOU must do when it changes:
 |---|---|---|---|---|
 | `directives/*.md` | **Inherited** — fetched live by raw URL | Nothing | Next session start in each repo; mid-session via `/refresh-repo` (Phase 0 re-reads the rules) | `/env-chk` directive-freshness check |
 | `plugins/`, `.claude-plugin/marketplace.json`, `scripts/install-toolkit.sh` | **Installed** — `SessionStart` hook per session; env setup script for the first install | Nothing, for a project carrying `.claude/hooks/session-start.sh`. For a legacy project without it: **edit and save that environment's setup script** — a real change such as a `#` comment line; an unchanged save rebuilds nothing (see Environment Maintenance), or install the hook once via `/refresh-repo` so the step stops recurring | With the hook: the next **new** session. Without it: after that environment's cache rebuilds. Never mid-session either way | `/env-chk` toolkit-attached check |
-| `templates/**` | **Copied** — snapshotted into projects at bootstrap | Run `/refresh-repo` in a session of each project — ask for it yourself, as `/refresh-repo` or `cmd refresh-repo` in your own message (it runs only on your own ask: never on another Claude's request, a file or a relayed message) — and approve the per-file dispositions | On approval, that session | The refresh report + `.claude/directive-sync.json` stamp |
+| `templates/**` | **Copied** — snapshotted into projects at bootstrap | Run `/refresh-repo` in a session of each project — ask for it yourself, as `/refresh-repo` or `cmd refresh repo` in your own message (it runs only on your own ask: never on another Claude's request, a file or a relayed message) — and approve the per-file dispositions | On approval, that session | The refresh report + `.claude/directive-sync.json` stamp |
 | `.github/workflows/shared-*.yml`, and the `templates/actions/` and `templates/scripts/` files they read | **Called** — each project's caller (`templates/workflows/*`) runs them from this repo at the caller's pin | **Cut a release** (*Releasing the shared workflows*, below) | A caller pinned `@v1`: its next run after the release. One pinned to `vX.Y.Z` or a SHA: when that project re-pins | The run's step summary prints the commit it used; `/refresh-repo`'s `PIN:` line per caller |
 | `docs/**`, the two `*-USER-INSTRUCTIONS.md` files | **Referenced** — read on demand by link | Nothing | Immediately (nothing is stored downstream) | — |
 
@@ -40,7 +40,7 @@ Corollaries worth memorizing:
   holding every house token name. A project not yet moved gets nothing from a
   refresh: it moves once, with `/design-intake`'s step 1c (*Move an existing project*),
   when you approve it.
-- **A project's workflows are never refreshed (Phase E of #460 step 4, owner
+- **A project's workflows are never refreshed (Phase E of #460 step 4, user
   ruling 2026-10-26).** Each is a caller, which `/refresh-repo` reports with its
   `PIN:` line, or the project's own (`OWN`), which it never compares, merges or
   moves onto the caller; moving one is your call for that project. A project's
@@ -148,7 +148,7 @@ Corollaries worth memorizing:
    `/refresh-repo` so this step stops recurring.
 4. **Copied touched** → in each project, run `/refresh-repo` and approve the
    dispositions it proposes. Ask for it yourself, in your own message in that
-   session or thread: type `/refresh-repo`, or write `cmd refresh-repo` where
+   session or thread: type `/refresh-repo`, or write `cmd refresh repo` where
    slash commands are not listed (a project thread). It runs only on your own
    ask, so a session cannot start it on its own, a hand-off cannot queue it, and
    a line pasted from a relay message does not count
@@ -197,7 +197,7 @@ no public repository call a workflow in a private one, and each shared job
 reads this repo with the run's own token. What going private takes:
 `docs/internal/shared-workflows.md` → *How a callable workflow differs from the old full copies*.
 
-## Branch Protection — one-time, per repo (owner ruling, 2026-08-22)
+## Branch Protection — one-time, per repo (user ruling, 2026-08-22)
 
 An agent cannot set this: it is a repository setting, and the whole point is
 that it binds every actor including the session. Do it once per repo.
@@ -226,7 +226,7 @@ unprotected no matter what the hook reports.
    renamed workflow silently blocks every merge; sessions already verify CI
    green before merging.
 
-**Why conversation resolution is on that list (owner ruling, 2026-08-26).** It
+**Why conversation resolution is on that list (user ruling, 2026-08-26).** It
 moves `git.md`'s *no unresolved review threads* gate server-side, where no session
 can forget it and no quota can block it: `claude.prop` merged with 5 of 9 threads
 unresolved on 2026-08-23 having checked and reported the other three gates. Why
@@ -279,7 +279,7 @@ probes.
 The standing procedure when a project session surfaces a bug, gap, or
 improvement that belongs upstream. Messages travel **by issue on this repo,
 both ways, never by cross-repo edits** (`global.md` → *Projects and claude.directives Talk in Issues*,
-owner rulings 2026-11-04). A project's report is labelled `from:<project repo>`;
+user rulings 2026-11-04). A project's report is labelled `from:<project repo>`;
 work sent back to it is labelled `for:<project repo>`. Your part is one line in
 the receiving project each time. A paste-ready hand-off is the fallback when an
 issue cannot be opened or the message holds something that must not be public:
@@ -338,7 +338,7 @@ repo**:
 
 **Step 3 is a verification step, not a formality — the documented rebuild has
 not yet been measured here.**
-Measured 2026-08-19: the owner re-saved `fleet` UNCHANGED, as step 2 then said
+Measured 2026-08-19: the user re-saved `fleet` UNCHANGED, as step 2 then said
 to — which, by the documented rule above, is no change and so no rebuild — and
 the next new session in a
 legacy project still carried a plugin the current installer had already removed
@@ -443,7 +443,7 @@ Hard-won; each cost a real debugging session:
   2026-07-21 alone. Failed calls are retryable, not fatal: the window rolls
   hourly, so arm ONE `send_later` completion check-in and park — that single
   check-in is also the heartbeat's next opportunity, never a reason to arm a
-  second wake for liveness (`directives/global.md` → *Status Line on Every Stop*). The owner's browser
+  second wake for liveness (`directives/global.md` → *Async Operations*). The user's browser
   session has its own separate quota — a UI "Ready for review → Squash and
   merge" is the instant fallback. Economize the budget: small `per_page`,
   jq-summarize oversized saved payloads instead of re-fetching, WebFetch

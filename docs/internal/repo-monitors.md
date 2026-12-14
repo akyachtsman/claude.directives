@@ -23,4 +23,4 @@ instead comes from its build / Playwright suite). Repo-specific notes:
 
 ---
 
-**Escalation:** see `directives/global.md` → *Escalation Rules*, which also carries the automation triggers.
+**Escalation:** `.main/GUARDRAILS.md` section 2 and `.main/CODE_RULES.md` section 5, which carries the automation triggers.

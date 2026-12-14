@@ -296,7 +296,7 @@ settings path; never block work; never re-nag. Check at `/env-chk` or the first 
   WebFetch (unauthenticated).
 - **Writes:** batch changes into fewer PRs. Throttled write: ONE check-in sized to
   the rolling hour, never a retry loop or burst; it carries the liveness line
-  (`global.md` → *Status Line on Every Stop*), never a second wake.
+  (`global.md` → *Async Operations*), never a second wake.
 - **Stagger heavy sessions across repos**: sequence them within the hour.
 - **The user's browser is the unmetered fallback** for a green, gate-clean PR:
   "Ready for review → Squash and merge". GraphQL-only exhaustion: try

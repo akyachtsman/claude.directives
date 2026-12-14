@@ -168,7 +168,7 @@ DOM-level queries pass while the pixels are wrong (`test.md` → *Layered UI: re
 
 ### Phase 7 — Persistence Matrix (any change that saves data)
 
-Run `test.md` → *Persistence matrix (changes that save data)* in full: every sibling operation on the changed object (add, edit/rename, move, delete), each checked at all six checkpoints (after Save; reopen without reload; navigate away and back; full reload; fresh browser context; every other screen showing the same data). For an owner-reported bug, first write the owner's steps as a test and show it FAIL. Report the grid; a missing cell is a FAIL of this phase, never a skip.
+Run `test.md` → *Persistence matrix (changes that save data)* in full: every sibling operation on the changed object (add, edit/rename, move, delete), each checked at all six checkpoints (after Save; reopen without reload; navigate away and back; full reload; fresh browser context; every other screen showing the same data). For a user-reported bug, first write the user's steps as a test and show it FAIL. Report the grid; a missing cell is a FAIL of this phase, never a skip.
 
 ### Default Navigation & Control Scenarios (always run)
 

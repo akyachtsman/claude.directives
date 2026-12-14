@@ -9,14 +9,14 @@
 - **Stack:** [fill in]
 - **Build:** none
   <!-- The default. An opted-in build replaces "none" with the need it serves,
-  the owner's sign-off with its date, the build command and output directory
+  the user's sign-off with its date, the build command and output directory
   that the pages-deploy.yml and qa.yml callers pass as build-cmd and site-dir, and the
   build inputs qa.yml carries as BUILD_PATHS (global.md, Hosting & Deployment). -->
 - **Branch policy:** Develop on a `claude/<name>` feature branch; PRs target `main`
 
 ## Design
 This project uses the house style (`directives/design.md`), adopted at kickoff
-via `/design-intake`; a palette or fonts of its own only by owner ruling,
+via `/design-intake`; a palette or fonts of its own only by user ruling,
 recorded here with its date. It lives in:
 - `styles/tokens.css` — brand primitives (color, type, spacing, radius, shadow)
 - `styles/components.css` — the house components

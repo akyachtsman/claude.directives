@@ -35,8 +35,8 @@ from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
      empty `DESIGN-GAPS.md`.
 - **Palette or fonts** (tokens only) change only by the user's ruling. `/design-intake`
   imports the look from an image or screenshot (default, `frontend-design`
-  skill), Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP
- . Components, words, icons and patterns never change
+  skill), Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP.
+  Components, words, icons and patterns never change
   with the palette. Several themes: each theme's tokens complete. Setup:
   `docs/guides/design-tooling.md`.
 

@@ -96,8 +96,8 @@ replaces the paste (→ *Projects and claude.directives Talk in Issues*).
 `.main/GLOBAL_INDEX.md` → *Replies* (time estimate, long operations).
 
 ## Status Line on Every Stop
-`.main/GLOBAL_INDEX.md` → *Replies* (status word). A wait on CI, a deploy or an agent ends
-`WORKING` with one line naming what runs (`Waiting for CI (PR #845), 12m elapsed`).
+`.main/GLOBAL_INDEX.md` → *Replies* (status word). The line above it names what runs
+(`Waiting for CI (PR #845), 12m elapsed`). Heartbeat: → *Async Operations*.
 
 ## User Actions Come as Numbered Steps
 `.main/GLOBAL_INDEX.md` → *Replies*.
@@ -192,6 +192,7 @@ Tracking and answering each ask: `.main/GLOBAL_INDEX.md` → *Replies*. Running 
    it exactly what to report.
 3. Inline only: cheaper-than-spawn items, commit/push/merge/deploy, database
    writes, anything needing the user mid-flight.
+- A mid-turn ask gets one sentence and a slot: spawned, started, or parked with its reason.
 - Order: spawn first, inline work second, integrate last.
 - A turn never ends with an ask neither done, running under a named agent, nor
   parked with its reason.
@@ -392,7 +393,7 @@ styles/          ← tokens.css + components.css
 
 
 ## Security
-`.main/CODE_RULES.md` section 3. The scan (canonical pattern — keep identical to the `secret-scan` composite action the qa workflows share). **`-l` is load-bearing**: it prints filenames, never the matched line, so a caught token is not leaked: `git grep --untracked -lE "pat[A-Za-z0-9]{14}\.[A-Za-z0-9]{40,}|pat[A-Za-z0-9]{17}\.[a-f0-9]{64}|pat[lr]_[A-Za-z0-9]{10,}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|xoxb[-]|sb_secret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*(c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----" -- '*.js' '*.ts' '*.tsx' '*.mjs' '*.html' '*.css' '*.json' '*.md' '*.sh' '*.py' '*.toml' '*.sql' '*.jsonl' '*.pem' '*.key' '*.p8' '*id_rsa' '*id_dsa' '*id_ecdsa' '*id_ed25519' '*.env' '.env.*' '*/.env.*' '*.yml' '*.yaml' ':!*node_modules/*'`
+`.main/CODE_RULES.md` section 3. The `npm audit` gate: `docs/standards/cicd-setup.md` → *Step 2*. The scan (canonical pattern — keep identical to the `secret-scan` composite action the qa workflows share). **`-l` is load-bearing**: it prints filenames, never the matched line, so a caught token is not leaked: `git grep --untracked -lE "pat[A-Za-z0-9]{14}\.[A-Za-z0-9]{40,}|pat[A-Za-z0-9]{17}\.[a-f0-9]{64}|pat[lr]_[A-Za-z0-9]{10,}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|xoxb[-]|sb_secret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*(c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----" -- '*.js' '*.ts' '*.tsx' '*.mjs' '*.html' '*.css' '*.json' '*.md' '*.sh' '*.py' '*.toml' '*.sql' '*.jsonl' '*.pem' '*.key' '*.p8' '*id_rsa' '*id_dsa' '*id_ecdsa' '*id_ed25519' '*.env' '.env.*' '*/.env.*' '*.yml' '*.yaml' ':!*node_modules/*'`
 
 
 ## Pre-Push Verification (Local Gate)

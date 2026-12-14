@@ -77,9 +77,9 @@ verdict. Read-only — do NOT modify files. Execute in order:
    diagnostic and must cost less than what it warns about.
    - `directives/` → no action; rules are fetched live (re-read them now if mid-session)
    - `templates/` → installed copies may be stale → run `/refresh-repo`, which
-     runs only on the OWNER's own ask (`global.md` → *User-Only Commands*),
+     runs only on the USER's own ask (`global.md` → *User-Only Commands*),
      so this session does not start it on its own. Say so, and give the
-     step: send `cmd refresh-repo` in this session or thread.
+     step: send `cmd refresh repo` in this session or thread.
    - `plugins/` → installed toolkit is behind; `/refresh-repo` can't fix it.
      Whether the project self-heals depends on the hook being RUNNABLE, not
      merely present: on the web, executable, and registered in the
@@ -97,7 +97,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
      a local session to run `scripts/install-toolkit.sh` itself. Self-updating →
      say so and prescribe nothing. Otherwise → name which condition failed (absent,
      unregistered or non-executable), offer `/refresh-repo` to install or repair
-     the hook (on the owner's own ask, `cmd refresh-repo`, as
+     the hook (on the user's own ask, `cmd refresh repo`, as
      above), or force the env cache rebuild (see
      `NEW-REPO-USER-INSTRUCTIONS.md` → *Step 0 — One-time: turn the toolkit on (you may already be done)*,
      "Force a toolkit update") or wait for the ~weekly expiry.
@@ -122,7 +122,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    This check exists because the rule it enforces went unfollowed for a month
    with no signal. `global.md` → *Async Operations* tells a session to PR the
    allowlist in the FIRST time it hits a scheduling prompt — but a session
-   never observes that prompt. The owner clicks it, silently, in a different
+   never observes that prompt. The user clicks it, silently, in a different
    window, forever; claude.insurance reached four-figure click counts that way
    while its sibling repos were fine. The failure is invisible to the only
    party who can fix it, so it must be reported unprompted rather than waited
@@ -131,7 +131,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    `permissions` block (`PARTIAL`) pre-approves only what it lists under `allow` alone. Missing is the more common and the more
    expensive. Remediation either way is one small PR carrying the current
    `templates/claude-settings.json` → `permissions` block verbatim; say plainly
-   that it takes effect from the NEXT session, never this one, so the owner is
+   that it takes effect from the NEXT session, never this one, so the user is
    not surprised to keep clicking today.
 7. Skill shadowing — Personal skills (`~/.claude/skills/`, synced from the
    user's Claude account) sit outside every repo, so `/audit-repo` and every
@@ -140,7 +140,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    commands and skills. For each collision report both line counts and, where
    the personal copy contradicts a current directive rule, name the rule — a
    handoff skill saying "summarize everything" contradicts `global.md` → *Handoffs Carry Only What Dies With the Session*. Removing them is the
-   owner's action in their Claude account; no repo PR can, so report and stop.
+   the user's action in their Claude account; no repo PR can, so report and stop.
    No personal skills directory, or no collisions, is a pass.
 8. Connectors & tools — Inventory the session's actual capabilities. Discover
    values LIVE from this session (do not hardcode). For the repo-scope limit,

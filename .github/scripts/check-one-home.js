@@ -4,7 +4,8 @@
 //   1. A section listed in POINTERS stays a pointer: its body names its home
 //      file and holds at most MAX_POINTER_LINES non-blank lines.
 //   2. No sentence of MIN_SENTENCE characters or more also appears in a .main/
-//      file (whitespace, case and Markdown emphasis ignored).
+//      file or .claude/MODEL_NAMES.md (whitespace, case, emphasis, links and
+//      table pipes ignored).
 //   3. No directive calls the user "the owner" (.main/GLOBAL_INDEX.md → Words).
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
@@ -41,16 +42,20 @@ const POINTERS = {
 };
 
 const stripFences = (s) => s.replace(/^```[\s\S]*?^```/gm, '');
-const norm = (s) => s.replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const norm = (s) => s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`|]/g, '')
+  .replace(/\s+/g, ' ').trim().toLowerCase();
 
-// Body of `## <heading>` up to the next heading of any level.
+// Body of `## <heading>` up to the next heading of the same or a higher level;
+// its subsections count as body.
 const sectionBody = (text, heading) => {
   const lines = text.split('\n');
   const start = lines.findIndex((l) => /^#{2,6} /.test(l) && l.replace(/^#+ /, '').trim() === heading);
   if (start === -1) return null;
+  const level = lines[start].match(/^#+/)[0].length;
   const body = [];
   for (const l of lines.slice(start + 1)) {
-    if (/^#{1,6} /.test(l)) break;
+    const h = l.match(/^(#{1,6}) /);
+    if (h && h[1].length <= level) break;
     body.push(l);
   }
   return body.filter((l) => l.trim() !== '');
@@ -66,6 +71,7 @@ const walk = (dir) => {
   }
 };
 walk('.main');
+mainFiles.push('.claude/MODEL_NAMES.md');
 const mainText = mainFiles.map((p) => ({ p, t: norm(stripFences(readFileSync(p, 'utf8'))) }));
 
 let failed = 0;
@@ -89,9 +95,9 @@ for (const [file, sections] of Object.entries(POINTERS)) {
 for (const file of directives) {
   const text = stripFences(readFileSync(file, 'utf8'))
     .split('\n').filter((l) => !/^#{1,6} /.test(l)).join('\n');
-  const sentences = text.split(/(?<=[.!?;:])\s+|\n\s*\n|\n\s*[-*] |\n\s*\d+\. /);
+  const sentences = text.split(/(?<=[.!?])\s+|\n\s*\n|\n\s*[-*] |\n\s*\d+\. /);
   for (const raw of sentences) {
-    const s = norm(raw.replace(/^[-*]\s+|^\d+\.\s+/, ''));
+    const s = norm(raw.replace(/^[-*]\s+|^\d+\.\s+/, '')).replace(/[.!?:;,]+$/, '');
     if (s.length < MIN_SENTENCE) continue;
     const hit = mainText.find(({ t }) => t.includes(s));
     if (hit) fail(`${file} restates ${hit.p}: "${s.slice(0, 90)}…"; point to the home instead`);
@@ -101,7 +107,8 @@ for (const file of directives) {
 // 3. "the owner" for the user.
 const OWNER_OK = /`[^`]*`|<owner>|\{owner\}|owner-request-only|\bits owner\b|relowner|ownership/gi;
 for (const file of directives) {
-  readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+  readFileSync(file, 'utf8').replace(/^```[\s\S]*?^```/gm, (m) => m.replace(/[^\n]/g, ''))
+    .split('\n').forEach((line, i) => {
     if (/\bowner/i.test(line.replace(OWNER_OK, ''))) {
       fail(`${file}:${i + 1}: says "owner" for the user; write "the user" (.main/GLOBAL_INDEX.md → Words)`);
     }

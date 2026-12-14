@@ -88,7 +88,7 @@ comments and test names are the precise record.
 ## Say It in Verbs
 `.main/GLOBAL_INDEX.md` → *Replies*.
 
-## Pasteable Messages Go in Chat, Fenced
+## Pasteable Messages Go in Chat, Quoted
 `.main/GLOBAL_INDEX.md` → *Replies*. Between claude.directives and a project an issue
 replaces the paste (→ *Projects and claude.directives Talk in Issues*).
 

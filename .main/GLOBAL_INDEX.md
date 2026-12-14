@@ -100,8 +100,8 @@ Only a code project reads these.
 - An action for the user is a numbered list: one action per step, starting with a verb, naming the
   page, the button and the value, with a link in the step that opens it. Say what success looks
   like. A plain question stays one sentence.
-- Text the user will paste elsewhere goes in the reply, in a fenced block, its fence longer than any
-  backtick run inside, whose first line names the recipient.
+- Text the user will paste elsewhere goes in the reply as a `>` quote, never a code block, so it
+  wraps on a phone; its first line names the recipient. Code for an editor stays a code block.
 
 **Several asks, handoffs and "proceed"**
 

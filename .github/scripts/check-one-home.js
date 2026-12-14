@@ -20,7 +20,7 @@ const POINTERS = {
     'Reuse Before Rewrite': '.main/CODE_RULES.md',
     'Plain Language First': '.main/GLOBAL_INDEX.md',
     'Say It in Verbs': '.main/GLOBAL_INDEX.md',
-    'Pasteable Messages Go in Chat, Fenced': '.main/GLOBAL_INDEX.md',
+    'Pasteable Messages Go in Chat, Quoted': '.main/GLOBAL_INDEX.md',
     'Progress Visibility': '.main/GLOBAL_INDEX.md',
     'Status Line on Every Stop': '.main/GLOBAL_INDEX.md',
     'User Actions Come as Numbered Steps': '.main/GLOBAL_INDEX.md',

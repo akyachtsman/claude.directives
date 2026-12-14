@@ -31,10 +31,9 @@ recorded here with its date. It lives in:
 | Validate HTML | `npm_config_legacy_peer_deps=true npx html-validate index.html` (the env var stops npm 10 crashing on html-validate's optional peers since vitest 5.0.5; with a `Build:`: run the build, then validate the generated HTML under `SITE_DIR`, never the source root) |
 
 ## Opus-Start List
-Per `global.md` → *Token Cost and Session Models*: every thread starts on Sonnet 5.5
-unless its job is on this list, and whoever starts the thread picks its model then.
-- [fill in: the jobs where being wrong costs more than the model does — or write
-  "none" to keep every thread on Sonnet 5.5]
+This project's own level-2 list (`.main/TOKEN_OPTIMIZATION.md` section 3): work that starts on
+level 2 here besides `investigate`, `design` and `negotiate`, each with a category id.
+- [fill in: the jobs where being wrong costs more than the model does, or write "none"]
 
 ## Project-Specific Security Constraints
 - [List any accepted security trade-offs, e.g. client-side token usage]

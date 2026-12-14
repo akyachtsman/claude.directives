@@ -23,7 +23,7 @@ From the `directives-toolkit` plugin (`global.md` → *Skill Bootstrap*), namesp
 - `supabase` — data/backend specialist (per `data.md`)
 
 The session runs them itself (*QA before merge*). Code and security review come
-from Anthropic-official sources (owner ruling, 2026-10-07), enabled in each
+from Anthropic-official sources, enabled in each
 project's `.claude/settings.json`:
 - Code review → `pr-review-toolkit:code-reviewer`; test-coverage critique →
   `pr-review-toolkit:pr-test-analyzer`
@@ -40,10 +40,10 @@ project's `.claude/settings.json`:
 The test-verifier report format is in its agent definition. Workflow and
 Playwright-kit installation: `docs/standards/cicd-setup.md`; never re-derive it from the tree.
 
-## QA before merge (owner ruling, 2026-10-16)
+## QA before merge
 Before a PR leaves draft, the **main session** launches the QA agents itself, one
 level down (a subagent cannot spawn subagents), choosing each call's `model` per
-`global.md` → *Subagent Model Selection*. Pass each one the branch, the changed
+`.main/TOKEN_OPTIMIZATION.md` section 4. Pass each one the branch, the changed
 files (`git diff --name-only origin/main...HEAD`), the app URL, `.agent-reports/`
 and the PR number. Every report goes under `.agent-reports/`.
 1. **`test-verifier`** — tests, lint, syntax, secrets. Wait for it.
@@ -51,7 +51,7 @@ and the PR number. Every report goes under `.agent-reports/`.
    the previous `.agent-reports/ui-test-report.md`. On a fail with a targeted
    fix, apply the minimum fix yourself, run `/commit-chk`, commit, push, and confirm the
    deploy serves that commit before the next round. After 3 rounds without a
-   pass, or on an escalation, stop the loop, tell the owner, and still go on to
+   pass, or on an escalation, stop the loop, tell the user, and still go on to
    step 3 so the picture is complete. A report whose
    *Occlusion & Transition Evidence* section is empty did not run that phase:
    count it as a skipped phase, never a pass.
@@ -95,7 +95,7 @@ Before any task:
    loop (`git.md` → *GitHub API Quota Economy*).
 4. Confirm `qa.yml` and `qa-live.yml` are in `.github/workflows/`; add any missing from `templates/workflows/`.
 
-## Playwright (owner ruling, 2026-09-24)
+## Playwright
 - Always use `page.goto('./')`, never `page.goto('/')`
 - Normalize `APP_URL` to end with `/` in `playwright.config.js`
 - `API status: no call` is expected for a local run that cannot reach the backend;
@@ -145,7 +145,7 @@ Before any task:
   "untestable"; a UI change with no `ui-tester` run is a readiness blocker
   (`pr-readiness-reviewer`).
 
-## Rendered-verification gate (visual changes) (owner ruling, 2026-07-22)
+## Rendered-verification gate (visual changes)
 
 A rendered-UI change is not done until Playwright rendered the changed surface
 and asserted the *visible outcome*: add or extend a scenario asserting that
@@ -156,7 +156,7 @@ green", "it will run in CI".
 - **Auth-gated surfaces:** the check is **`qa-live`**; not verified until its live
   step **passed for it**. Until then report *pending visual verification*.
 
-## Persistence matrix (changes that save data) (owner ruling, 2026-10-16)
+## Persistence matrix (changes that save data)
 For any change that creates, edits or deletes saved data (the stale-copy bug:
 right after Save, wrong on reopen, right after refresh):
 
@@ -173,7 +173,7 @@ right after Save, wrong on reopen, right after refresh):
      downstream page). Name them before testing.
   A value that differs between checkpoints is a stale-state bug, even when the
   last checkpoint is right.
-- **An owner-reported bug starts as a failing test.** Write the owner's exact
+- **An user-reported bug starts as a failing test.** Write the user's exact
   steps as a Playwright test, run it, and see it FAIL before touching the code.
   Fix, then see it pass. The test stays in the suite as the regression guard.
 - **Report it as a grid**: operations down, checkpoints across, PASS/FAIL in
@@ -187,7 +187,7 @@ right after Save, wrong on reopen, right after refresh):
   *pending live verification* (`git.md` → *Before merging*); the change is not
   done until the posted grid is full.
 
-## Assert the outcome, not the mechanism (owner ruling, 2026-08-01)
+## Assert the outcome, not the mechanism
 **Name the observable outcome first, then assert against it** ("the legend
 opens"), never the mechanism ("the click handler fires").
 - **Driving the app the way you built it.** Exercise the **whole input surface**:
@@ -215,7 +215,7 @@ modality, untested state or transition, asserted proxy, unmodelled data, single
 identity, **stubbed subject**, or **occluded control** (below). "More tests"
 naming none of them misses.
 
-## Stub the collaborators, never the subject (owner ruling, 2026-08-18)
+## Stub the collaborators, never the subject
 
 A stub stands in for what the test does not claim to prove; stubbing the claim
 itself makes every pass vacuous.
@@ -229,7 +229,7 @@ itself makes every pass vacuous.
 - CDN-loaded libraries: nothing in CI runs the real code unless a harness routes
   it in deliberately.
 
-## Layered UI: rendered is not reachable (owner ruling, 2026-08-18)
+## Layered UI: rendered is not reachable
 
 `offsetParent` proves painted, not reachable.
 - **Hit-test, don't just render-test.** For a control that must stay usable while
@@ -286,8 +286,7 @@ surface the gate names (#322).
   overlay: open it, then dismiss via its close/X/Cancel control AND Escape AND
   the backdrop (where one exists), asserting the container is actually hidden
   after each (DISMISS).
-- **Overlays fit and scroll, on an iPhone too** (owner ruling, 2026-10-25;
-  `design.md` → *iPhone and iPad*). Before its dismissers run, every overlay or
+- **Overlays fit and scroll, on an iPhone too**. Before its dismissers run, every overlay or
   pop-over a control opened (a dialog, the ⋮ menu, Archived (N), a type-ahead
   list, any ARIA menu or listbox) must fit the visible screen and scroll by
   finger: nothing cut off by `overflow: hidden`, nothing pinned past the screen
@@ -304,7 +303,7 @@ surface the gate names (#322).
   `APP_PAGES` so each gets the load gate (ENTRY), and give rich pages their own
   suite. A page with zero tests is a release blocker.
 - **Three viewport classes, declared in the runner's project list.**
-  `global.md` requires laptop, tablet AND phone: `playwright.config.js` declares a
+  `.main/CODE_RULES.md` requires laptop, tablet AND phone: `playwright.config.js` declares a
   project in each class (scenarios run only at declared widths; S4 sets 390
   itself). A green suite is no evidence: read the `projects` list, or let
   `check-ui-viewports.js` (run by the `ui-suite` composite on every UI job) read it:
@@ -424,14 +423,12 @@ pre-existed" needs a run on the parent commit.
 When fixing failures without a human in the loop (CI triage, or the ui-tester
 loop in *QA before merge*), stop before thrashing:
 - **Cap attempts** — at most 3 fix attempts on the same failure, then escalate
-  (the `global.md` 3-failures gate; the ui-tester loop's 3 rounds are this cap).
+  (the 3-failures stop of `.main/GUARDRAILS.md` section 2; the ui-tester loop's 3 rounds are this cap).
 - **Watch the diff** — if a "fix" balloons or starts touching files unrelated to
   the failure, stop: that signals the diagnosis is wrong. Re-diagnose from the
   evidence rather than piling on more changes.
-- **Re-verify each attempt fresh** (`global.md` → *Behavior Rules* → evidence before assertions) —
+- **Re-verify each attempt fresh** (`.main/CODE_RULES.md` section 4) —
   never assume the previous fix held.
 
 ## Escalation
-Canonical stop-and-ask gates live in `global.md` → *Escalation Rules*; they apply
-here unchanged (file deletion, workflow triggers, 3+ CI failures, multi-file core
-logic).
+`.main/GUARDRAILS.md` section 2 and `.main/CODE_RULES.md` section 5.

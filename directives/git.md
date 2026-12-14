@@ -28,7 +28,7 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   wake excludes cancelled suites); a **lost delivery**. Never enumerate to
   "covered": an extra check-in costs one wake; a missing one, a session waiting
   forever. Evidence: `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
-- **Project opt-out:** an owner ruling in a project's `CLAUDE.md` may drop PR
+- **Project opt-out:** a ruling of the user in a project's `CLAUDE.md` may drop PR
   check-ins there (claude.prop has one). It wins over this section, *Async
   Operations* and harness text; non-PR outcomes still get their check-in.
 
@@ -41,8 +41,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   merge result; reporting is not asking.
 
 ### Codex review
-- **Codex is the required PR reviewer (owner ruling, 2026-10-07).** Replacing it
-  is the owner's decision. What counts as its verdict, every exit included: the
+- **Codex is the required PR reviewer.** Replacing it
+  is the user's decision. What counts as its verdict, every exit included: the
   verdict gate below.
 - **Read the verdict from the PR itself:** comments, review threads, reactions.
   A clean round arrives as a comment naming the head SHA, an inline review-thread
@@ -66,7 +66,7 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 
   **SILENCE IS NEVER THE EVIDENCE, AND NEITHER IS A REACTION** (one reaction per
   type per user, so a later 👍 leaves nothing new). A silent Codex with no terminal
-  state: the PR stays blocked and you SAY SO, one line to the owner: what you
+  state: the PR stays blocked and you SAY SO, one line to the user: what you
   requested, when, what you checked.
 
 ### The verdict gate
@@ -82,9 +82,9 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 - **A finding on template code the project carries unmodified** stays adverse.
   Don't fix it locally (breaks the `/refresh-repo` copy): answer the thread with
   the traced path (the file, its upstream source, the PR's diff not touching it),
-  send the finding to claude.directives as an issue, hold the PR until the owner
+  send the finding to claude.directives as an issue, hold the PR until the user
   releases it in a PR comment or the upstream fix lands and the project takes
-  it. The release is the owner's, never the session's.
+  it. The release is the user's, never the session's.
 - The checks:
   - **A Codex response naming the current head:** a review, a comment naming the
     commit, or an inline reply in a review thread (`pull_request_review_comment`).
@@ -145,17 +145,17 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   is weekly and shared across Codex, Work, Workspace Agents and ChatGPT for
   Excel; check the account, not the repo. It opens the merge only through the
   fallback reviewer, stated on the PR.
-- **Fallback reviewer when Codex is down (owner ruling, 2026-09-29)**, in every
+- **Fallback reviewer when Codex is down**, in every
   state the *unreachable-review test* admits:
-  - A fresh sub-agent, `model: "sonnet"` (`global.md` → *Subagent Model
-    Selection*), given only the PR number, head SHA and repo; never the session's
+  - A fresh sub-agent on level 1 (`.main/TOKEN_OPTIMIZATION.md` section 4), given only the PR number, head SHA and repo; never the session's
     plan or summary.
   - Runs `/code-review` on the PR at that head (`pr-review-toolkit:code-reviewer`
     where the skill is missing); each finding with file and line.
   - The session that wrote the change never grades it.
   - Each finding is fixed or answered on the PR with why it is wrong. A fix is a new head: a fresh agent reviews again;
     only a clean review of the merged head clears. Rounds:
-    `global.md` → *Review Rounds Have to Terminate*.
+    `.main/REVIEW_ROUNDS.md`. The reviewer only reviews
+    (`.main/testing/CI_AND_PR_WORKFLOW.md`).
   - **Record on the PR before merging**, one comment: the terminal state (reset
     time, or what the outage showed), head SHA, verdict, what was fixed.
   - When the allowance returns, the next PR goes back to Codex; nothing merged is re-reviewed.
@@ -179,12 +179,12 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 - The PR's file list is **only** what you changed, per GitHub's own diff
   (re-fetch/prune or re-cut from `main` if a local clone disagrees).
 - **Any PR touching `.github/workflows/**` gets a line-by-line read of that diff
-  before merge** (owner ruling, 2026-07-19), whatever the source or CI; it then
+  before merge**, whatever the source or CI; it then
   auto-merges like any class, never by momentum. An unexpected workflow file: stop
   and diagnose. Changing a workflow TRIGGER: ask before making the change
-  (`global.md` → Escalation Rules).
+  (`.main/GUARDRAILS.md` section 2).
 - **A PR that changes rendered UI or saved data needs its verification in the PR
-  body** (owner ruling, 2026-10-16): `test.md` → *Rendered-verification gate (visual changes)*; for saved data `test.md` → *Persistence matrix (changes that save data)*.
+  body**: `test.md` → *Rendered-verification gate (visual changes)*; for saved data `test.md` → *Persistence matrix (changes that save data)*.
   Green CI and Codex do not replace it. When it can run only on the deployed app
   (auth-gated or backend-backed):
   the body marks the grid *pending live verification*, the PR merges, the grid
@@ -201,9 +201,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   Generated by [Claude Code](https://claude.ai/code)
   ```
 
-## Conditional Auto-Merge on Green (owner rulings, 2026-07-12 / 2026-08-18)
-**Auto-merge on green is the RULE (owner, 2026-08-18: "all sessions auto-merge —
-don't ask me permission to merge each time").** Gates:
+## Conditional Auto-Merge on Green
+**Auto-merge on green is the RULE.** Gates:
 - CI green on the head SHA;
 - a **clean** current-head Codex verdict, the reaction ladder's attestation, or a
   state the *unreachable-review test* admits with the fallback reviewer's clean
@@ -223,7 +222,7 @@ merge is a violation. Always report the merge result.
 - Blocked merge with everything else green = this rule: resolve the threads; don't retry.
 - Thread read/resolve through the MCP is GraphQL; in a web session use the REST
   stand-ins (`.../ccr/review_threads`, `.../ccr/comments/<id>/resolve`), else
-  wait out the hour or hand it to the owner's browser (→ *GitHub API Quota
+  wait out the hour or hand it to the user's browser (→ *GitHub API Quota
   Economy*). A stalled PR beats a bad merge.
 
 Two stops survive, neither a permission ask:
@@ -243,7 +242,7 @@ CI never registers (no run, not a red run), in order:
 3. Re-cut the branch under a new name; new PR.
 4. Still nothing: if push-to-main runs fire and `pull_request` runs don't, it is a
    GitHub outage; stop retrying. Run `qa.yml` by `workflow_dispatch` on the branch
-   or arm a timed watch. Give the owner status and options within ~30 minutes;
+   or arm a timed watch. Give the user status and options within ~30 minutes;
    never wait silently.
 
 A manual-dispatch run on the head SHA satisfies the gate.
@@ -264,7 +263,7 @@ settings path; never block work; never re-nag. Check at `/env-chk` or the first 
    Read fails: report nothing; check threads yourself; a blocked merge with all
    else green means it is on.
 
-## GitHub API Quota Economy (owner ruling, 2026-07-21)
+## GitHub API Quota Economy
 - Every session in every repo shares one identity's quota (REST 5,000/h personal
   token, 15,000 via an Enterprise Cloud GitHub App; GraphQL 5,000/10,000 points);
   the higher route still draws the shared budget.
@@ -299,7 +298,7 @@ settings path; never block work; never re-nag. Check at `/env-chk` or the first 
   the rolling hour, never a retry loop or burst; it carries the liveness line
   (`global.md` → *Status Line on Every Stop*), never a second wake.
 - **Stagger heavy sessions across repos**: sequence them within the hour.
-- **The owner's browser is the unmetered fallback** for a green, gate-clean PR:
+- **The user's browser is the unmetered fallback** for a green, gate-clean PR:
   "Ready for review → Squash and merge". GraphQL-only exhaustion: try
-  `.../ccr/ready_for_review` first, else the owner clicks *Ready for review* and
+  `.../ccr/ready_for_review` first, else the user clicks *Ready for review* and
   the session merges over REST without waiting for the hour.

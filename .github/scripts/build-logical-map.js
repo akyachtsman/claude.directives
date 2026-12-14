@@ -436,7 +436,7 @@ const FLOW = [
   ['global.md', '/env-chk', 'gov', 'Session Start: run'],
   ['global.md', 'session-mechanics.md', 'det', 'details in'],
   ['/env-chk', 'scope-chk', 'run', 'runs', 'a', 'run the `scope-chk`'],
-  ['global.md', '/diagnose', 'det', 'proposing work: detail in'],
+  ['global.md', '/diagnose', 'det', 'finds a cause with'],
   ['global.md', '/sdd-loop', 'gov', 'builds with'],
   ['global.md', '/commit-chk', 'gov', 'verifies with'],
   ['global.md', 'hosting-mechanics.md', 'det', 'details in'],

@@ -8,8 +8,8 @@ Every token and model rule, for every project. The model for each level and its 
 - One job per thread. New work gets a new thread.
 - A scheduled run writes its record to a file that later runs read. It wakes a standing thread
   only when it pushed something or needs the user.
-- Resume a reviewer, helper or thread only if its last request was under an hour ago and its
-  history is still needed. Otherwise start fresh.
+- A reviewer starts fresh for each review; never resume one. Resume a helper or thread only if
+  its last request was under an hour ago and its history is still needed. Otherwise start fresh.
 - Above about 250k tokens: batch steps, skip calls that add nothing, start a long new job in a
   fresh thread. Swap a standing thread only at a cold wake above about 250k tokens, with the user's
   yes; never on a schedule.
@@ -26,7 +26,7 @@ Every token and model rule, for every project. The model for each level and its 
 | 2 | Judgment, or work where a wrong answer is costly or hard to undo. |
 | 3 | Deep analysis. |
 
-- A thread and a coordinator run on level 1 unless section 3 or the project's entry file says
+- A thread and a coordinator run on level 1 unless section 3 or the project's own list says
   otherwise.
 - The level follows the work, not the topic and not a word in the ask.
 - Whoever starts a thread picks its level and passes that level's model id on every start. Never
@@ -57,8 +57,9 @@ line quotes both.
 | 2 | `negotiate` | A negotiation or complaint. |
 | 3 | `deep` | The user writes "deep analysis" or asks for a stronger model, or a tool that worked has stopped working ([TOOL_USE.md](TOOL_USE.md)). Nothing else starts on level 3. |
 
-- **A project's own list.** A project's entry file lists the other work that starts on level 2 in
-  that project, with a category id for each. Work on neither list starts on level 1.
+- **A project's own list.** A project lists the other work that starts on level 2 in that project,
+  with a category id for each: a code project in `.main/PROJECT.md`, chat.EA in its own
+  `TOKEN_OPTIMIZATION.md`. Work on neither list starts on level 1.
 - First match wins: the user's word; `deep`; `investigate` or `design`; the project's own list;
   then the matching level-1 category.
 - Unsure between `rules` and `design`: `design`. Unsure between level 1 and 2: costly and hard to

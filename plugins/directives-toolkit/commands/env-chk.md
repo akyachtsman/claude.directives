@@ -77,7 +77,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    diagnostic and must cost less than what it warns about.
    - `directives/` → no action; rules are fetched live (re-read them now if mid-session)
    - `templates/` → installed copies may be stale → run `/refresh-repo`, which
-     runs only on the OWNER's own ask (`global.md` → *Owner-Only Commands*),
+     runs only on the OWNER's own ask (`global.md` → *User-Only Commands*),
      so this session does not start it on its own. Say so, and give the
      step: send `cmd refresh-repo` in this session or thread.
    - `plugins/` → installed toolkit is behind; `/refresh-repo` can't fix it.

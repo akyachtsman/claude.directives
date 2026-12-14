@@ -90,7 +90,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   malformed data, things that won't run. For per-file correctness depth, review
   the TREE, not a diff: split it by top-level directory and launch one
   read-only review subagent per directory (Agent tool, `model: sonnet` per
-  `global.md` → *Subagent Model Selection*, run in parallel), each told to read
+  `.main/TOKEN_OPTIMIZATION.md` section 4, run in parallel), each told to read
   every file in its directory in full, report correctness findings with
   file:line, and edit nothing. Do not use `/code-review` for this: with or
   without a path it reviews a DIFF (a path target means that path's changes

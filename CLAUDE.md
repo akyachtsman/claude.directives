@@ -78,26 +78,24 @@ Repo-specific delta:
    already queued.
 
 ## Opus-Start List (owner ruling, 2026-11-16)
-`global.md` → *Token Cost and Session Models* applies here unchanged: this
-project's coordinator runs Sonnet 5.5, and a thread starts on Sonnet 5.5 unless
-its job is one of these, which start on Opus:
+`.main/TOKEN_OPTIMIZATION.md` applies here unchanged. Besides `investigate`, `design` and
+`negotiate`, these start on level 2:
 - CI and workflow redesign
 - Cross-repo rule rewrites
 
-Everything else (refresh PRs, UI moves, docs, config, PR upkeep) stays on Sonnet.
+Everything else (refresh PRs, UI moves, docs, config, PR upkeep) stays on level 1.
 
 ## Escalation rules
-`global.md` → *Escalation Rules* apply here unchanged — all four gates, not a
-subset. No repo-specific additions.
+`.main/GUARDRAILS.md` section 2 and `.main/CODE_RULES.md` section 5 apply here unchanged,
+all of them. No repo-specific additions.
 
-`global.md` → *A Knowing Deviation Is an Escalation* applies here too. Where a
-directive or rules file in this repo contradicts what the owner just said, follow
-its third bullet in order: raise the contradiction, quote both, **ask which
-stands**, and fix the record in the same change once he has answered.
+`.main/REPO_RULES.md` section 4 applies here too: a rules file in this repo that contradicts
+what the user just said is wrong; quote both, **ask which stands**, and fix the record in the
+same change once the user has answered.
 
 ## Notifications (owner ruling, 2026-08-23)
 Keep the PR subscription until the PR merges, and never substitute a timer for it: `git.md` → *PR Lifecycle*.
-Heartbeat: `global.md` → *Status Line on Every Stop* — it rides on a wake that already happens.
+Heartbeat: `global.md` → *Async Operations* — it rides on a wake that already happens.
 
 No setting suppresses the `<wake reason=…>` envelopes themselves (verified
 2026-08-21) — don't hunt for a config toggle.

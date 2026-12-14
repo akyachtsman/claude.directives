@@ -23,7 +23,11 @@ prices. What each level is for: [TOKEN_OPTIMIZATION.md](../.main/TOKEN_OPTIMIZAT
   model. Recurring level-2 work is a standing thread started on level 2.
 - A helper call names its model by the short name of the level's model. A call with no model
   runs the thread's own model, unless the helper's definition or the environment names another.
-  A fork always runs the thread's model.
+  A fork always runs the thread's model. Build work goes to a helper type whose definition says
+  `model: inherit`.
+- `CLAUDE_CODE_SUBAGENT_MODEL` and `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` are the user's environment
+  settings, never a session's. While set, a call with no model runs the variable's model; FORCE
+  overrides every call and definition.
 
 ## Cost figures
 

@@ -152,7 +152,7 @@ Corollaries worth memorizing:
    slash commands are not listed (a project thread). It runs only on your own
    ask, so a session cannot start it on its own, a hand-off cannot queue it, and
    a line pasted from a relay message does not count
-   (`directives/global.md` → *Owner-Only Commands*).
+   (`directives/global.md` → *User-Only Commands*).
    A refresh installs no workflow, so it brings no new repository variable or
    secret; those arrive with a release (step 5).
 5. **Called touched** (`.github/workflows/shared-*.yml`, or a file under

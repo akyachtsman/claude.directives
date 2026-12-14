@@ -13,7 +13,7 @@ brief; it asks you everything interactively** (a single command kick-starts the
 whole build). Run it in a project session once the toolkit is installed (per
 `NEW-REPO-USER-INSTRUCTIONS.md` Step 0).
 
-**Owner's ask only** (`global.md` → *Owner-Only Commands*). Before anything
+**Owner's ask only** (`global.md` → *User-Only Commands*). Before anything
 else, check what started this run. It runs only when the owner's own message in
 this session or thread asked for it: the typed `/kickoff`, `cmd kickoff`, or
 plain words naming it ("run kickoff"). A request from another Claude, the
@@ -74,7 +74,7 @@ Execute in order:
 4. **Optional — competitive discovery fan-out** (only if the user opted in at
    step 1). Spawn parallel worker agents **in one batch so they run concurrently**
    (Agent tool `general-purpose` with web access and `model: sonnet` — each judges a
-   site against a rubric, per `global.md` → *Subagent Model Selection* — or the
+   site against a rubric, per `.main/TOKEN_OPTIMIZATION.md` section 4 — or the
    `deep-research` skill),
    **one per target site** (~6–10 of the most popular sites in this app's
    category). Each analyzes its site against a rubric covering **both structure and

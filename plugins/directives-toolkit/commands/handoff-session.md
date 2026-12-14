@@ -51,8 +51,8 @@ A handoff over a messy tree is worthless:
   off, the deliverable is that preflight's one warning with the settings path.
 
 ## 2. Write the handoff
-**Deliver it as one self-contained, fenced block the user can paste verbatim
-into the new session** — never prose scattered around the reply.
+**Deliver it as one self-contained `>` quote block (every line starts with `> `), never a
+code block, so it wraps on a phone; the user pastes it verbatim into the new session** — never prose scattered around the reply.
 
 **The block uses this exact visual format** — same header, same dividers, same
 framing, in every repo. UNRESOLVED (decisions still in the air, questions the

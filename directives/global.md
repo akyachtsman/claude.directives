@@ -353,6 +353,8 @@ Fires when starting a thread, waking one, resuming an agent, and past about 250k
   (its `CLAUDE.md` before the split)
   (`templates/project/PROJECT.md` → *Opus-Start List*). No list: all Sonnet.
 - Haiku only for search subagents (→ *Subagent Model Selection*).
+- Fable (level 3, `deep`) only when the user writes "deep analysis" or asks for a stronger model, or a tool that worked has stopped working.
+- Levels, categories and model ids: `.main/TOKEN_OPTIMIZATION.md`, `.claude/MODEL_NAMES.md`.
 
 ## Burst Intake — Multiple Asks at Once (owner ruling, 2026-08-18)
 - Two or more independent asks pending in a turn: decompose at once.

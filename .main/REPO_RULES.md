@@ -127,6 +127,11 @@ rule stay as written.
 
 ## 9. Fixing a conflict and improving the design
 
+- **A rule error is fixed at its root.** A rule that is missing, repeated, contradicted, stale or
+  not reaching a project: before any fix, analyse the whole structure (this file, the shared index,
+  every home file, the five directives, the project's own files) for why it happened and where else
+  the same cause acts. Fix the cause in every file in one change, never the one instance. Report
+  the cause with the fix.
 - A project fixes a line of its own that conflicts with a higher layer or is stale, without
   asking, by a pull request in its own repository. Deleting or loosening a safeguard is never such
   a fix. A line in a shared file goes to the keeper.

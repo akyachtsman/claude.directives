@@ -1,4 +1,4 @@
-// Extracts all file paths from backtick references in CLAUDE.md and verifies each exists.
+// Extracts all file paths from backtick references in CLAUDE.md and the internal files it routes to, and verifies each exists.
 // Two more passes below: doc citations in shipped files, and relative links in HTML pages.
 // Paths are matched as: `path/to/file.ext` — must contain a / and a . to qualify.
 // Dot-paths (.claude/, .github/) ARE validated here: this script runs only in
@@ -9,7 +9,9 @@ import { join, posix } from 'path';
 import { execFileSync } from 'child_process';
 import { parse as parseHtml } from 'parse5';
 
-const raw = readFileSync('CLAUDE.md', 'utf8');
+// CLAUDE.md and the internal files it routes to (CLAUDE.md → *Where to read*).
+const raw = ['CLAUDE.md', 'docs/internal/layout.md', 'docs/internal/local-gate.md', 'docs/internal/toolkit.md']
+  .map(f => readFileSync(f, 'utf8')).join('\n');
 // Strip fenced code blocks first so their contents aren't matched as inline-code paths.
 const content = raw.replace(/```[\s\S]*?```/g, '');
 const matches = [...content.matchAll(/`([^`\n]+\/[^`\n]+\.[^`\n]+)`/g)].map(m => m[1]);

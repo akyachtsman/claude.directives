@@ -345,7 +345,7 @@ jobs:
       - name: Check the release plan picks the version and notes it claims
         run: node .github/scripts/release-plan-cases.js
 
-      # CLAUDE.md's Local gate is this job, run by run-local-gate.py from this
+      # The local gate (docs/internal/local-gate.md) is this job, run by run-local-gate.py from this
       # file, so a step added here is run locally with no second list to edit.
       # The runner is trusted when it says OK, so it has cases like any guard:
       # each step-running rule GitHub's runner follows, and each refusal.
@@ -448,7 +448,7 @@ jobs:
       - name: Overlay fit cases (Chromium + WebKit)
         run: node .github/scripts/check-fit-cases.js
 
-      # Keep in sync with CLAUDE.md "Local gate": the maps' HTML is validated
+      # Keep in sync with docs/internal/local-gate.md "Local gate": the maps' HTML is validated
       # here on every run (locally it's only needed when a map changed).
       - name: Validate map HTML
         # legacy-peer-deps: html-validate declares optional peers (vitest, jest,

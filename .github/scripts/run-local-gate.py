@@ -43,7 +43,7 @@ Every step runs even after one fails, so one run lists every failure; a step
 can still fail BECAUSE an earlier one did (an install). Exit 0 when all pass,
 1 when any fails, 2 when the job cannot be run as written.
 
-Run it AFTER `git add` (CLAUDE.md → *Local gate*): several checks enumerate
+Run it AFTER `git add` (docs/internal/local-gate.md → *Local gate*): several checks enumerate
 `git ls-files`, which cannot see a file not yet staged.
 
 Usage:

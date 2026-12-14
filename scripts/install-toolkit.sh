@@ -108,7 +108,7 @@ soft "" "" claude plugin install frontend-design@claude-code-plugins   # optiona
 soft "not_installed" "not found in installed plugins" claude plugin uninstall hookify@claude-code-plugins
 soft "not_installed" "not found in installed plugins" claude plugin uninstall hookify@claude-code-plugins --scope project
 # plugin-dev: the authoring authority for this toolkit's own commands, agents and
-# hooks (CLAUDE.md -> Toolkit changes). Registering a marketplace does NOT attach
+# hooks (docs/internal/toolkit.md -> Toolkit changes). Registering a marketplace does NOT attach
 # its plugins, so naming it as an authority without installing it left the
 # requirement unmeetable in a clean environment.
 soft "" "" claude plugin install plugin-dev@claude-code-plugins        # optional

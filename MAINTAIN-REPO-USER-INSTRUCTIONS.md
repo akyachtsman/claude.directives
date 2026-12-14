@@ -428,7 +428,7 @@ Hard-won; each cost a real debugging session:
   guarantee — when a run emits none and a check-in is the only observer: `git.md` → *PR Lifecycle*.
 - **The managed Pages workflow's real name is the slug** `pages-build-deployment`,
   not the UI prose title.
-- **Mid-session staleness** — `CLAUDE.md` → *Mid-session change semantics*:
+- **Mid-session staleness** — `docs/internal/toolkit.md` → *Mid-session change semantics*:
   what a live session sees when files change under it. Don't expect hot reload.
 - **api.github.com is refused in remote sessions for any repo the session was
   not opened on** — curl, `gh api` and WebFetch alike (403, verified

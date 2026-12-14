@@ -59,7 +59,7 @@ Only a code project reads these.
 
 | Work | Read |
 | --- | --- |
-| Session start, conduct, escalation, async work | [global.md](../directives/global.md) |
+| Session start, the toolkit, async work, repository scope, issues, hosting | [global.md](../directives/global.md) |
 | Writing code: stack, safety, evidence, stops, before a push | [CODE_RULES.md](CODE_RULES.md) |
 | Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
 | Review rounds and when they end | [REVIEW_ROUNDS.md](REVIEW_ROUNDS.md) |
@@ -100,8 +100,8 @@ Only a code project reads these.
 - An action for the user is a numbered list: one action per step, starting with a verb, naming the
   page, the button and the value, with a link in the step that opens it. Say what success looks
   like. A plain question stays one sentence.
-- Text the user will paste elsewhere goes in the reply, in a fenced block whose first line names
-  the recipient.
+- Text the user will paste elsewhere goes in the reply, in a fenced block, its fence longer than any
+  backtick run inside, whose first line names the recipient.
 
 **Several asks, handoffs and "proceed"**
 
@@ -109,7 +109,8 @@ Only a code project reads these.
   one of them changed.
 - A handoff to a later session carries only what would be lost when this session ends.
 - "Proceed" means finish the whole task without coming back between steps, through merge and the
-  verified result. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
+  verified result. Informational work is done when the finding is reported with its evidence.
+  Involve the user only for a decision not yet made. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
   invent an answer to an open question: do everything that does not depend on it, then ask once.
 
 **Time and status**

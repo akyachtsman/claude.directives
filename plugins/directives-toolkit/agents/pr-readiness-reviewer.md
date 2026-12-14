@@ -1,6 +1,6 @@
 ---
 name: pr-readiness-reviewer
-description: "Use this agent when a branch needs its final readiness ruling before a pull request is opened or merged. Typical triggers include the last step of test.md's QA before merge, a session about to mark a draft PR ready, and an owner asking whether a branch can merge. It confirms tests, lint/build, required reports and CI readiness, and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when a branch needs its final readiness ruling before a pull request is opened or merged. Typical triggers include the last step of test.md's QA before merge, a session about to mark a draft PR ready, and a user asking whether a branch can merge. It confirms tests, lint/build, required reports and CI readiness, and changes nothing. See \"When to invoke\" in the agent body."
 tools: Read, Glob, Grep, Bash, mcp__github__pull_request_read
 model: sonnet
 color: blue

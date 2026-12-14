@@ -9,14 +9,14 @@
 - **Stack:** [fill in]
 - **Build:** none
   <!-- The default. An opted-in build replaces "none" with the need it serves,
-  the owner's sign-off with its date, the build command and output directory
+  the user's sign-off with its date, the build command and output directory
   that the pages-deploy.yml and qa.yml callers pass as build-cmd and site-dir, and the
   build inputs qa.yml carries as BUILD_PATHS (global.md, Hosting & Deployment). -->
 - **Branch policy:** Develop on a `claude/<name>` feature branch; PRs target `main`
 
 ## Design
 This project uses the house style (`directives/design.md`), adopted at kickoff
-via `/design-intake`; a palette or fonts of its own only by owner ruling,
+via `/design-intake`; a palette or fonts of its own only by user ruling,
 recorded here with its date. It lives in:
 - `styles/tokens.css` — brand primitives (color, type, spacing, radius, shadow)
 - `styles/components.css` — the house components
@@ -31,10 +31,9 @@ recorded here with its date. It lives in:
 | Validate HTML | `npm_config_legacy_peer_deps=true npx html-validate index.html` (the env var stops npm 10 crashing on html-validate's optional peers since vitest 5.0.5; with a `Build:`: run the build, then validate the generated HTML under `SITE_DIR`, never the source root) |
 
 ## Opus-Start List
-Per `global.md` → *Token Cost and Session Models*: every thread starts on Sonnet 5.5
-unless its job is on this list, and whoever starts the thread picks its model then.
-- [fill in: the jobs where being wrong costs more than the model does — or write
-  "none" to keep every thread on Sonnet 5.5]
+This project's own level-2 list (`.main/TOKEN_OPTIMIZATION.md` section 3): work that starts on
+level 2 here besides `investigate`, `design` and `negotiate`, each with a category id.
+- [fill in: the jobs where being wrong costs more than the model does, or write "none"]
 
 ## Project-Specific Security Constraints
 - [List any accepted security trade-offs, e.g. client-side token usage]

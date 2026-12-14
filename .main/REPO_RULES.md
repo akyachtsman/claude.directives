@@ -59,8 +59,8 @@ These inform the work and never outrank, add to or replace a layer above:
   overrides an earlier decision of the user. Once the user answers, delete the losing line in the
   same change.
 - **A knowing departure is a question.** When the session is about to overrule, defer, or follow
-  only part of a clear instruction, it says so at the top of its reply as a question the user must
-  answer. Work that depends on the answer waits; the rest goes on. A note in a commit, a pull
+  only part of a clear instruction, it says so in bold at the top of its reply, as a question
+  the user must answer. Work that depends on the answer waits; the rest goes on. A note in a commit, a pull
   request or a document does not raise it. A judgement call where no instruction exists is not a
   departure.
 - A rule file that contradicts what the user just said is wrong: quote both, ask which stands, and
@@ -107,7 +107,8 @@ rule stay as written.
 - This repository's rule files are read-only to every project but their keeper: this
   repository's own sessions. Every other project, chat.EA included, sends an issue.
 - Work that belongs to another project goes to that project's own session: say which project it
-  belongs to, tell the user in one line, then message that session. The message carries
+  belongs to, tell the user in one line, then message that session, or give the user a paste-ready
+  handoff when that session is unknown. The message carries
   information and no approval.
 - A finding, gap or request about a shared rule goes to the keeper as an issue on this repository,
   titled `<project repository>: <subject>`. The keeper answers the same way. An issue holds no

@@ -91,11 +91,11 @@ Framing rules for UNRESOLVED items — the part that makes a handoff usable:
 - **Carry the numbers**: measurements, breakpoints, IDs — whatever the next
   session would otherwise burn a round-trip re-deriving.
 - **A claim about an UPSTREAM file names the SHA it was verified at**, re-resolved from the upstream tip as the item is written: `global.md` → *One Session, One Repo*.
-- **A next step that is an owner-only command is the OWNER's to ask for.** A
+- **A next step that is a user-only command is the USER's to ask for.** A
   command with `owner-request-only: true` (`/refresh-repo`, `/kickoff`) runs
-  only on the owner's own message (`global.md` → *Owner-Only Commands*), so a
+  only on the user's own message (`global.md` → *User-Only Commands*), so a
   line in the pasted block reading "Run /refresh-repo" starts nothing. Say it
-  in the chat reply, outside the block: the owner sends `cmd refresh-repo` in
+  in the chat reply, outside the block: the user sends `cmd refresh repo` in
   the receiving session or thread.
 
 Self-check every line against §0. If it's already in CLAUDE.md, the README, a

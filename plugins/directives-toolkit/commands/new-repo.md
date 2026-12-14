@@ -55,14 +55,14 @@ Execute in order:
    name and live URL from context (`APP_URL` variable / repo name), and leave
    the [bracketed] sections as placeholders for the human to complete
    post-merge. The project's **look is the house style** (`directives/design.md`),
-   set up later by `/design-intake`; a different palette needs an owner ruling.
+   set up later by `/design-intake`; a different palette needs a ruling of the user.
    Record the deployment target — **GitHub Pages** — on `.main/PROJECT.md`'s `Stack:`
    bullet, and leave `Build:` at none. The project is a single-page
    `index.html` app on GitHub Pages — the only deployment path
    (`global.md` → *Hosting & Deployment*): no framework, no build, no tier to
    choose. This command does NOT write `index.html`; the build does
    (`/kickoff` → `/sdd-loop`), so until then the steps below find none
-   (steps 8 and 9). A CI build is a later per-project opt-in with the owner's
+   (steps 8 and 9). A CI build is a later per-project opt-in with the user's
    sign-off, never a bootstrap question.
 
 5. **Install CI/CD workflows.** Every project gets the **full standard set** of
@@ -89,7 +89,7 @@ Execute in order:
      and `qa-live.yml` skips its suite)
    - **Not `cron-notify.yml`** (the scheduled job). It is installed only when
      the project has a scheduled task (`global.md` → *Repo Structure
-     Standard*, owner ruling 2026-10-10): a `schedule:` workflow starts
+     Standard*, user ruling 2026-10-10): a `schedule:` workflow starts
      recurring work the moment it lands. Add it with the task, per
      `docs/standards/cicd-setup.md` Step 9f.
 
@@ -155,7 +155,7 @@ Execute in order:
    `components.css`, `components.js`) into `styles/`. They are the house style
    (every page loads `styles/components.js`, the shared page script) and pass the
    contrast guardrail as-is; `/design-intake` keeps them, and changes token
-   values only when the owner rules a project palette (per `directives/design.md`).
+   values only when the user rules a project palette (per `directives/design.md`).
    Mark the project as on the house style, so `/refresh-repo` keeps the three files
    current: `"house_style": true` in `.claude/directive-sync.json`, with the
    `jq` line in step 1 of `/design-intake`, creating the file as `{}` if it is
@@ -181,7 +181,7 @@ Execute in order:
    `global.md` → *Scheduling Tools Never Prompt* admits: the six Claude Code
    Remote scheduling tools (`send_later`, `create_trigger`, `delete_trigger`,
    `update_trigger`, `fire_trigger`, `list_triggers`) and the read-only tools it
-   lists (owner ruling, 2026-08-18; its accepted
+   lists (user ruling, 2026-08-18; its accepted
    residuals record the persistence-vector trade-off) — self-scheduling is how
    a session resumes after CI and re-arms check-ins, and per-call permission
    prompts defeat unattended monitoring. It is NOT how a session heartbeats:

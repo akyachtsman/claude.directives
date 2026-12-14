@@ -1,15 +1,15 @@
 # Design Standard
 
-**One house style binds every project** (owner rulings, 2026-10-19): familiar,
+**One house style binds every project**: familiar,
 universal controls and icons; never a custom design. The same act gets the same
 word, icon, place and confirmation everywhere. Each group below gives ONE way,
 from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
 - **Building a screen:** do what its group says, with the shared component it
   names (→ *Tokens & components*). Never a second one beside it.
-- **No group fits:** never invent. Ask the owner in product terms, record the
+- **No group fits:** never invent. Ask the user in product terms, record the
   answer as a ruling in the project's `CLAUDE.md`, and send it here as an issue so
   it joins the standard.
-- **A project ruling disagrees:** it wins in that project; tell the owner so this
+- **A project ruling disagrees:** it wins in that project; tell the user so this
   file is corrected or the exception recorded here.
 - **Known gaps:** the project's own `DESIGN-GAPS.md` at the repo root, one line
   per screen and group with its file. A change touching a listed screen fixes it
@@ -19,7 +19,7 @@ from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
 - New project: `/new-repo` copies `templates/styles/` (`tokens.css`,
   `components.css`, `components.js`) into `styles/`; `/design-intake` (`/kickoff`
   calls it) builds one approved **reference page**; every other page matches it.
-- **An existing project** moves once, by owner ruling (2026-10-19), with
+- **An existing project** moves once, by the user's ruling, with
   `/design-intake` step 1c, *Move an existing project* (#470), never at refresh.
   Three changes:
   1. **Make room, no visible change:** rename every own class under a house name
@@ -33,10 +33,10 @@ from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
      patterns, `legacy-` classes dropped, `DESIGN-GAPS.md` lines deleted.
   3. **Finish:** no `legacy-` class left: delete the legacy stylesheet and the
      empty `DESIGN-GAPS.md`.
-- **Palette or fonts** (tokens only) change only by owner ruling. `/design-intake`
+- **Palette or fonts** (tokens only) change only by the user's ruling. `/design-intake`
   imports the look from an image or screenshot (default, `frontend-design`
-  skill), Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP
-  (owner ruling, 2026-10-12). Components, words, icons and patterns never change
+  skill), Stitch HTML via Stitch's remote MCP, or Figma variables via a Figma MCP.
+  Components, words, icons and patterns never change
   with the palette. Several themes: each theme's tokens complete. Setup:
   `docs/guides/design-tooling.md`.
 
@@ -78,7 +78,7 @@ from conventions people know (Gmail, Drive, iOS, Windows, Material, Apple HIG).
 Plain HTML, CSS, vanilla JS on GitHub Pages, no build by default; owned by
 `global.md` → *Hosting & Deployment*. A utility library (Tailwind) needs the
 CI-build opt-in; replacing `tokens.css`/`components.css` with one is a further
-owner decision.
+decision of the user.
 
 ## 1. Principles
 1. **Familiar over clever.** Use the control and icon a person already
@@ -94,7 +94,7 @@ owner decision.
 5. **Never lose the person.** After any button in a window finishes or is
    cancelled, the person is back in that same window. Back returns to where they
    were, scroll position included.
-6. **Never hide information the owner relied on**, and **never truncate a
+6. **Never hide information the user relied on**, and **never truncate a
    label**: wrap it.
 7. **Say what happened, in plain words** (section 18).
 
@@ -104,7 +104,7 @@ owner decision.
 | Put something away, recoverably | **Archive** | Remove, Delete, Deactivate, Retire, Hide, ✕ |
 | Bring an archived thing back | **Restore** | Unarchive, Reactivate, Activate, Undo |
 | Destroy for good (rare) | **Delete permanently** | Remove, Archive |
-| A one-way archive (only by owner ruling) | **Permanently archive** | Archive, Retire, Delete |
+| A one-way archive (only by the user's ruling) | **Permanently archive** | Archive, Retire, Delete |
 | Take an assignment off (access, a group member, an attachment not yet saved); nothing is lost | **Remove** | Delete, Archive |
 | Create a new thing | **Add** *thing* (`+ Add item`) | New, Create, ＋ alone; **Create** only where the product already names the act so |
 | Keep the changes in a form | **Save** | OK, Done, Apply, Submit |
@@ -250,9 +250,9 @@ Every screen uses this for anything a person can put away and get back.
    item back and toasts "*Name* restored."
 6. **Nothing that says "can be restored" may be unrestorable.** A screen with no
    Archived (N) button must not promise recovery in its dialog.
-7. **Reasons:** archiving does not ask for a reason, unless the owner rules one
+7. **Reasons:** archiving does not ask for a reason, unless the user rules one
    is needed for a specific record.
-8. **Exceptions are owner rulings, not choices:** a one-way **Permanently
+8. **Exceptions are the user's rulings, not choices:** a one-way **Permanently
    archive** has no restore and says so before it happens; a thing held by
    someone else shows the padlock instead of the archive icon.
 9. **People** (staff, members) follow the same pattern: the menu says
@@ -479,7 +479,7 @@ Every UI works on desktop, tablet and phone. Design responsive-first:
 - Inputs: min **48px** high; input font **never below 16px** (prevents iOS zoom
   on focus).
 
-### iPhone and iPad (owner ruling, 2026-10-25)
+### iPhone and iPad
 Every design works on iPhone and iPad (WebKit, whatever the browser):
 - **Lists that pop up scroll by finger and fit the screen.** Every pop-over,
   ⋮ menu, type-ahead list and dialog fits the visible screen; a longer list
@@ -521,7 +521,7 @@ Non-negotiable, whatever the palette:
 - Honor `prefers-reduced-motion`.
 - Status is never conveyed by colour alone.
 - `textContent` for DOM text from any backend or user input, never `innerHTML`
-  (`global.md`). Never HTML-escape what goes into `textContent`, a `title`, a
+  (`.main/CODE_RULES.md` section 3). Never HTML-escape what goes into `textContent`, a `title`, a
   field's value or a dialog; escape only for `innerHTML`. QA fails the other (the
   escape-sink guard).
 
@@ -558,12 +558,12 @@ is checked by hand at 4.5:1 whenever one of its tokens changes; the full list:
 Short, calm transitions (≈0.15s ease). No bounce, spin, flash or heavy
 keyframes. Always honor `prefers-reduced-motion`.
 
-## Charts & data display (owner ruling, 2026-09-24)
+## Charts & data display
 Use the native **`dataviz`** skill for chart type, palettes, legends, axes and
 tooltips, with this project's `--color-*` tokens in place of its placeholder
 palette and section 14's colour meanings. *Accessibility* applies to series and legends.
 
-## Diagrams & connectors (owner ruling, 2026-09-24)
+## Diagrams & connectors
 Any node-and-edge surface: **every connector stays individually traceable to exactly one
 source→target pair**, at any zoom. The native `artifact-diagramming` skill owns
 the rest; read it first. Verify from edge geometry: no collinear overlap between

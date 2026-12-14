@@ -151,7 +151,7 @@ see your remotes is how you find out by running a gate against the wrong bytes.
 
 ## Token cost
 
-*Supports:* `directives/global.md` → *Token Cost and Session Models* — the five rules and the model defaults.
+*Supports:* `.main/TOKEN_OPTIMIZATION.md` — the thread cost rules and the levels.
 
 Every tool call re-sends the whole thread, so a thread's cost is not its own
 work but the sum of every re-read. Cached tokens are read at about 1/40 of

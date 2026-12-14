@@ -74,6 +74,10 @@ jobs:
       - name: Check required sections present
         run: node .github/scripts/check-sections.js
 
+      # One home for each rule: a directive never restates a .main/ file.
+      - name: Check each rule has one home
+        run: node .github/scripts/check-one-home.js
+
       - name: Check plugin + marketplace structure
         run: node .github/scripts/check-plugin.js
 

@@ -57,7 +57,7 @@ key decisions and their trade-offs. Must honor the constitution: the global
 directive's stack, plain HTML + JS with no framework and no build
 (`global.md` → *Hosting & Deployment*). A build is allowed only
 when the `Build:` bullet under *Project Overview* (`.main/PROJECT.md`, or `CLAUDE.md` before the split) records it, with its need and
-the owner's sign-off; read it there rather than asking again, and treat a
+the user's sign-off; read it there rather than asking again, and treat a
 missing bullet as no build. A plan that needs a build the project has not opted
 into then follows the opt-in procedure in `global.md` (confirmation, record, and
 every switch obligation); it is not restated here.
@@ -96,7 +96,7 @@ over spec + plan rather than hand-rolling a review.
 
 **Plan self-review (one adaptive pass) — before showing it to the user.** After
 drafting, launch a **fresh reviewer subagent** (Agent tool, clean context —
-browser-only path, `model: sonnet` — it is review work, per `global.md` → *Subagent Model Selection* — no extra servers) to score the plan 0–10 on
+browser-only path, `model: sonnet` — it is review work, per `.main/TOKEN_OPTIMIZATION.md` section 4 — no extra servers) to score the plan 0–10 on
 completeness vs the spec, simplicity matched to the brief's ambition, **failure-mode
 coverage**, and constitution-fit. Revise `plan.md` in place for anything under
 ~8, and require it to spell out the **data flow and main failure modes** before

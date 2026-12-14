@@ -19,25 +19,27 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   exactly why it survives every other pass. On 2026-08-21 a six-agent run
   produced 60 findings and flagged none of an entire React/Next.js-on-Vercel
   "production tier" — a scaffold, a directive section, CI wiring and command
-  prompts — that had arrived in a bulk import and was never put to the owner.
+  prompts — that had arrived in a bulk import and was never put to the user.
   Scope it narrowly or it becomes noise: a section only qualifies when it NAMES
   a specific vendor, product or stack as the company-wide choice ("X is the
   default backend", "deploy to Y"). A section that merely mentions a tool while
   explaining something else does not — and neither does one whose claim
-  explicitly DEFERS to an already-stamped ruling: the stamp lives at the source,
+  explicitly DEFERS to another section: the provenance lives at the source,
   so flagging the deferring copy is a false positive (`design.md` → *Stack*
-  names a stack and cites `global.md` → *Hosting & Deployment*, 2026-08-21). Across every file in `directives/` plus
-  `CLAUDE.md`, check each qualifying section for an `(owner ruling, <date>)`
-  stamp. Report any that has
-  none, naming the commit that introduced it
+  names a stack and cites `global.md` → *Hosting & Deployment*). Rules carry no
+  dates (`.main/REPO_RULES.md` section 5); git holds the provenance. Across every
+  file in `directives/` plus `CLAUDE.md`, find the commit that introduced each
+  qualifying section
   (`git log --oneline --reverse -S '<distinctive phrase>' -- <file>` — run
   `git rev-parse --is-shallow-repository` FIRST and `git fetch --unshallow` if
   true, or this reports the oldest commit REACHABLE rather than the origin and
   names the wrong commit; on 2026-08-22 it returned the bulk-import SHA for a
-  section that predated it by two months) and
-  whether that commit's message argues for the choice or merely carries it.
-  A rule with no stamp and no advocating commit is UNRATIFIED, not settled —
-  surface it for the owner to confirm or drop. Do not treat length of service
+  section that predated it by two months), and read whether that commit's
+  message records the user's ruling, argues for the choice, or merely carries it.
+  A text that used to carry an `(owner ruling, <date>)` stamp is ratified by it:
+  `git log -S 'ruling, 20' -- <file>` finds the stamp a later cleanup removed.
+  A rule with neither a ruling nor an advocating commit is UNRATIFIED, not settled —
+  surface it for the user to confirm or drop. Do not treat length of service
   as ratification.
 - **Time-sensitive facts.** Where the repo keeps a `TIME-SENSITIVE.md` (the
   directives repo does), run every row's check that is not marked ⏳ against what
@@ -47,7 +49,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   every other place in the repo that repeats the claim, which the fix finds by
   searching. A row that still holds is a PROPOSED date bump, applied only after
   approval like any other fix; a source's date is touched only where it carries
-  its own verification stamp, never an `(owner ruling, <date>)` stamp. Also
+  its own verification stamp, never a ruling. Also
   report anything the directives rely on about an outside system that has no row.
 - **Native parity.** Prefer a native Anthropic capability over one this repo
   maintains. Inventory from what is installed, never recall — three sources:
@@ -90,7 +92,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   malformed data, things that won't run. For per-file correctness depth, review
   the TREE, not a diff: split it by top-level directory and launch one
   read-only review subagent per directory (Agent tool, `model: sonnet` per
-  `global.md` → *Subagent Model Selection*, run in parallel), each told to read
+  `.main/TOKEN_OPTIMIZATION.md` section 4, run in parallel), each told to read
   every file in its directory in full, report correctness findings with
   file:line, and edit nothing. Do not use `/code-review` for this: with or
   without a path it reviews a DIFF (a path target means that path's changes

@@ -9,6 +9,7 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
   the least. Writing it again from nothing needs the user's say-so.
 - A small difference is a parameter, never a new file.
 - The pull request names what it reused, or why nothing fit.
+- Prefer the change that leaves the codebase the same size or smaller.
 - A feature that is not small: write what it must do before choosing how.
 
 ## 2. The stack
@@ -36,7 +37,10 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
 - Say which evidence it is: a check made to fail for its own reason and restored, or one only
   watched passing.
 - A command written into a rule, a skill or a brief is run or confirmed before it ships. Never
-  run a destructive command to test wording.
+  run a destructive command to test wording. A tool a project may lack ships with a
+  runtime check and a fallback.
+- A change the check is built to accept proves nothing. When the failure cannot be caused
+  safely, say so.
 - An answer that turns out wrong is corrected by naming the claim and replacing it.
 - A review comment is checked against the code, then applied or answered with the reason.
 
@@ -44,20 +48,25 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
 
 Stop and ask the user:
 
+- when a change touches more than one file's core logic;
 - when the checks have failed three times on the same issue with no progress;
 - before deleting a file that exists on the main branch;
 - before changing what triggers a workflow;
 - when a fix needs a secret the session lacks, would destroy data, or has a cause still unclear
   after every log is read.
 
+Tell the user at once, whatever else is running: production data loss, an auth or secret
+rotation, a billing or quota alert, a notification from a person.
+
 The stops of [GUARDRAILS.md](GUARDRAILS.md) hold beside these. Never ask the user to run a
 command ([TOOL_USE.md](TOOL_USE.md) section 5).
 
 ## 6. An approved plan
 
-- A plan the user approved covers every task in it. Go from task to task without asking again.
+- A plan the user approved covers every task in it. Go from task to task without asking again;
+  report at checkpoints instead of asking.
 - A started check is the signal to begin the next ready task.
-- No stop in section 5 is lifted by a plan. Work outside the plan needs the user.
+- No stop in section 5 and no merge stop of [git.md](../directives/git.md) is lifted by a plan. Work outside the plan needs the user.
 - When the plan is done, report and stop.
 
 ## 7. Before a push
@@ -73,7 +82,7 @@ The default branch is protected by a ruleset in GitHub. A local hook is not that
 
 - Scheduled and event-driven work runs as GitHub Actions workflows defined in the repository.
 - Agent tasks run as Claude scheduled tasks ([TOOL_USE.md](TOOL_USE.md) section 11).
-- No outside automation service.
+- No outside automation service and no database scheduler (`pg_cron` with an Edge Function).
 
 ## 9. Named exceptions
 

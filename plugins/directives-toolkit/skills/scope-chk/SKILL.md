@@ -22,7 +22,7 @@ Execute in order:
    `global.md` → *One Session, One Repo* forbids attaching another repository
    mid-session either way. A request targeting a different repo is answered by
    naming the repo it belongs to and doing none of it here, never by adding it.
-   It reaches that repo's own session by a direct message (heads-up to the owner
+   It reaches that repo's own session by a direct message (heads-up to the user
    first) or a paste-ready hand-off (`global.md` → *One Session, One Repo*);
    a report for claude.directives goes in an issue there (`global.md` → *Projects and claude.directives Talk in Issues*).
 

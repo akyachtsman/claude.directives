@@ -89,7 +89,6 @@
         "PR Lifecycle's unreachable-review test admits."
       ],
       "consumers": [
-        "directives/global.md",
         "plugins/directives-toolkit/agents/pr-readiness-reviewer.md"
       ],
       "mustNotMatch": [

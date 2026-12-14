@@ -103,7 +103,7 @@ runs from a `SessionStart` hook committed in the repo
 instead of only when the environment's cached Setup script does. The plugin loads
 at session start, so an update the hook fetches applies to the **next** session —
 verified 2026-08-17, the CLI says "Restart to apply changes". That is still
-self-healing without owner action, which the Setup-script route never was.
+self-healing without the user's action, which the Setup-script route never was.
 
 <details><summary>What the one-liner does / fallback if the fetch is blocked</summary>
 
@@ -191,7 +191,7 @@ higher-fidelity HTML. Re-run `/design-intake` to re-theme when you rule one. Det
 ### Scheduled email notifications (only with a scheduled task)
 `/new-repo` does not install the email kit: a `schedule:` workflow starts
 recurring work the moment it lands, so it is added when the project has a
-scheduled task (owner ruling, 2026-10-10), per `docs/standards/cicd-setup.md`
+scheduled task (user ruling, 2026-10-10), per `docs/standards/cicd-setup.md`
 Step 9f. Once installed, until the SMTP secrets are set the job emits a notice
 and skips (no failure). To turn it on, set the secrets and variables, then
 replace the body of `.github/scripts/notify-task.js`.

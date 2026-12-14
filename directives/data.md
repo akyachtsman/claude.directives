@@ -4,7 +4,7 @@
 Data access and backend standards for every project needing persistence, auth,
 realtime or storage. A project `CLAUDE.md` may add, never relax, these security rules.
 
-## Preferred Backend (owner ruling, 2026-08-22)
+## Preferred Backend
 - **Supabase is THE backend, permanently.** Use it before any custom server or
   other managed backend.
 - **Do not re-propose an alternative** without naming the capability Supabase
@@ -17,7 +17,7 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
 ## MCP Configuration
 - **Web sessions:** the Supabase connector; no project file.
 - **CLI / desktop:** `.mcp.json` at the repo root (`.claude/mcp.json` is never read).
-- `.mcp.json` is **gitignored** (owner ruling, 2026-10-08): it can hold an access
+- `.mcp.json` is **gitignored**: it can hold an access
   token. Add it to `.gitignore` at bootstrap. Local session setup, not project state.
 - **Destructive SQL from a Claude project thread.** The hosted Supabase MCP
   pauses `execute_sql` and `apply_migration` with a form when its detector fires:
@@ -26,11 +26,11 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
   `DO` bodies included; it splits on `;`). `REVOKE` does not fire it.
   - A project thread, Cowork session or Routine cannot draw the form; the call
     times out at 60 s. Terminal and claude.ai chat can.
-  - **The form stays (owner ruling, 2026-10-30):** never use `skip_elicitations`;
-    nothing answers the form for the owner.
+  - **The form stays:** never use `skip_elicitations`;
+    nothing answers the form for the user.
   - So a migration the detector would stop is never applied from a project
     thread. The thread finishes the rest (committed file in the PR, header,
-    inverse, scratch-database proof where kept) and hands the owner ONE line for
+    inverse, scratch-database proof where kept) and hands the user ONE line for
     a claude.ai chat with the Supabase connector (or the terminal with
     `.mcp.json`): `Apply migration <path> from <owner>/<repo> at <commit> to
     Supabase project "<name>" with apply_migration (name <migration_name>),
@@ -40,10 +40,10 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
   - Either way, verify afterwards with a read-only query through the connector.
   - `execute_sql` is never the route for destructive SQL.
   - **Never reword SQL to slip past the detector**: a knowing deviation
-    (`global.md` → *A Knowing Deviation Is an Escalation*).
+    (`.main/REPO_RULES.md` section 4).
 - **Every destructive migration is asked for one at a time, and its result is
-  reported at once (owner ruling, 2026-10-30).**
-  - Before `apply_migration` on SQL the detector would stop: ask the owner for
+  reported at once.**
+  - Before `apply_migration` on SQL the detector would stop: ask the user for
     THAT migration, in your own words, naming the file, the project and the
     destructive statements; wait. A standing go-ahead, PR approval or another
     migration's answer is not it.
@@ -67,7 +67,7 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
 
 ## Client Auth Pattern (static app + anon key)
 The hardening recipe for the standard stack: static Pages app, anon key, no
-Supabase Auth (owner ruling, 2026-10-12). Never ship `USING (true)` write policies instead.
+Supabase Auth. Never ship `USING (true)` write policies instead.
 - **Login** via a `SECURITY DEFINER` function (e.g. `login_with_pin(text)`): pin
   `search_path`, return only the columns the app uses, `anon` the only caller:
   `REVOKE EXECUTE ON FUNCTION login_with_pin(text) FROM PUBLIC, authenticated;`
@@ -87,7 +87,7 @@ Supabase Auth (owner ruling, 2026-10-12). Never ship `USING (true)` write polici
   section (e.g. editable-window rows anon-mutable, login brute-forceable, public
   objects reachable by exact URL). RLS cannot rate-limit; say so.
 
-## Secret Columns (owner ruling, 2026-10-27, from the APFP project)
+## Secret Columns
 A row policy decides which rows, never which columns. Every backend security
 audit, and any change adding a secret column (before merge), runs these four
 checks. No backend: N/A.
@@ -110,7 +110,7 @@ checks. No backend: N/A.
    each or record it (*Record accepted residuals* above). A deferral only in a
    comment is a finding.
 
-## Supabase Defaults (owner ruling, 2026-10-27, from the prop and trade audits)
+## Supabase Defaults
 Every Supabase security audit runs these, beside *Secret Columns*; a new project
 applies part 1 in its first migration.
 1. **Revoke the table privileges the browser never uses.** Defaults give `anon`
@@ -159,7 +159,7 @@ applies part 1 in its first migration.
      AND c.relkind IN ('r', 'p', 'v', 'm', 'f')
      AND c.relowner = 'supabase_admin'::regrole;
    ```
-   - A row in check 3 is a finding for the owner, not a migration (`postgres`
+   - A row in check 3 is a finding for the user, not a migration (`postgres`
      cannot revoke it).
 2. **Record pg_net's queue as an accepted risk, with the rules that keep it
    safe.** `net.http_request_queue` holds queued request headers (cron secrets
@@ -172,8 +172,8 @@ applies part 1 in its first migration.
    No pg_net: N/A.
 3. **Leaked-password protection, where the project uses Supabase Auth
    passwords.** Dashboard → Auth; Pro plan or above. Read the plan with
-   `get_organization`. Pro+: the owner's switch, a finding until on. Free:
-   accepted residual; never upgrade without the owner's ruling. No Auth passwords
+   `get_organization`. Pro+: the user's switch, a finding until on. Free:
+   accepted residual; never upgrade without the user's ruling. No Auth passwords
    (PIN pattern): N/A.
 
 ## Reversible-by-Design Backend Changes
@@ -185,12 +185,12 @@ Every Supabase change is undoable by a later session with no memory of this one:
 3. **State the inverse at change time** in each migration's header ("revert: DROP
    FUNCTION x; restore y from migration desk_004").
 4. **Additive over destructive:** deprecate (rename, null, ignore) over
-   DROP/DELETE. Destroying data needs owner approval before it hits the live
+   DROP/DELETE. Destroying data needs the user's approval before it hits the live
    database, per migration, result reported at once (*MCP Configuration*). It
    governs the operation, never the merge (`git.md` → *Conditional Auto-Merge on
    Green*). Undo is backups/PITR only.
 
-**Revert procedure** (owner: "undo PR #N"):
+**Revert procedure** (the user: "undo PR #N"):
 1. `git revert` the squash commit (or GitHub's Revert) → PR → green → merge.
 2. Apply the compensating migration from the stated inverse (or rebuild from history).
 3. Redeploy affected edge functions from the reverted source.

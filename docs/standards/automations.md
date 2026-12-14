@@ -73,7 +73,7 @@ feedback. The subscription is **harness-side and automatic** — when to subscri
   `send_later` check-in as a safety net for a lost delivery
 - Webhooks don't deliver new pushes or merge-conflict transitions, so re-check
   PR state on wake and, if nothing changed, re-arm and emit the heartbeat line
-  (`global.md` → *Status Line on Every Stop*); never re-arm silently
+  (`global.md` → *Async Operations*); never re-arm silently
 - Codex's verdict is read directly from the PR (`git.md` → *PR Lifecycle*)
 
 ---
@@ -176,4 +176,4 @@ first explained it.
 
 ## PR Lifecycle and Escalation Rules
 
-Moved to the directives: the superseded-PR handoff comment to `directives/git.md` → *Superseded PRs*, the merge conditions to `directives/test.md` → *CI triage*, the post-merge live check to `directives/global.md` → *Async Operations*, and the automation triggers and always-escalate keywords to `directives/global.md` → *Escalation Rules*. CI triage, including when to trigger `qa-live.yml`: `docs/standards/ci-triage.md`.
+Moved to the directives: the superseded-PR handoff comment to `directives/git.md` → *Superseded PRs*, the merge conditions to `directives/test.md` → *CI triage*, the post-merge live check to `directives/global.md` → *Async Operations*, and the automation triggers and always-escalate list to `.main/CODE_RULES.md` section 5. CI triage, including when to trigger `qa-live.yml`: `docs/standards/ci-triage.md`.

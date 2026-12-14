@@ -1,6 +1,6 @@
 # Gate History — why the local gate looks like this
 
-Internal. `CLAUDE.md` → *Local gate — CI scripts (this repo)* once kept one line
+Internal. `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)* once kept one line
 of purpose per command; since 2026-10-11 it runs `qa.yml`'s `validate` job through
 `run-local-gate.py` and keeps only the steps outside that job and the hard rules
 a session must follow (batch C, S1). The round-by-round

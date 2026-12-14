@@ -4,7 +4,7 @@
 THE ONE LIST. Each pair below is a live copy this repo runs and the template
 projects copy. They must stay byte-identical: the template IS the live copy.
 This file is the single source of truth for which pairs those are -- `qa.yml`
-runs it, `CLAUDE.md` → *Local gate — CI scripts (this repo)* runs it, and `CLAUDE.md` → *Self-application*
+runs it, `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)* runs it, and `CLAUDE.md` → *Self-application*
 points here rather than enumerating. Add a pair HERE, nowhere else.
 
 NO SCRIPT PAIRS. A guard that ships from `templates/scripts/` is run from

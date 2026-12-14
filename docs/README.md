@@ -42,7 +42,10 @@ Referenced by the exported directives and the qa agents.
 |------|----------------|
 | `internal/repo-monitors.md` | This repo's own CI (`qa.yml`) **and self-test triage** |
 | `internal/repo-map-ui.md` | How the repo map is built and what the `Repo Map UI` suite covers — the evidence rule, the start-to-finish check, the layout and its invariants, and the measurements behind this repo's sandbox ceiling. Read before changing the map, the generator or the suite |
-| `internal/gate-history.md` | Why the local gate looks like it does — the history `CLAUDE.md`'s *Local gate* no longer carries, and where each script's history now lives (its own header) |
+| `internal/layout.md` | This repo's layout: every path and its role, and how projects import it (routed from `CLAUDE.md`) |
+| `internal/local-gate.md` | The local gate, the by-hand checks and this repo's self-test CI; run before every commit |
+| `internal/toolkit.md` | The toolkit's commands, skills, agents and hooks, how to add one, and what a live session sees when they change |
+| `internal/gate-history.md` | Why the local gate looks like it does — the history `internal/local-gate.md` no longer carries, and where each script's history now lives (its own header) |
 | `internal/skill-eval-notes.md` | How the auto-skill eval runs and is scored, its baseline, and the worked description-tuning cases behind it |
 | `internal/native-parity.md` | This repo's half of the `/audit-repo` native-parity pass — where the verdicts live in `EXPORTS.json`, how the inventory is matched against them, and what counts as a finding |
 | `internal/accepted-residuals.md` | Security trade-offs the owner explicitly accepted, with the reasoning (currently: the scheduling-tool allowlist) |

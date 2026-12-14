@@ -1,6 +1,6 @@
 # Auto-skill eval notes
 
-Internal. The rule lives in `CLAUDE.md` → *Toolkit (commands, skills, agents, hooks)*;
+Internal. The rule lives in `docs/internal/toolkit.md` → *Toolkit (commands, skills, agents, hooks)*;
 this file holds how the eval works and the worked measurements behind it, so the
 rule text stays short.
 

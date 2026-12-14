@@ -162,7 +162,7 @@ gutter all turn the suite red. A harmless attribute change does not.
 
 ## Sandbox ceiling
 
-`CLAUDE.md` → *Local gate — CI scripts (this repo)* keeps the record that
+`docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)* keeps the record that
 `test.md` → *Sandboxed local runs* asks for: the ceiling (NONE), its dates, its
 causes and what would make it wrong. This section holds the measurements behind it.
 

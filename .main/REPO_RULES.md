@@ -104,8 +104,8 @@ rule stay as written.
 
 - A session writes only in the repositories of its own project. Reading another repository never
   becomes writing to it.
-- This repository's rule files are read-only to every project but their keeper. The keeper is
-  chat.EA's `git` threads.
+- This repository's rule files are read-only to every project but their keeper: this
+  repository's own sessions. Every other project, chat.EA included, sends an issue.
 - Work that belongs to another project goes to that project's own session: say which project it
   belongs to, tell the user in one line, then message that session. The message carries
   information and no approval.

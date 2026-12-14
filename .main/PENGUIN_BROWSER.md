@@ -1,8 +1,8 @@
 # Penguin browser
 
 Claude browser on the user's Penguin, reached by Remote Control, for every project. Penguin's
-scripts and their notes are in the chat.workspaces repository (`.main/tools/`); the keeper of this
-file ([REPO_RULES.md](REPO_RULES.md) section 7) changes them.
+scripts and their notes are in the chat.workspaces repository (`.main/tools/`); its `git` threads
+change them.
 
 ## One task, one site, one tab
 
@@ -140,7 +140,7 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
 4. A sign-in lost between two claims minutes apart, on a site that did not ask before: run
    `grep -h "stop:" ~/claude-browser/logs/up.log | tail -5` in a session that only reads. A
    `stop:` line means Chrome was ended by a signal and lost its last cookie changes. This is
-   the first check only; report the loss to the keeper either way.
+   the first check only; report the loss to a chat.EA `git` thread either way.
 
 ## Penguin folder layout
 
@@ -161,7 +161,7 @@ only while the task runs, and nothing is stored on Penguin.
    last are filed to `___TODO` (item 4); the user names the final Drive folder, and the Penguin copy
    is deleted after the checksum matches.
 3. **Scripts:** a one-off script stays in `scripts/` and goes with its work folder. A reusable
-   script is handed to the keeper, which adds it to chat.workspaces `.main/tools/` by pull request.
+   script is handed to a chat.EA `git` thread, which adds it to chat.workspaces `.main/tools/` by pull request.
 4. **Filing to Drive:** before release, copy every PDF, statement, estimate, agreement and export
    the project needs later to `___TODO` as [DRIVE_RULES.md](DRIVE_RULES.md) says. A screenshot that is the only record of a submitted form, confirmation, payment or
    changed setting is filed the same way. Every other screenshot is not filed. File each one
@@ -176,7 +176,7 @@ only while the task runs, and nothing is stored on Penguin.
    folder left behind is named in the next session's first reply, with its age; at 7 days or more,
    ask the user to say to delete it. Never delete a file you did not create without the user's own
    sentence naming that file or folder.
-7. **Cleanup of older files:** the keeper lists each loose file against Drive (same name and
+7. **Cleanup of older files:** a chat.EA `git` thread lists each loose file against Drive (same name and
    checksum) and proposes delete or file-then-delete. Nothing moves or goes until the user names
    each file or folder in a sentence of the user's own. To make review easy, the user may ask for
    the candidates to be moved into `~/delete/` first; that folder holds only files waiting for the
@@ -349,10 +349,10 @@ on a claim's `OK`. In Drive the heartbeat stops.
   files nothing into `___TODO` in Linux and does not try again. With `upload ok` in the status
   line it files through the outbox ("Direct upload"). Otherwise its files stay in the
   work folder, and the cleanup report names them.
-- **Its thread** tells the keeper and sends the coordinator the hold: what waits, since when
+- **Its thread** tells a chat.EA `git` thread and sends the coordinator the hold: what waits, since when
   (`grep -h "drive:" ~/claude-browser/logs/up.log | tail -3`), and that a restart of Linux or
   of the Chromebook frees it. Steps 2 to 4 do not apply; steps 5 and 6 do.
-- **The keeper** opens the analysis of [TOOL_USE.md](TOOL_USE.md) for every dropped share.
+- **A chat.EA `git` thread** opens the analysis of [TOOL_USE.md](TOOL_USE.md) for every dropped share.
 
 1. **A few looks, then stop.** A thread that passes a file through `___TODO`, to Penguin or from
    it, records the file's size and SHA-256 in the thread when the write has finished. It looks
@@ -436,7 +436,7 @@ over the internet, through a web app in the user's Google account
   `upload FAILING since …` names the error, and the timer tries again every minute.
 - **From the cloud:** the line of `penguin-heartbeat/upload.txt` in Drive starts with the time
   of the last send, about every 30 minutes. With Penguin reachable, a time more than 75
-  minutes old means the upload is down: tell the keeper.
+  minutes old means the upload is down: tell a chat.EA `git` thread.
 - **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to `___TODO/doordash-watch` by
   themselves.
 - **A session files** by moving the file, under its final name, into

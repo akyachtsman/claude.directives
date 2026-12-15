@@ -31,7 +31,6 @@
       "paths": [
         ".github/workflows/shared-qa.yml",
         ".github/workflows/shared-qa-live.yml",
-        ".github/workflows/shared-qa-response.yml",
         ".github/workflows/shared-pages-deploy.yml",
         ".github/workflows/shared-cron-notify.yml"
       ]
@@ -123,7 +122,6 @@
     "directives/test.md": { "domain": "test", "compartment": "core", "class": "standard", "swap": "permanent" },
     "templates/workflows/qa.yml": { "domain": "test", "compartment": "static-ci", "class": "mechanical" },
     ".github/workflows/shared-qa.yml": { "domain": "test", "compartment": "static-ci", "class": "mechanical" },
-    ".github/workflows/shared-qa-response.yml": { "domain": "test", "compartment": "static-ci", "class": "mechanical" },
     "templates/actions/ui-suite/": { "domain": "test", "compartment": "ui-kit", "class": "mechanical" },
     "templates/ui-tests/": { "domain": "test", "compartment": "ui-kit", "class": "mechanical" },
     "docs/standards/kit-defects.md": { "domain": "test", "compartment": "ui-kit", "class": "standard", "swap": "permanent" },

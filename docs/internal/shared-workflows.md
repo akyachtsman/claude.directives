@@ -11,7 +11,6 @@ this page does not repeat them.
 |---|---|
 | `.github/workflows/shared-qa.yml` | `templates/workflows/qa.yml` |
 | `.github/workflows/shared-qa-live.yml` | `templates/workflows/qa-live.yml` |
-| `.github/workflows/shared-qa-response.yml` | none: retired (below) |
 | `.github/workflows/shared-pages-deploy.yml` | `templates/workflows/pages-deploy.yml` |
 | `.github/workflows/shared-cron-notify.yml` | `templates/workflows/cron-notify.yml` |
 
@@ -22,9 +21,8 @@ header says what to set.
 fleet sends its `repository_dispatch` events (claude.prop's pilot dispatch was
 that workflow's first run there), and `qa-live.yml`'s manual dispatch runs the
 same live suite. Its template is deleted and `/refresh-repo` reports an
-installed caller as `RETIRED`. `shared-qa-response.yml` stays so a caller on
-`@v1` still resolves until its project deletes it: once every project's refresh
-has removed its caller, delete the shared file in a release of its own.
+installed caller as `RETIRED`. `shared-qa-response.yml` was deleted once no
+project called it (2026-12-15).
 
 **The full copies are retired (Phase E, owner ruling 2026-10-26).** Until the
 pilots proved out, the templates stayed full copies and a defect was fixed in
@@ -257,7 +255,7 @@ would, with a fixture site and suite under `.github/shared-qa-fixture/`:
 it fails unless `notify-email.js` was staged beside it, `nodemailer`
 installed, and the caller's `force` input arrived.
 
-`qa-live`, `qa-response` and the deploy have no self-test here: each needs a
+`qa-live` and the deploy have no self-test here: each needs a
 live site, a dispatch or a Pages deployment this repo does not have. Their
 differences from the old full copies are the ones listed above, and the pilot runs
 each of them for real.

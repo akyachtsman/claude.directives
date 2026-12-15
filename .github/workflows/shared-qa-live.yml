@@ -267,8 +267,8 @@ jobs:
     timeout-minutes: ${{ inputs.ui-timeout-minutes }}
 
     steps:
-      # Fail in seconds, not after a cold install (audit, 2026-10-06;
-      # shared-qa-response.yml carries the same guard). The live URL comes from the
+      # Fail in seconds, not after a cold install (audit, 2026-10-06).
+      # The live URL comes from the
       # app_url dispatch input or vars.APP_URL and from nothing else. A baseURL
       # default filled in to the kit's playwright.config.js is NOT read by this
       # gate: a project that relied on it goes red here until it sets the

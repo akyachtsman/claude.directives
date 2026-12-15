@@ -35,7 +35,9 @@ Ubuntu machine, change that Drive path in those three.
    `bash penguin-claude-config.sh` (the newest `penguin-claude-config*.sh` in `___TODO/keep/`, or
    downloaded from GitHub, `.main/tools/`). Sign in with the
    user's Claude account: `cd ~/claude-browser && claude`,
-   then `/login`. Install the supervisor with the install line in
+   then `/login`. The sign-in ends about 30 days later, used or not: the user repeats
+   `cd ~/claude-browser && claude /login` when `up.sh status` says `login RENEW`
+   ([PENGUIN_BROWSER.md](../PENGUIN_BROWSER.md) "Route check"). Install the supervisor with the install line in
    chat.workspaces `.main/tools/README.md`; a thread gives it with the Drive copy's SHA-256. If
    the Drive copy is missing, download `.main/tools/claude-browser-up.sh` from GitHub and run
    `cp claude-browser-up.sh ~/claude-browser/up.sh && chmod +x ~/claude-browser/up.sh && ~/claude-browser/up.sh install`.
@@ -53,7 +55,7 @@ Ubuntu machine, change that Drive path in those three.
    job. PG&E (a code on the first sign-in), Yuba City, QuickBooks and the county tax site are
    signed in at the task that needs them
    ([PENGUIN_BROWSER.md](../PENGUIN_BROWSER.md) "Sign-ins"). Save no passwords in that Chrome.
-7. **Check.** `~/claude-browser/up.sh status` prints `remote-control ok`, `login ok`, `net ok`,
+7. **Check.** `~/claude-browser/up.sh status` prints `remote-control ok`, `login ok` (or `login ok (sign in again by <day>)`), `net ok`,
    `___TODO ok` and `timer ok` (Chrome stays off until a claim starts it); `list_devices` in a
    thread shows the new `penguin (claude-browser)`.
 

@@ -14,8 +14,7 @@ upstream paths, the pins of its workflow callers, and the project's *installed
 copies* of upstream templates: the UI-test kit, the `SessionStart` hook and
 settings, the scripts a directive names, and the house style.
 
-**What a refresh never touches** (#460 step 4, Phase E; user ruling
-2026-10-26, which retired the full-copy workflow templates). A project's CI
+**What a refresh never touches.** A project's CI
 workflows are **callers** of this repo's shared workflows, and the composites
 and scripts those run are read from `claude.directives` at the called commit.
 So a refresh installs, merges and compares no workflow and no composite: it
@@ -71,8 +70,8 @@ It ends in exactly one summary line: `OK: N upstream reference(s) checked`
 
 **Transport is git, never the API.** A web session's proxy refuses
 `api.github.com` for every repository the session was not opened on — from a
-downstream project, that includes claude.directives itself (verified 2026-10-08:
-403, "GitHub access to this repository is not enabled for this session") — and
+downstream project, that includes claude.directives itself (403, "GitHub access
+to this repository is not enabled for this session") — and
 `gh` there is only `gh api`, so it fails the same way. Git transport needs no
 auth, no MCP and no quota, and the blob-less clone above fetches the tree
 without a single file's contents. Raw-URL spot-checks (`raw.githubusercontent.com`,
@@ -94,9 +93,7 @@ regardless of delta.
 dispositioned in Phase 2; run it once, here). It leaves the head it classified in
 a marker that every later script reads — this pass, the hook install, the
 derivation, *Kit defects* and the stamp — so the whole refresh compares against
-ONE revision. Phase 1.5 once fetched `main` while Phases 2–3 pinned the
-classified SHA, so a merge upstream mid-refresh mixed two heads (pilots,
-2026-10-13). Without the marker the scripts fall back to `main` as of now and
+ONE revision. Without the marker the scripts fall back to `main` as of now and
 say so on their `pinned:` line.
 
 ```bash
@@ -115,12 +112,12 @@ Over git transport, at the pinned head. Per file it prints one of:
   template's at the pinned head, its `local` the installed copy's). Report it
   with its reason; do not re-ask. Once upstream changes that template, or the
   installed copy changes, the record stops binding and the line says so: review
-  it as a fresh question (pilot claude.prop, 2026-10-13; Codex, #451). A record
+  it as a fresh question. A record
   without `local` (recorded before it existed), or without a reason (a
   non-blank string), is shown but never honoured, here or by the stamp: review
   that file once and re-record it with its local blob and a reason. Take its
   local blob from `git hash-object --no-filters -- <path>`, the same bytes drift
-  and the stamp hash (claude.trading, 2026-10-15). Every `CUSTOM` line, and
+  and the stamp hash. Every `CUSTOM` line, and
   every `KEPT` line of Phase 3's stamp, quotes the reason cut to 60 characters;
   the full text is in the record.
 - **`DRIFT`** — differs, and the stamp-era template is unavailable (no stamp,
@@ -135,7 +132,7 @@ Over git transport, at the pinned head. Per file it prints one of:
 - **`OWN`** — a workflow at a shipped template's name that calls no shared
   workflow (apfp.claude's own `qa.yml`, say): the project's own, never
   compared, merged, or moved onto the caller by a refresh. Moving a project
-  onto a caller is the user's call for that project (#460).
+  onto a caller is the user's call for that project.
 - **`SHARED-COPY`** — an installed copy of a composite (one line per directory)
   or of a script that only the shared workflows use now (`secret-scan`,
   `ui-suite`, `check-ui-viewports.js`, `notify-email.js`).
@@ -152,11 +149,11 @@ Over git transport, at the pinned head. Per file it prints one of:
   longer the file's blob, or a kit directory's local tree, **kit files and
   directories included** (the `CUSTOM` lines reach only
   files this phase compares, so a kit record otherwise first surfaces as a
-  stamp refusal; claude.prop pilot, 2026-10-15). Each one whose file still
+  stamp refusal). Each one whose file still
   differs from its template is a stamp refusal to come: review it and
   re-record it with its local blob (a directory: its local tree, which the
   stamp's refusal prints), or drop it. A record a project made for a
-  caller ("pilot of #460 step 4") binds nothing now, since no caller is
+  caller binds nothing now, since no caller is
   compared: drop it.
 
 **The 3-way merge for a `CUSTOM` file** (base = the template at the stamp,
@@ -200,10 +197,10 @@ a caller's `tests-dir:` or a workflow's `UI_TESTS_DIR` points; a name
 beside it classified); the kit is covered by *Kit defects* and Phase 2's
 per-file kit diffs.
 
-**The house style** (#470), only on a project marked as on it
+**The house style**, only on a project marked as on it
 (`.claude/directive-sync.json` → `"house_style": true`, which `/new-repo`,
 `/design-intake` and the existing-project move write): `styles/components.css`
-and the shared page script `styles/components.js` (#471) join the comparison
+and the shared page script `styles/components.js` join the comparison
 above as verbatim drop-ins, and `styles/tokens.css` gets a
 `TOKENS:` line, by token NAME only, since its values are the project's (a palette
 the user ruled). A marked project requires each of them, so an absent one
@@ -316,7 +313,7 @@ contributes is the procedure, maintained by Anthropic against the settings
 schema as that changes: read before writing, merge arrays rather than replace
 them, validate with `jq -e`.
 
-Observed 2026-10-08 on a scratch copy, never a real project file: it is
+Observed on a scratch copy, never a real project file: it is
 prompt-only. Invoking it loads that procedure, and the session's own Read and
 Edit tools make the write. Given a file carrying a project-owned `SessionStart`
 hook, a `PostToolUse` hook, `env`, `deny` and plugin keys, it appended the
@@ -359,9 +356,8 @@ Then, guarded by `git cat-file -e <sha>^{commit}` for both ends, run plain
 — a commit outside the depth makes `git diff` fail outright rather than degrade.
 One bounded `git fetch --deepen 100` is worth trying; bare `--deepen` exits 129
 because it requires a value. If the object is STILL missing after that one
-attempt, stop retrying and report the delta uncategorised. Measured from a web
-session (`CLAUDE_CODE_REMOTE=true`, 2026-09-23): `--depth=100` fetched in ~1s
-and 1.6 MB, and `--deepen 100` reached 200 commits.
+attempt, stop retrying and report the delta uncategorised. From a web session
+`--depth=100` fetches in ~1s and 1.6 MB; `--deepen 100` reaches 200 commits.
 
 ```bash
 bash "${CLAUDE_PLUGIN_ROOT}/scripts/refresh-delta.sh"
@@ -412,7 +408,7 @@ skipping it ships a broken reference.
   skipped. An unmarked project has no such record, and its row is skipped
   whatever exists.
 
-### Callers (#460 step 4)
+### Callers
 
 A workflow that calls a shared workflow
 (`uses: akyachtsman/claude.directives/.github/workflows/shared-<name>.yml@<ref>`)
@@ -422,7 +418,7 @@ is the project's, and Phase 1.5 reports it as `CALLER`. On every project:
   and whether the shared workflow, `templates/actions/` or `templates/scripts/`
   changed from there to the pinned head. Put it in the report as written.
   "Functionally current" needs no re-pin. A changed path is a re-pin only the
-  user decides (claude.prop refresh, 2026-10-25); a caller on `@v1` moves when
+  user decides; a caller on `@v1` moves when
   a release moves `v1`, never through a refresh.
 - **Variables and secrets arrive with the pin, not the refresh.** A shared
   workflow that starts reading a new repository variable, or a caller input
@@ -434,7 +430,7 @@ is the project's, and Phase 1.5 reports it as `CALLER`. On every project:
   reads it next.
 - **Fix the CLAUDE.md lines the move made stale.** `CLAUDE.md` stays the
   project's, but once a project is on callers some of its lines describe what
-  the callers replaced (claude.trading pilot, 2026-10-26). Find them:
+  the callers replaced. Find them:
   ```bash
   grep -nE 'secret-scan|ui-suite|validate-report-path|check-ui-viewports|LOCAL NOTE|[Jj]ob env|GREP_INVERT|Static Checks|UI Tests' CLAUDE.md
   ```
@@ -446,12 +442,12 @@ is the project's, and Phase 1.5 reports it as `CALLER`. On every project:
   report.
 - **Never move a project onto callers.** A workflow Phase 1.5 names `OWN` stays
   as it is: moving it to the caller in `templates/workflows/` is the user's
-  choice for each project (#460), made as its own change, never inside a
+  choice for each project, made as its own change, never inside a
   refresh.
 
-### Kit helpers moved out of the spec (2026-10-11)
+### Kit helpers moved out of the spec
 
-Since batch C, S2, the kit's helpers live in `tests/lib/fixtures.js` and
+The kit's helpers live in `tests/lib/fixtures.js` and
 `tests/lib/auth.js`, and `tests/app.spec.js` imports them. A project kit that
 still defines them inline gets two new files plus an `app.spec.js` diff that
 adds the imports and removes the inline copies. Take those hunks TOGETHER: the
@@ -480,7 +476,7 @@ printf '%s\n' "$kit_dirs" | while IFS= read -r d; do   # one path per LINE: a pa
 done
 ```
 `kit-dirs.sh` (in this plugin's `scripts/`) reads the YAML scalar, not the rest
-of the line, and normalises the path lexically (empty and `.` segments dropped, `x/..` folded), so every equivalent spelling names one kit. The accepted value forms are a CLOSED set (#375): unquoted (ending at ` #`),
+of the line, and normalises the path lexically (empty and `.` segments dropped, `x/..` folded), so every equivalent spelling names one kit. The accepted value forms are a CLOSED set: unquoted (ending at ` #`),
 single-quoted with `''`, and double-quoted with `\"` and `\\` only. Anything else —
 another double-quoted escape such as `\x20`, a block or flow scalar, an anchor, a
 `${{ }}` expression — is not decoded, so the literal text is taken as the path and
@@ -492,8 +488,7 @@ Such a project checks that directory by hand; the set is not widened per spellin
    is only as new as the last sync), at the pinned head, and
 2. run each entry's **Check** from each kit directory found above. One script
    does both: it pulls each entry's fenced **Check** block out of the fetched
-   list (the command once said "run its Check" with nothing to extract it, so
-   each session improvised one; pilots, 2026-10-13), runs it in every kit
+   list, runs it in every kit
    directory `kit-dirs.sh` names, and prints one verdict line per entry per
    directory, then a `SUMMARY`:
    ```bash
@@ -550,7 +545,7 @@ for c in $callers; do
   printf '\n' >>"$buf"   # token boundary — a file need not end in a newline
 done
 # The derivation itself lives in ONE file, which Phase 3's applied-check runs
-# too, so the install and the check can never name different sets (#398).
+# too, so the install and the check can never name different sets.
 derived=$(bash "${CLAUDE_PLUGIN_ROOT}/scripts/derive-scripts.sh" <"$buf") \
   || { echo "DERIVATION FAILED — derivation INVALID, do not use it" >&2
        rm -f "$buf"; rm -rf "$d"; exit 1; }
@@ -633,8 +628,8 @@ path is asked about again; while it does not, a deliberate local version is
 asked about once, not on every refresh. A reason for a path upstream deleted
 binds to `deleted`.
 
-**A whole kit subdirectory in one step** (user ruling, 2026-10-13: kit files
-stay required, declining them is one step). A project that keeps the kit's
+**A whole kit subdirectory in one step** (kit files stay required; declining
+them is one step). A project that keeps the kit's
 helpers inline in its spec would otherwise record one entry per
 `tests/lib/` file. Instead, key ONE entry by the directory, with a trailing `/`,
 and bind it to the directory's git **tree** id at the head AND to the installed
@@ -654,9 +649,7 @@ covers every kit whose directory matches its `local`. The upstream tree id
 changes when any template file under it does, and the local one when any file
 under the installed directory does (tracked or untracked, not ignored), so the
 question comes back exactly as a file's does. A record without `local`, written
-before it existed, binds nothing: it once bound the upstream tree alone, and a
-project that went on editing a declined directory was never asked again
-(claude.insurance, #460's batch list). Never the kit root:
+before it existed, binds nothing. Never the kit root:
 declining the whole kit in one line is the wholesale skip the kit row forbids,
 so `refresh-stamp.sh` honours a directory entry only BELOW the kit root.
 
@@ -669,10 +662,9 @@ What is compared, delta or not:
   refuses the stamp. A kit file applied hunk by hunk still differs afterwards, so
   record its reason too: the hunks declined, and why.
 - **every dependency**, delta or not, because a file can be needed while its
-  own template did not change, which no delta lists (Codex, #397, the #321
-  class). The set is the one this command installs, no wider (a check wider than
-  the install refuses a stamp the install can never satisfy; user ruling,
-  2026-10-06):
+  own template did not change, which no delta lists. The set is the one this
+  command installs, no wider (a check wider than the install refuses a stamp the
+  install can never satisfy):
   - every script a directive at the head names by its `.github/scripts/*` path,
     derived by the same `derive-scripts.sh` that *Deriving the referenced-script
     set* installs by;
@@ -708,10 +700,10 @@ What is compared, delta or not:
 
   The reverse holds for `allow` alone, the one section that grants anything:
   **every local `allow` entry the template does not carry needs a recorded
-  reason**, under the section `permissions.allow (local extra)` (Codex, #404).
-  An entry the template dropped looks exactly like one the project added, so
-  without this a narrowing, such as the 2026-10-07 removal of
-  outsider-content reads, would never reach a project that missed applying it.
+  reason**, under the section `permissions.allow (local extra)`. An entry the
+  template dropped looks exactly like one the project added, so without this a
+  narrowing (a removed outsider-content read) would never reach a project that
+  missed applying it.
   It is judged on the current file and template alone, with no history to
   compare, so no sequence of refreshes can hide an entry. A private repository
   keeping those reads records each once, and so does a project's own addition.
@@ -722,10 +714,10 @@ What is compared, delta or not:
   the template carries that exact entry, and matches nothing once the entry is
   changed or dropped. A keyed entry is printed, and declined, as `key=<value as
   JSON>` (`frontend-design@claude-code-plugins=true`), so a decline made against
-  one value does not cover the next (Codex, #404). A missing local `.claude/settings.json` is reported, not
+  one value does not cover the next. A missing local `.claude/settings.json` is reported, not
   compared; an unreadable one refuses the stamp.
 
-- **the house style, every run, on a marked project** (#470):
+- **the house style, every run, on a marked project**:
   `styles/components.css` and `styles/components.js` exactly, like a delta path; `styles/tokens.css` by
   token name, so a ruled palette passes as it is and a name the template
   declares that the file lacks is `UNAPPLIED`, listed. A deliberate decline (a
@@ -765,8 +757,7 @@ with no `.claude/directive-sync.json` yet gets one, starting as `{}`.
 `stamped: <sha> (unchanged; file not rewritten)` when the stamp was already at
 that head); 1 REFUSED — a
 finding above, or a delta not classified for this head; 2 could not run (the
-head was unreachable, or the write failed). It once exited 0 on a refusal, so
-only its last line told a caller the stamp had not moved (pilots, 2026-10-13).
+head was unreachable, or the write failed).
 **A refusal keeps Phase 2's verdict:** its markers are consumed only by a
 written stamp, so after recording a `refresh_kept` or `refresh_declined`
 reason, re-run THIS script alone — `refresh-delta.sh` need not run again unless
@@ -774,15 +765,15 @@ upstream moved, which the stamp detects and refuses on. A stamp that changed
 since Phase 2 listed the delta (a pull, a merge) refuses the same way.
 **`synced` is the date the sha last CHANGED**, not the date of the last check:
 a run at the head already stamped leaves `.claude/directive-sync.json`
-untouched, so a refresh that changes nothing leaves no diff to commit
-(user ruling, 2026-10-14). To check that, compare the file's inode and mtime
+untouched, so a refresh that changes nothing leaves no diff to commit.
+To check that, compare the file's inode and mtime
 before and after, not its bytes: on the day the sha was stamped, a rewrite is
-byte-identical too (claude.prop, #460's batch list). Do not read `synced` as freshness; the sha is what
+byte-identical too. Do not read `synced` as freshness; the sha is what
 `/env-chk` compares.
 
 **Stamp only a VERIFIED head SHA.** Phases 2 and 3 need nothing from
 `api.github.com` — both run over git transport, which is what lets the stamp
-advance from a web session at all (#326). If `ls-remote` or the fetch is
+advance from a web session at all. If `ls-remote` or the fetch is
 unreachable this run, skip Phases 2–3 gracefully: report
 "upstream delta unavailable this run — stamp unchanged, re-run /refresh-repo
 later", keep the old stamp, and never fabricate a SHA or an unverified delta

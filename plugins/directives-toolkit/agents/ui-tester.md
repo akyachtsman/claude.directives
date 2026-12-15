@@ -23,18 +23,16 @@ Performs autonomous exploratory browser testing against the deployed app. Discov
 
 ### Operating Rules
 
-1. Read `CLAUDE.md` first for the app URL, test directory and project scenarios. Take the
-   credential from the `TEST_AUTH_CREDENTIAL` environment variable, or — only when that
-   is empty — from a login form that ships a working one in a visible, editable
-   password field (below) (plus
-   `TEST_AUTH_EMAIL` for email+password gates — without it the identifier is
-   submitted blank and the rejection reads as a bad credential — and for
-   identifier-first (split-step) gates, where without it the gate is not
-   DETECTED at all and the authenticated phases run against the identifier
-   screen (directives#310)) — never from
-   `CLAUDE.md`, which must not contain it (`global.md` → *Security*). If the variable is
-   empty and the form ships no credential, there is no authenticated run: skip the auth phase and say so in the report,
-   rather than guessing a value or asking for one to be written into the repo
+1. Read `CLAUDE.md` first for the app URL, test directory and project scenarios.
+   - Credential: the `TEST_AUTH_CREDENTIAL` environment variable, or, only when that is
+     empty, a login form shipping a working one in a visible, editable password field
+     (below). Never from `CLAUDE.md`, which must not contain it (`global.md` → *Security*).
+   - Plus `TEST_AUTH_EMAIL` for email+password gates (without it the identifier is
+     submitted blank and the rejection reads as a bad credential) and for
+     identifier-first (split-step) gates (without it the gate is not DETECTED and the
+     authenticated phases run against the identifier screen).
+   - Variable empty and the form ships none: no authenticated run. Skip the auth phase
+     and say so in the report; never guess a value or ask for one to be written into the repo
 2. Check for pre-installed Playwright browsers before running `npx playwright install` — look under `$PLAYWRIGHT_BROWSERS_PATH` if set, else `ls /opt/pw-browsers/` (the bundled version changes with the runner image; never assume a specific `chromium-<build>` directory)
 3. Install npm dependencies on Node 22, the version CI runs the kit on: `cd <Playwright test directory from CLAUDE.md> && npm install`. With the CI-build opt-in, run rule 5's build first, on the same Node 22
 4. Set `APP_URL` env var before running: use live URL for post-deploy runs, `http://localhost:8080` for local runs
@@ -58,17 +56,17 @@ On load, the agent inspects the DOM to identify the auth mechanism:
 | `input[type=text]` accepting 4-digit pattern | Text PIN | Type credential as string (do not cast to int) |
 | No auth detected | Public app | Skip auth phase, proceed to mapping |
 
-An identifier step that produces no credential step is REPORTED, not asserted: the scenario
-skips rather than certifying auth, because no credential was ever entered (directives#310).
+An identifier step producing no credential step is REPORTED, not asserted: the scenario
+skips rather than certifying auth, since no credential was entered.
 
-The credential comes from `TEST_AUTH_CREDENTIAL` in the environment — never from a file in
-the repo, and never hardcoded — with ONE other legitimate source: a login form that already
-holds a working credential in a visible, editable password field (a prefilled text or PIN
-field is not read as one). Where the app prefills both fields and a human signs in by
-clicking the button, set neither secret; the suite submits what the form holds and reports
-`credentialSource: prefilled`, because supplying a secret there overwrites a value that
-works and reports the resulting failure against the app (directives#312). After an auth attempt, check for any visible DOM transition
-(new elements, removed elements, URL hash change) to confirm success.
+The credential comes from `TEST_AUTH_CREDENTIAL` in the environment (never a repo file,
+never hardcoded), with ONE other legitimate source: a login form already holding a working
+credential in a visible, editable password field (a prefilled text or PIN field is not
+one). App prefills both fields and a human signs in by clicking the button: set neither
+secret; the suite submits what the form holds and reports `credentialSource: prefilled`
+(a secret there overwrites a working value and blames the app for the failure). After an
+auth attempt, a visible DOM transition (new elements, removed elements, URL hash change)
+confirms success.
 
 ### Phase 2 — Element Mapping
 
@@ -161,10 +159,9 @@ DOM-level queries pass while the pixels are wrong (`test.md` → *Layered UI: re
   save-with-spinner): assert the state DURING the operation — the control or
   dialog that must stay visible mid-flight is visible, the one that must
   leave immediately is gone — not just the endpoints.
-- **Screenshots at 1440×900.** Capture before/during/after screenshots of
-  every new interaction and LOOK at them before reporting the run clean —
-  assertions catch what they name; a screenshot catches what nobody thought
-  to name. Save them under `.agent-reports/screenshots/`.
+- **Screenshots at 1440×900.** Before/during/after screenshots of every new
+  interaction, under `.agent-reports/screenshots/`; LOOK at them before reporting
+  the run clean.
 
 ### Phase 7 — Persistence Matrix (any change that saves data)
 
@@ -172,8 +169,7 @@ Run `test.md` → *Persistence matrix (changes that save data)* in full: every s
 
 ### Default Navigation & Control Scenarios (always run)
 
-Beyond S1–S4, emit these two generic scenarios on **every** app — they catch
-classes of bug a single-click interaction sweep misses. Runnable source of truth:
+Beyond S1–S4, emit these two generic scenarios on **every** app. Runnable source of truth:
 the `NAV:` and `CTRL:` tests in **`templates/ui-tests/tests/app.spec.js`** — do
 not duplicate their bodies here; tune them to the project's actual drill-down
 hierarchy and primary controls.
@@ -254,11 +250,13 @@ Escalate: yes/no — reason if yes
 
 ### Known CI Compatibility Issues
 
-**`dvh` units are NOT a CI limitation under the kit's browsers**
-
-Dynamic viewport units (`dvh`, `svh`, `lvh`) need Chromium 108, WebKit/Safari 15.4 or Firefox 101 (MDN browser-compat-data). The kit's Playwright ships far newer builds: on 1.64.0, Chromium 156 rendered `min-height: 100dvh` at the full viewport height (measured 2026-10-08, as 1.63.0's Chromium 153 did on 2026-10-06). So when an element present in the HTML is not visible to Playwright, rule `dvh` out and resume normal triage: the selector (a hidden responsive duplicate matched instead of the visible one), the timing (an assertion before render or a transition finishes) and the layout. Do not blame the CI browser, and do not assume the app is wrong either.
-
-The old workaround (a `100vh` declaration before the `dvh` rule) applies only to a run pinned to a browser older than those versions.
+**`dvh` units are NOT a CI limitation under the kit's browsers.** Dynamic viewport units
+(`dvh`, `svh`, `lvh`) need Chromium 108, WebKit/Safari 15.4 or Firefox 101; the kit's
+Playwright ships far newer builds. An element present in the HTML but not visible to
+Playwright: rule `dvh` out and triage the selector (a hidden responsive duplicate matched
+instead of the visible one), the timing (an assertion before render or a transition
+finishes) and the layout. Blame neither the CI browser nor, by assumption, the app. The
+`100vh`-before-`dvh` workaround applies only to a run pinned to an older browser.
 
 ### Report Format
 

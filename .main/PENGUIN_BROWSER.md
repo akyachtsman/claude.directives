@@ -85,6 +85,9 @@ folder layout" and its "End-of-task cleanup".
      tell the user in the ask that the edits are lost if Chrome closes. Stage one screen, check
      it after the user's click, then stage the next.
    - **Never end, resolve or go idle while holding a claim.** Release first, in the same turn.
+   - **A task that fails, is refused or never claims still stops its session**
+     (`stop_remote_control`), in the same turn. A session left attached starts a Claude process
+     on Penguin (about 0.6 GB) at every message in its thread.
    - A claim that runs out without a release has 5 minutes to be renewed (claim again under the
      same name keeps your tabs); after that Penguin's timer closes the tabs and shuts Chrome down.
      With a page open, Penguin's screen shows one notice first. While Penguin's own network is
@@ -264,11 +267,22 @@ run no watchdog, background loop, scheduled check or queue of checks, except the
    allows. Penguin's own timer (`claude-browser.timer`) restarts Remote Control within a
    minute or two of Linux being up, keeps Chrome running only while a claim holds it and runs the
    memory guard; sessions run no checks of their own.
-2. After `claim` prints `OK`, from the Remote Control session on Penguin (not a cloud or
+2. **Claude's sign-in.** Claude Code's claude.ai sign-in on Penguin ends about 30 days after
+   `/login`; use does not extend it. Once it has ended, `list_devices` still shows Penguin and
+   every session fails at its first turn, as `unrecognized_error_text` in the second it connects.
+   Before `start_remote_control`, read `___TODO/penguin-heartbeat/status.txt` in Drive
+   ("Drive folder check"); its `login` part says:
+   - `login ok`, `login ok (…)`: start.
+   - `login RENEW by <day>` or `login RENEW now`: start, and give the user once the line
+     `cd ~/claude-browser && claude /login` for Penguin's Linux terminal.
+   - `login NEEDED`: do not start. Give the user that line and wait for the user's word.
+   A session that fails with `unrecognized_error_text` as it connects is not started again: stop
+   it (`stop_remote_control`), give the user that line and wait for the user's word.
+3. After `claim` prints `OK`, from the Remote Control session on Penguin (not a cloud or
    other-host shell, whose loopback is a different machine), confirm Chrome answers:
    `curl -s -m 3 http://127.0.0.1:9222/json/version` returns JSON when Chrome is up and fails or
    prints nothing when it is down.
-3. If `claim` prints `CHROME DOWN`, or Chrome dies while you hold the claim, tell the user to run
+4. If `claim` prints `CHROME DOWN`, or Chrome dies while you hold the claim, tell the user to run
    `~/claude-browser/up.sh` (it starts Chrome while a claim holds it and never stops one a claim
    holds), then wait for the user's word and
    re-check. Never start, restart or kill Chrome yourself other
@@ -323,6 +337,9 @@ A missing device and "Your device didn't respond" follow "Route check".
 `up.sh status` means mounted, not syncing. Penguin's timer rewrites
 `penguin-heartbeat/heartbeat.txt` in it about every ten minutes and when the network comes back
 (chat.workspaces `.main/tools/README.md` 3.1); its line starts with the time Penguin wrote it.
+Beside it, `status.txt` holds the `up.sh status` line, rewritten as often and at once when the
+sign-in's word changes ("Route check" step 2), and `upload.txt` the upload's two lines
+("Direct upload").
 
 **The metered pause.** ChromeOS pauses Drive sync, in both directions, on a connection it rates
 as metered (a phone hotspot), unless **Allow sync on metered networks** is ticked: Files app,
@@ -434,8 +451,9 @@ over the internet, through a web app in the user's Google account
 
 - **Status:** `upload ok` in `up.sh status` means set up and working; `upload off` not set up;
   `upload FAILING since …` names the error, and the timer tries again every minute.
-- **From the cloud:** the line of `penguin-heartbeat/upload.txt` in Drive starts with the time
-  of the last send, about every 30 minutes. With Penguin reachable, a time more than 75
+- **From the cloud:** the first line of `penguin-heartbeat/upload.txt` in Drive starts with the
+  time of the last send, about every 30 minutes; the second, `status: …`, is the `up.sh status`
+  line. With Penguin reachable, a time more than 75
   minutes old means the upload is down: tell a chat.EA `git` thread.
 - **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to `___TODO/doordash-watch` by
   themselves.

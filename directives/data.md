@@ -1,15 +1,15 @@
 # Claude Data & Backend Directives
 
 ## Purpose
-Data access and backend standards for every project needing persistence, auth,
-realtime or storage. A project `CLAUDE.md` may add, never relax, these security rules.
+Data and backend standards for every project needing persistence, auth, realtime or
+storage. A project `CLAUDE.md` may add to these security rules, never relax them.
 
 ## Preferred Backend
 - **Supabase is THE backend, permanently.** Use it before any custom server or
   other managed backend.
-- **Do not re-propose an alternative** without naming the capability Supabase
-  lacks (as for the framework tier, `global.md` → *Hosting & Deployment*).
-  Preference or a general comparison is no reason.
+- **Never re-propose an alternative** without naming the capability Supabase lacks
+  (as for the framework tier, `global.md` → *Hosting & Deployment*); preference or a
+  general comparison is no reason.
 - Hosted Postgres via `supabase-js` or the Supabase MCP tools; no bespoke data layers.
 - No other managed backend (Firebase, custom Express servers, etc.) without
   explicit project-level approval.
@@ -17,8 +17,8 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
 ## MCP Configuration
 - **Web sessions:** the Supabase connector; no project file.
 - **CLI / desktop:** `.mcp.json` at the repo root (`.claude/mcp.json` is never read).
-- `.mcp.json` is **gitignored**: it can hold an access
-  token. Add it to `.gitignore` at bootstrap. Local session setup, not project state.
+- `.mcp.json` is **gitignored** (it can hold an access token): add it to `.gitignore` at
+  bootstrap. Local session setup, not project state.
 - **Destructive SQL from a Claude project thread.** The hosted Supabase MCP
   pauses `execute_sql` and `apply_migration` with a form when its detector fires:
   a statement starting `DROP`, `DELETE` or `TRUNCATE`; `ALTER TABLE ... DROP
@@ -26,10 +26,8 @@ realtime or storage. A project `CLAUDE.md` may add, never relax, these security 
   `DO` bodies included; it splits on `;`). `REVOKE` does not fire it.
   - A project thread, Cowork session or Routine cannot draw the form; the call
     times out at 60 s. Terminal and claude.ai chat can.
-  - **The form stays:** never use `skip_elicitations`;
-    nothing answers the form for the user.
-  - So a migration the detector would stop is never applied from a project
-    thread. The thread finishes the rest (committed file in the PR, header,
+  - **The form stays:** never `skip_elicitations`; nothing answers the form for the user.
+  - A migration the detector would stop is never applied from a project thread. The thread finishes the rest (committed file in the PR, header,
     inverse, scratch-database proof where kept) and hands the user ONE line for
     a claude.ai chat with the Supabase connector (or the terminal with
     `.mcp.json`): `Apply migration <path> from <owner>/<repo> at <commit> to
@@ -78,9 +76,8 @@ Supabase Auth. Never ship `USING (true)` write policies instead.
 - **Writes:** `INSERT` constrained by `WITH CHECK` (active actor, bounded values);
   `UPDATE`/`DELETE` limited to the editable window (e.g. same-day rows);
   column-level UPDATE grants for edited fields only.
-- **Rollout order:** additive pieces first (function, new policies), deploy the
-  app, verify the **live served HTML** uses the new path past the CDN window
-  (~10 min), only then revoke the old path. Each migration separate and reversible.
+- **Rollout order:** additive pieces (function, new policies), deploy the app, verify the
+  **live served HTML** uses the new path past the CDN window (~10 min), only then revoke the old path. Each migration separate and reversible.
 - **Verify after every step:** security advisors, and the live QA suite against
   production before and after the revoke.
 - **Record accepted residuals** in the project CLAUDE.md security-constraints

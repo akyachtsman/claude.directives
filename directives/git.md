@@ -36,6 +36,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 - While CI runs, start the next ready task; work the queue until drained
   (`global.md` → *Parallel Tasking via Subagents*).
 - Fix all CI failures before ready for review; mark ready only when all checks pass.
+- A release that is not a merge passes these gates first, on the released commit
+  (`.main/testing/CI_AND_PR_WORKFLOW.md`).
 - **Auto-merge on green:** squash-merge once the gates hold (*Conditional Auto-Merge on
   Green*). A failed gate: pause and surface it. Always report the merge result; reporting
   is not asking.

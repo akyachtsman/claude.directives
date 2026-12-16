@@ -58,6 +58,8 @@ These inform the work and never outrank, add to or replace a layer above:
   stricter safeguard, a named exception, a measured fact over prose. A later design note never
   overrides an earlier decision of the user. Once the user answers, delete the losing line in the
   same change.
+- **A decision that lives in code.** Before code is replaced or deleted, list its safety
+  decisions and real-data checks; keep each, or drop it on the user's word.
 - **A knowing departure is a question.** When the session is about to overrule, defer, or follow
   only part of a clear instruction, it says so in bold at the top of its reply, as a question
   the user must answer. Work that depends on the answer waits; the rest goes on. A note in a commit, a pull
@@ -156,6 +158,6 @@ Every project repository is laid out the same way:
   every file, or every directive, at start.
 - A file a session reads at every start stays under 8 KB; split it when it grows.
 - Shared text never repeats in a project file; the project file points to it.
-- In every rule and tool, "the project's `CLAUDE.md`" means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). A project not
+- In every rule and tool, "the project's `CLAUDE.md`" means `CLAUDE.md` plus the `.main/` files its index names. A project not
   split yet keeps its whole `CLAUDE.md` and reads it whole.
 - Templates: `templates/CLAUDE-template.md` and `templates/project/`.

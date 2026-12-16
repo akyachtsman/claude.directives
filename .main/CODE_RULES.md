@@ -35,7 +35,7 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
 - Never report done, passing or fixed without running the proving check fresh and reading its
   output.
 - Say which evidence it is: a check made to fail for its own reason and restored, or one only
-  watched passing.
+  watched passing. Name its data: the author's own sample or real data.
 - A command written into a rule, a skill or a brief is run or confirmed before it ships. Never
   run a destructive command to test wording. A tool a project may lack ships with a
   runtime check and a fallback.

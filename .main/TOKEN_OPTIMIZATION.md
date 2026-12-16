@@ -14,6 +14,8 @@ Every token and model rule, for every project. The model for each level and its 
   fresh thread. Swap a standing thread only at a cold wake above about 250k tokens, with the user's
   yes; never on a schedule.
 - Keep startup files within budget ([TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md)).
+- A token rule counts runs. It never moves into code a judgment the user gave to the model.
+  Where code looks able to make it, show the user both ways with real-data counts.
 - Token use beats parallel speed. Do not fan work out across many level-2 or level-3 threads. A
   thread that needs helpers uses them inside itself.
 

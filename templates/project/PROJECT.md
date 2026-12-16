@@ -13,6 +13,9 @@
   that the pages-deploy.yml and qa.yml callers pass as build-cmd and site-dir, and the
   build inputs qa.yml carries as BUILD_PATHS (global.md, Hosting & Deployment). -->
 - **Branch policy:** Develop on a `claude/<name>` feature branch; PRs target `main`
+- **Release gate:** merge to `main`
+  <!-- A release that is not a merge (a publish, a script handed over to paste) names its gate
+  here (.main/testing/CI_AND_PR_WORKFLOW.md). -->
 
 ## Design
 This project uses the house style (`directives/design.md`), adopted at kickoff

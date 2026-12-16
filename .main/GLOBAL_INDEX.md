@@ -9,8 +9,9 @@ to read for each kind of work. Read a file only when the work needs it.
 2. Find the session's project under "Project routing". Read its entry file, then the project index
    it names ([REPO_RULES.md](REPO_RULES.md) section 10).
 3. A `cmd` command goes through [COMMANDS.md](COMMANDS.md) first.
-4. Read the file "Read before the work" names for the work at hand. A code project also reads
-   "Code work". Never load another project's rules.
+4. Read the file "Read before the work" names for the work at hand. A code project, and any
+   session that changes a code project's repository, also reads "Code work". Never load another
+   project's rules.
 5. Confirm the objective, blockers and next action before continuing.
 
 ## Project routing
@@ -18,14 +19,13 @@ to read for each kind of work. Read a file only when the work needs it.
 | Project | Repository | Entry file | Works on |
 | --- | --- | --- | --- |
 | chat.EA | `chat.workspaces` | `CLAUDE.md` | The user's own affairs |
-| Desk Assistant | `claude.assistant` | chat.EA's design file for it | A product |
+| Desk Assistant | `claude.assistant` | `chat.workspaces` `.main/tools/inbox-ledger/RULINGS.md` | A product |
 | RSO | `apfp.claude` | `CLAUDE.md` | A web app |
 | Insurance | `claude.insurance` | `CLAUDE.md` | A web app |
 | Trading | `claude.trading` | `CLAUDE.md` | A web app |
 | Property | `claude.prop` | `CLAUDE.md` | A web app |
 
-- The Desk Assistant, RSO, Insurance, Trading and Property are the code projects, as is every
-  repository `/new-repo` bootstraps, listed here or not.
+- Every project but chat.EA is a code project, as is every repository `/new-repo` bootstraps.
 - A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
   its named exceptions ([REPO_RULES.md](REPO_RULES.md)).
 - When the project cannot be identified, use the shared rules and ask only if routing matters.
@@ -55,7 +55,7 @@ to read for each kind of work. Read a file only when the work needs it.
 
 ## Code work
 
-Only a code project reads these.
+Startup step 4 says who reads these.
 
 | Work | Read |
 | --- | --- |

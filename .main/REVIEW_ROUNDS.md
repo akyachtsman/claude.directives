@@ -1,7 +1,7 @@
 # Review rounds
 
-Every code project follows this file once a review returns findings. Who reviews:
-[CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
+Every code project follows this file once a review returns findings or the user reports a
+defect. Who reviews: [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
 
 ## 1. When a round ends
 
@@ -24,8 +24,9 @@ Every code project follows this file once a review returns findings. Who reviews
 
 ## 3. The same failure again
 
-- When the same mechanism, or the same broken rule, fails again across rounds, the fix is in the
-  wrong place. Revert or redesign. Never patch a third time.
+- When the same mechanism, or the same broken rule, fails again across rounds or in defects the
+  user reports on the live product, the fix is in the wrong place. Revert or redesign. Never
+  patch a third time.
 - Two separate defects that share a label are ordinary work.
 - When the redesign fails the same way, revert the whole change and stop. Tell the user what is
   blocked. A change the user directed is reverted only on the user's answer.

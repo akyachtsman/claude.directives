@@ -40,6 +40,8 @@ Test-verifier report format: its agent definition. Workflow and Playwright-kit i
 `docs/standards/cicd-setup.md`; never re-derive it from the tree.
 
 ## QA before merge
+A release that is not a merge runs these steps first (`.main/testing/CI_AND_PR_WORKFLOW.md`).
+
 Before a PR leaves draft, the **main session** launches the QA agents itself, one level
 down (a subagent cannot spawn subagents), each call's `model` per
 `.main/TOKEN_OPTIMIZATION.md` section 4. Pass each the branch, the changed files
@@ -209,6 +211,17 @@ makes every pass vacuous.
 - **The smell:** a stub that had to assume what the library accepts encodes a claim; the
   claim needs a real-dependency proof.
 - CDN-loaded libraries: nothing in CI runs the real code unless a harness routes it in deliberately.
+
+## A product that judges real input
+For output that is a judgment on real-world input (what a message means, how an item is classed):
+- The judgment is the subject under test.
+- A test on the author's own sample proves mechanics only; never report it as proof the
+  judgment is right.
+- Before release, a real-data pass: every result read, right and wrong counted, the counts
+  in the PR or release note.
+- A stand-in for the model never tests the model's instructions.
+- A fixture simpler than production hides a class: a green offline run is suspect until a
+  live or real-data run agrees.
 
 ## Layered UI: rendered is not reachable
 `offsetParent` proves painted, not reachable.

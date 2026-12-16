@@ -40,8 +40,7 @@ Test-verifier report format: its agent definition. Workflow and Playwright-kit i
 `docs/standards/cicd-setup.md`; never re-derive it from the tree.
 
 ## QA before merge
-A release that is not a merge (a publish, a deploy, a script handed over to paste) runs these
-steps on the released code before the user gets it (`.main/testing/CI_AND_PR_WORKFLOW.md`).
+A release that is not a merge runs these steps first (`.main/testing/CI_AND_PR_WORKFLOW.md`).
 
 Before a PR leaves draft, the **main session** launches the QA agents itself, one level
 down (a subagent cannot spawn subagents), each call's `model` per

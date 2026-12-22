@@ -41,7 +41,7 @@ How a thread is started, titled, kept waiting and closed, in every project.
 - The coordinator passes the user's answer to each thread it covers with the user's message
   attached. A summary is never the user's approval. An answer approves only what the post showed,
   while that action is unchanged. Secrets never go through the project chat.
-- The okay for a step on Penguin is never relayed ([PENGUIN_BROWSER.md](PENGUIN_BROWSER.md)).
+- The okay for a step on the Browser Assistant is never relayed ([BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md)).
 
 ## 4. A thread held up by anything else
 

@@ -41,8 +41,8 @@ to read for each kind of work. Read a file only when the work needs it.
 | Tools, what a cloud session reaches, scheduled tasks | [TOOL_USE.md](TOOL_USE.md) |
 | A step fails or is blocked, before handing anything to the user | [TOOL_USE.md](TOOL_USE.md) |
 | A tool that worked stops working | [TOOL_USE.md](TOOL_USE.md) |
-| Claude browser on Penguin | [PENGUIN_BROWSER.md](PENGUIN_BROWSER.md) |
-| Rebuilding Penguin | [PENGUIN_REBUILD.md](setup/PENGUIN_REBUILD.md) |
+| The Browser Assistant | [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) |
+| Rebuilding the Browser Assistant | [BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md) |
 | Writing an email draft, and every other message to a person | [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) |
 | Reading or searching email | [EMAIL_READING.md](EMAIL_READING.md) |
 | Drive files and file names | [DRIVE_RULES.md](DRIVE_RULES.md) |
@@ -74,8 +74,11 @@ Startup step 4 says who reads these.
 - **The user** is the account owner. Every rule and file says "the user", never a first name, "the
   owner", or he, him or his. Dated records, quotes, document contents and file names keep their
   wording.
-- **Penguin** is the user's Chromebook and the Claude browser on it. Call it Penguin in every
-  message and file.
+- **The Browser Assistant (BA)** is the user's Chromebook and the Claude browser on it. Say Browser
+  Assistant or BA in every message and file, never Penguin or Chromebook; name the Chromebook only
+  in a step the user does by hand on it. Its technical names stay: Remote Control device
+  `penguin (claude-browser)`, folder `~/claude-browser`, and the `penguin-` script and Drive folder
+  names.
 - These rules say project, coordinator, thread, project memory, scheduled task, spawned agent, and
   default, strong and deep-analysis model.
 

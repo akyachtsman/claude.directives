@@ -407,6 +407,13 @@ element silently kills every later handler (`test.md`'s console-error gate catch
 Every UI works on desktop, tablet and phone; design responsive-first:
 - **Fluid layout:** content reflows from phone to desktop. Every screen fits a 1440×900
   laptop and works at phone width (390 px); the page never scrolls sideways.
+- **A frame keeps its size:** a screen, panel, card or pop-up keeps its width whatever it
+  holds; only the part that changed (the message, the list) grows or shrinks inside it. Its
+  width comes from the window or the person's own act (folding a panel, turning a phone),
+  never from a tab, tick box, message, loading line or empty list. A centred block capped by
+  `max-width` also gets `width: 100%`: as a grid or flex item it shrinks to its content
+  (the house `.page` does). Proof: the project's own scenario asserts the frame's left and
+  right edges are unchanged after each state change.
 - **Touch and pointer:** every action works by tap, click and keyboard. **No hover-only
   states or controls**; pair every `:hover` with a tap or focus equivalent.
 - Targets: tap/click min **44×44px**; checkboxes min **24×24px**; min **8px** between

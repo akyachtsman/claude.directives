@@ -22,7 +22,7 @@ ChromeOS shares with Linux (`/mnt/chromeos/shared/GoogleDrive/MyDrive/`). On ano
 Ubuntu machine, change that Drive path in those three.
 
 1. **Linux.** Settings > Developers > Linux development environment: turn it on and open the
-   Terminal. In Files, share Google Drive's `___TODO` and `Browser Assistant` folders with Linux, and with Google Drive selected tick **Allow sync on metered networks** in the three-dot menu. Power: never sleep (both
+   Terminal. In Files, share Google Drive's `___TODO` and `_Browser Assistant` folders with Linux, and with Google Drive selected tick **Allow sync on metered networks** in the three-dot menu. Power: never sleep (both
    idle rows to Turn off display, sleep on lid close off).
 2. **Basics.** `sudo apt install tmux curl python3`. Node 22 (the DoorDash job needs 20.10 or
    newer): `curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt install -y nodejs`.
@@ -32,7 +32,7 @@ Ubuntu machine, change that Drive path in those three.
    `curl -fLO https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && sudo apt install ./google-chrome-stable_current_amd64.deb`
    (Intel/AMD only; on ARM install `chromium` and put `CLAUDE_CHROME_BIN=chromium` in `~/claude-browser/up.env`).
 3. **Claude browser.** `mkdir -p ~/claude-browser/logs`. Run
-   `bash penguin-claude-config.sh` (the newest `penguin-claude-config*.sh` in `Browser Assistant/installs/`, or
+   `bash penguin-claude-config.sh` (the newest `penguin-claude-config*.sh` in `_Browser Assistant/installs/`, or
    downloaded from GitHub, `.main/tools/`). Sign in with the
    user's Claude account: `cd ~/claude-browser && claude`,
    then `/login`. The sign-in ends about 30 days later, used or not: the user repeats

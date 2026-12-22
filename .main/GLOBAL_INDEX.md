@@ -49,9 +49,9 @@ to read for each kind of work. Read a file only when the work needs it.
 | A phone push to the user | [USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md) |
 | GitHub Actions cost in a private repository | [ACTIONS_COST_CONTROL.md](setup/ACTIONS_COST_CONTROL.md) |
 | The monthly size check of startup files | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
-| A lesson learned, in any project | [learnings.jsonl](../learnings.jsonl) |
+| A lesson learned | The project's own `learnings.jsonl`; shared ones: [learnings.jsonl](../learnings.jsonl) |
 | Writing or changing a rule | [REPO_RULES.md](REPO_RULES.md) |
-| A message, finding or request to claude.directives, with attachments | [global.md](../directives/global.md) "Projects and claude.directives Talk in Issues" |
+| A message, finding or request to another project | [REPO_RULES.md](REPO_RULES.md); to claude.directives also [global.md](../directives/global.md) |
 
 ## Code work
 
@@ -59,7 +59,7 @@ Startup step 4 says who reads these.
 
 | Work | Read |
 | --- | --- |
-| Session start, the toolkit, async work, repository scope, issues, hosting | [global.md](../directives/global.md) |
+| Session start, the toolkit, async work, repository scope, messages to claude.directives, hosting | [global.md](../directives/global.md) |
 | Writing code: stack, safety, evidence, stops, before a push | [CODE_RULES.md](CODE_RULES.md) |
 | Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
 | Review rounds and when they end | [REVIEW_ROUNDS.md](REVIEW_ROUNDS.md) |

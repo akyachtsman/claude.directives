@@ -6,7 +6,7 @@ Material, Apple HIG).
 - **Building a screen:** do what its group says, with the shared component it names
   (→ *Tokens & components*). Never a second one beside it.
 - **No group fits:** never invent. Ask the user in product terms, record the answer as a
-  ruling in the project's `CLAUDE.md`, and send it here as an issue to join the standard.
+  ruling in the project's `CLAUDE.md`, and message it to claude.directives to join the standard.
 - **A project ruling disagrees:** it wins in that project; tell the user, so this file is
   corrected or the exception recorded here.
 - **Known gaps:** the project's own `DESIGN-GAPS.md` at the repo root, one line per screen

@@ -87,6 +87,11 @@ information only: the receiver acts in its own repo under its own rules
 (`directives/global.md` → *One Session, One Repo*). Find the target with
 `list_sessions` (read-only, pre-approved).
 
+**Between two projects** the coordinator sends: `resolve_project_session` finds the
+target project's session by its name, then `send_message`. A thread's toolset has no
+`resolve_project_session`, so it hands the message to its coordinator. The trigger
+route below does not cross projects.
+
 Where the sending session's toolset carries `send_message` (the
 claude-code-remote MCP server's), that is the direct channel: it posts the message
 into the target session as a user turn. Toolsets differ between sessions, so check
@@ -163,7 +168,7 @@ its wrongness has no way to reach anyone. Any operating procedure two sessions
 depend on belongs in a file under `docs/standards/`, not in the message that
 first explained it.
 
-**Messages between projects and claude.directives** (GitHub issues; the Drive mailboxes are retired): [`inboxes.md`](inboxes.md).
+**Messages between projects and claude.directives** (direct messages; the Drive mailboxes and GitHub issues are retired): [`inboxes.md`](inboxes.md).
 
 ---
 

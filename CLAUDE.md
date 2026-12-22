@@ -27,9 +27,9 @@ replacement. Record every native evaluated and declined in `EXPORTS.json` →
 - Holds everything general. A project keeps only its personal and project-specific rules.
 - Goal: minimal tokens. Outline, not prose. No example unless the point fails without it. No history (git holds it).
 - Retire a rule once Claude ships it natively (the upkeep mandate above).
-- Only this repo's own sessions change the shared files (the consolidation has ended); every project, chat.EA included, sends requests as issues (`directives/global.md` → *Projects and claude.directives Talk in Issues*).
+- Only this repo's own sessions change the shared files (the consolidation has ended); every project, chat.EA included, sends requests as direct messages and opens nothing here (`directives/global.md` → *Projects and claude.directives Talk by Message*).
 
-**`docs/standards/inboxes.md` is a pointer to the issue channel (owner ruling, 2026-12-11).** The Drive mailboxes it described are retired.
+**`docs/standards/inboxes.md` is a pointer to the message channel (owner rulings, 2026-12-11 and 2026-12-22).** The Drive mailboxes and the GitHub issue channel are retired.
 
 ## Where to read
 | Work | Read |

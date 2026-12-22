@@ -261,7 +261,7 @@ it; no watchdog, background loop, scheduled check or queue of checks, except the
 2. **Claude's sign-in.** Claude Code's claude.ai sign-in on the Browser Assistant ends about 30 days after
    `/login`; use does not extend it. Once ended, `list_devices` still shows the Browser Assistant and every
    session fails at its first turn, as `unrecognized_error_text` in the second it connects.
-   Before `start_remote_control`, read `___TODO/penguin-heartbeat/status.txt` in Drive ("Drive
+   Before `start_remote_control`, read `status.txt` in Drive's heartbeat folder ("Drive
    folder check"); its `login` part says:
    - `login ok`, `login ok (…)`: start.
    - `login RENEW by <day>` or `login RENEW now`: start, and give the user once the line
@@ -322,7 +322,10 @@ session. A missing device and "Your device didn't respond" follow "Route check".
 
 - `___TODO` on the Browser Assistant is ChromeOS's own Drive client, shared into Linux. `___TODO ok` in
   `up.sh status` means mounted, not syncing.
-- The Browser Assistant's timer rewrites `penguin-heartbeat/heartbeat.txt` in it about every ten minutes and
+- **The heartbeat folder** is `_Browser Assistant/penguin-heartbeat` in Drive. No `status.txt` in it =
+  an older `up.sh`: read `___TODO/penguin-heartbeat` instead. Once it holds one, the `___TODO` copy is
+  stale: never read it.
+- The Browser Assistant's timer rewrites `heartbeat.txt` in the heartbeat folder about every ten minutes and
   when the network comes back (chat.workspaces `.main/tools/README.md` 3.1); its line starts with
   the time the Browser Assistant wrote it. Beside it: `status.txt` holds the `up.sh status` line, rewritten as
   often and at once when the sign-in's word changes ("Route check" step 2); `upload.txt` the
@@ -335,8 +338,8 @@ metered (a phone hotspot), unless **Allow sync on metered networks** is ticked: 
 internet comes back after a dropout and lasts, for hours, until the Browser Assistant's network state
 next changes. A paused client still opens a file on request; `up.sh status` shows nothing.
 
-**The dropped share.** ChromeOS can drop the share of `___TODO` into Linux: the folder's name
-stays and every use fails with "Transport endpoint is not connected". Nothing in Linux puts it
+**The dropped share.** ChromeOS can drop the share of `___TODO` into Linux, and
+`_Browser Assistant` with it: the folder's name stays and every use fails with "Transport endpoint is not connected". Nothing in Linux puts it
 back, and the Files app still shows the folder as shared with Linux. A restart of the Browser Assistant's Chromebook
 returns it; try a Linux restart first (right-click the Terminal icon > **Shut down Linux**, then
 open Terminal). `up.sh` sees it within about a minute (chat.workspaces `.main/tools/README.md`
@@ -382,7 +385,7 @@ notice on the Browser Assistant's screen, `DRIVE FOLDER DISCONNECTED` on a claim
      with a date and time on the Browser Assistant's clock an hour before the write. The last line is the
      newest file; a file's time is its Drive modified time, not its arrival. No line, or a last
      line older than a file Drive holds: incoming has stopped.
-   - **Outgoing:** `penguin-heartbeat/heartbeat.txt`, read in Drive. A line over 30 minutes old
+   - **Outgoing:** `heartbeat.txt` in the heartbeat folder, read in Drive. A line over 30 minutes old
      while the Browser Assistant's network is up: outgoing has stopped. A file a task wrote on the Browser Assistant: look it
      up in Drive by name; missing, or with another size than the mount's copy, means the same.
      Judge arrival by a look in Drive, never by the file's Drive times (a file made on the Browser Assistant
@@ -430,12 +433,12 @@ The Browser Assistant also sends files to `___TODO` straight over the internet, 
 user's Google account (chat.workspaces `.main/tools/README.md` 3.1); it does not need the share.
 - **Status:** `upload ok` in `up.sh status` = set up and working; `upload off` = not set up;
   `upload FAILING since …` names the error, and the timer retries every minute.
-- **From the cloud:** the first line of `penguin-heartbeat/upload.txt` in Drive starts with the
+- **From the cloud:** the first line of `upload.txt` in Drive's heartbeat folder starts with the
   time of the last send, about every 30 minutes; the second, `status: …`, is the `up.sh status`
   line. With the Browser Assistant reachable, a time over 75 minutes old means the upload is down: tell a
   chat.EA `git` thread.
-- **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to `___TODO/doordash-watch` by
-  themselves.
+- **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to
+  `_Browser Assistant/doordash-watch` by themselves (an older `up.sh`: `___TODO/doordash-watch`).
 - **A session files** by moving the file, under its final name, into `~/claude-browser/outbox/`,
   in the subfolder path it should have under `___TODO`:
   `mkdir -p ~/claude-browser/outbox/<subfolder> && mv <file> ~/claude-browser/outbox/<subfolder>/`.

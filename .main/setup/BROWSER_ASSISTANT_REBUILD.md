@@ -44,7 +44,7 @@ Ubuntu machine, change that Drive path in those three.
    Then the direct upload, with a new key: chat.workspaces `.main/setup/GOOGLE_SCRIPTS_SETUP.md`
    "BA upload", its last paragraph (delete the Script property `KEY_SHA256`, then step 3).
 4. **DoorDash job** (after step 3):
-   `sh /mnt/chromeos/shared/GoogleDrive/MyDrive/___TODO/doordash-watch/doordash-watch-install.sh`.
+   `sh "/mnt/chromeos/shared/GoogleDrive/MyDrive/_Browser Assistant/doordash-watch/doordash-watch-install.sh"`.
    If it or `doordash-watch.mjs` is missing in that Drive folder, download both from GitHub
    (`.main/projects/business/doordash-job/`) into it first. Its first check fails on the DoorDash
    sign-in until step 6.

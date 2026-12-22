@@ -104,17 +104,15 @@ rule stay as written.
 
 ## 7. Who writes where
 
-- A session writes only in the repositories of its own project. Reading another repository never
-  becomes writing to it.
-- This repository's rule files are read-only to every project but their keeper: this
-  repository's own sessions. Every other project, chat.EA included, sends an issue.
-- Work that belongs to another project goes to that project's own session: say which project it
-  belongs to, tell the user in one line, then message that session, or give the user a paste-ready
-  handoff when that session is unknown. The message carries
-  information and no approval.
-- A finding, gap or request about a shared rule goes to the keeper as an issue on this repository,
-  titled `<project repository>: <subject>`. The keeper answers the same way. An issue holds no
-  secret, no personal data and no more of a private repository than the message needs.
+- Where a session may write: the top of [GUARDRAILS.md](GUARDRAILS.md).
+- The shared rule files have one keeper, the project `code.DIR`, whose repository this is.
+- Work, a finding or a request for another project, the keeper included, goes to that project as a
+  direct message: say which project it belongs to, tell the user in one line, then send it. A
+  thread sends it through its coordinator. When it cannot be delivered, give the user a
+  paste-ready handoff. The answer comes back the same way.
+- A message opens with `<sending project>: <subject>` and carries information, never approval. It
+  holds no secret and no more of a private repository than it needs; one to the keeper holds no
+  personal data.
 - Never commit directly to `main`. Each project names its reviewer
   ([CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md)).
 

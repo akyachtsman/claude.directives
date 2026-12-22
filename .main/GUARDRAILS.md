@@ -1,13 +1,19 @@
 # Guardrails
 
 **THE THINGS NO SESSION DOES.** Every session, scheduled run and script follows this file in every
-project. Read it at startup, right after [GLOBAL_INDEX.md](GLOBAL_INDEX.md). No project, thread or
-lower rule loosens a line of this file; a project may only add a stricter guardrail
-([REPO_RULES.md](REPO_RULES.md)).
+project. No project, thread or lower rule loosens a line of this file; a project may only add a
+stricter guardrail ([REPO_RULES.md](REPO_RULES.md)).
 
 Sections 3 and 4 repeat the guardrails of [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) and
 [DRIVE_RULES.md](DRIVE_RULES.md) word for word. The home of each list is its own file: change it
 there and copy it here in the same pull request.
+
+## **YOUR OWN REPOSITORIES ONLY**
+
+**A SESSION WRITES ONLY IN THE REPOSITORIES OF ITS OWN PROJECT.** In every other repository,
+claude.directives included, it opens, changes, comments on and closes nothing: no branch, commit,
+push, pull request, issue, comment or label. Being able to write there is not permission. Send that
+project a message instead ([REPO_RULES.md](REPO_RULES.md) section 7).
 
 ## 1. **APPROVAL**
 

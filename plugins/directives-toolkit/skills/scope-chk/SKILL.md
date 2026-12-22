@@ -24,7 +24,7 @@ Execute in order:
    naming the repo it belongs to and doing none of it here, never by adding it.
    It reaches that repo's own session by a direct message (heads-up to the user
    first) or a paste-ready hand-off (`global.md` → *One Session, One Repo*);
-   a report for claude.directives goes in an issue there (`global.md` → *Projects and claude.directives Talk in Issues*).
+   a report for claude.directives goes the same way, never as an issue or comment there (`global.md` → *Projects and claude.directives Talk by Message*).
 
 3. **READ scope is a different thing — and it is never restricted for public
    repos.** Raw URLs (`raw.githubusercontent.com`) for files and git transport
@@ -43,7 +43,7 @@ Execute in order:
    - **Add-repo tools:** present | absent — either way attaching is off-policy
      (`global.md` → *One Session, One Repo*)
    - **Rule:** never offer to add, reach, or act on any repo not listed in
-     scope; a cross-repo ask is redirected to that repo's own session.
+     scope, an issue or a comment included; a cross-repo ask is redirected to that repo's own session.
 
 Use it at **session start** to set the boundary up front, and **any time** you —
 or the user — suspect drift toward promising cross-repo work. When in doubt about

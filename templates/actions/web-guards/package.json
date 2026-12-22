@@ -5,8 +5,8 @@
   "type": "module",
   "dependencies": {
     "acorn": "8.18.0",
-    "entities": "8.1.0",
+    "entities": "9.0.0",
     "eslint-scope": "9.1.2",
-    "parse5": "8.0.1"
+    "parse5": "8.1.1"
   }
 }

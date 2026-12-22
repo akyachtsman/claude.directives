@@ -11,8 +11,8 @@ Reach a site or an account by these routes, in order, before asking the user for
    signed out or holds another account does not cover the task; go on.
 2. **The cloud environment,** for what needs no sign-in by the user: web search, public pages and
    interfaces, raw GitHub files and git, the environment's own browser.
-3. **Claude browser on Penguin,** for a site that needs the user's sign-in or will not render
-   ([PENGUIN_BROWSER.md](PENGUIN_BROWSER.md)).
+3. **The Browser Assistant,** for a site that needs the user's sign-in or will not render
+   ([BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md)).
 4. **The user,** in one message that lists each route tried and why it failed, and asks for the
    one smallest step.
 

@@ -1,36 +1,36 @@
-# Penguin browser
+# Browser Assistant
 
-Claude browser on the user's Penguin, reached by Remote Control, for every project. Penguin's
-scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads change them.
+The Browser Assistant (BA): the Claude browser on the user's Chromebook, reached by Remote Control,
+for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads change them.
 
 ## One task, one site, one tab
 
-- The user's Penguin (Remote Control device `penguin (claude-browser)`, folder
+- The Browser Assistant (Remote Control device `penguin (claude-browser)`, folder
   `/home/akyachtsman/claude-browser`) is low on memory. It is every project's default Remote
   Control device: start sessions on it by that folder. Read its environment ID from
   `list_devices`, never from a copy in project files or memory.
-- Several tabs or threads at once freeze Chrome and drop the session. Penguin stays in service;
+- Several tabs or threads at once freeze Chrome and drop the session. The Browser Assistant stays in service;
   never propose retiring it.
-- Penguin's Claude browser is deliberately not signed in to Google: an Apps Script paste or
-  approval is the user's own, never done in Penguin's browser.
+- The Browser Assistant is deliberately not signed in to Google: an Apps Script paste or
+  approval is the user's own, never done in the Browser Assistant's browser.
 - The Claude in Chrome extension in the user's everyday Chrome stays off until a thread needs the
   user's own Chrome: never assume it is connected; ask the user to switch it on and remind the
-  user to switch it off afterward. Never ask for it for a Google account step: offer Penguin or
+  user to switch it off afterward. Never ask for it for a Google account step: offer the Browser Assistant or
   steps the user follows.
 - **The user's sentence.** A Remote Control session acts on the device's files only on the user's
   own sentence naming the change (what, from where, to where), typed in the thread holding the
-  session ("The user's okay"). Never ask for a bare "yes" for a Penguin step.
+  session ("The user's okay"). Never ask for a bare "yes" for a BA step.
   - A session that changes files starts only once that message exists, and on it
     (`start_remote_control`, `message_id`); a read-only session needs no sentence.
-  - Penguin's permission check refuses a step: no retry, no other route. Run the "End-of-task
+  - The Browser Assistant's permission check refuses a step: no retry, no other route. Run the "End-of-task
     cleanup", release a held claim, stop the session, report the check's words; another try
-    needs a new message from the user ("Penguin's permission check").
+    needs a new message from the user ("the Browser Assistant's permission check").
   - The one exception: creating, filing and deleting what the session created (work folder,
-    screenshots, downloads, scripts, temp files) under "Penguin folder layout" and its
+    screenshots, downloads, scripts, temp files) under "BA folder layout" and its
     "End-of-task cleanup".
 
 1. **One thread or task, across all projects, uses that browser at a time**; a thread never takes
-   it from another. Every coordinator brief says what Penguin is and that one thread holds it.
+   it from another. Every coordinator brief says what the Browser Assistant is and that one thread holds it.
    Ask your project coordinator before starting a Remote Control session there
    (`start_remote_control`); the coordinator grants the browser to one thread and queues the
    rest. The session's first command, before touching Chrome:
@@ -38,10 +38,10 @@ scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads chang
    the same command extends by 15 minutes, only while work runs. Go on only on `OK`.
    - `BUSY`: another thread holds it. Don't touch Chrome. Tell the user in your own thread which
      thread holds it and until when (`claim` also shows a "Claude browser busy" notice on
-     Penguin's screen), tell your coordinator, wait. Claim again only after the user or the
+     the Browser Assistant's screen), tell your coordinator, wait. Claim again only after the user or the
      coordinator says it is free, never in a loop (a scheduled job keeps its own few retries). A
      scheduled job turned away writes the holder's name from the `BUSY` line in its result.
-   - `LOW MEMORY` or `SECOND BROWSER`: Penguin cannot take more work. Stop and tell the user what
+   - `LOW MEMORY` or `SECOND BROWSER`: the Browser Assistant cannot take more work. Stop and tell the user what
      it printed; never close the user's ChromeOS tabs or stop processes to make room. Only a
      claim that would start Chrome gets these.
    - `OK` with `MEMORY IS LOW` or `MEMORY IS CRITICAL`: your pages stay, the claim is extended.
@@ -51,8 +51,8 @@ scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads chang
    - `RESTARTING`: Chrome is still starting. Claim again in a minute.
    - `CHROME DOWN`: Chrome did not start. Tell the user (route check below).
 
-   **No claim at a job's hour.** A job Penguin runs by timer claims the browser at its own time
-   ([PENGUIN_REBUILD.md](setup/PENGUIN_REBUILD.md)). From 15 minutes before that time until it,
+   **No claim at a job's hour.** A job the Browser Assistant runs by timer claims the browser at its own time
+   ([BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md)). From 15 minutes before that time until it,
    start and extend no claim. Work that cannot be released 5 minutes before the job's time
    starts after the job has released.
 
@@ -60,17 +60,17 @@ scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads chang
 2. While you hold the claim, every tab in the Claude Chrome is yours and the user opens none
    there. One site at a time: open a tab, finish and close that site before the next. Never
    start, restart or stop Chrome yourself; `claim` and `release` do that.
-3. Never start a second browser on Penguin: no Playwright, Puppeteer or Selenium launch, no
+3. Never start a second browser on the Browser Assistant: no Playwright, Puppeteer or Selenium launch, no
    headless Chrome or Chromium, no Chrome window on another profile. Drive only the Claude
    Chrome on port 9222. Headless work (PDF rendering, screenshots) runs in the cloud
-   environment; a job that must run on Penguin holds the claim and uses the Claude Chrome's own
-   debugging port (`Page.printToPDF`). Working files follow "Penguin folder layout" below, never
+   environment; a job that must run on the Browser Assistant holds the claim and uses the Claude Chrome's own
+   debugging port (`Page.printToPDF`). Working files follow "BA folder layout" below, never
    `/tmp` (it is memory there).
 4. Use this browser only when no connector and no cloud route covers the need
    ([TOOL_USE.md](TOOL_USE.md)).
 5. **Release is the last step of every browser task.** At the final release run the
    "End-of-task cleanup" below, then `~/claude-browser/up.sh release "PROJECT: thread title"`
-   (closes every tab, shuts Chrome down so its memory returns to Penguin). Then stop the Remote
+   (closes every tab, shuts Chrome down so its memory returns to the Browser Assistant). Then stop the Remote
    Control session (`stop_remote_control`) and say in your reply that the browser is free.
    - **Release before waiting on the user for anything** (a sign-in, a code, a click, an answer,
      the user's word that the user is finished). Claim again after the user's word; the work
@@ -84,14 +84,14 @@ scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads chang
    - **Never end, resolve or go idle while holding a claim.** Release first, in the same turn.
    - **A task that fails, is refused or never claims still stops its session**
      (`stop_remote_control`) in the same turn: a session left attached starts a Claude process on
-     Penguin (about 0.6 GB) at every message in its thread.
+     the Browser Assistant (about 0.6 GB) at every message in its thread.
    - A claim that runs out without a release can be renewed for 5 minutes (claiming again under
-     the same name keeps your tabs); then Penguin's timer closes the tabs and shuts Chrome down,
-     with one notice on Penguin's screen first when a page is open. While Penguin's own network
+     the same name keeps your tabs); then the Browser Assistant's timer closes the tabs and shuts Chrome down,
+     with one notice on the Browser Assistant's screen first when a page is open. While the Browser Assistant's own network
      is down the claim does not run out: the timer keeps it 10 minutes ahead.
    - A claim never shortens the one you hold.
 
-**Memory guard.** Penguin's timer runs `up.sh` every minute and watches free memory:
+**Memory guard.** The Browser Assistant's timer runs `up.sh` every minute and watches free memory:
 - Under 10% free: one ChromeOS notification per drop (none again until free memory is back
   above 20%).
 - Under 8%: a warning that a restart is coming; still that low 5 minutes after the warning
@@ -107,19 +107,19 @@ scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads chang
 
 ## The user's okay
 
-Every okay a Penguin step waits on. Penguin's check counts only what the user types in the
+Every okay a BA step waits on. The Browser Assistant's check counts only what the user types in the
 thread holding the Remote Control session; a user message attached or forwarded from another
-thread or the coordinator does not count there ("Penguin's permission check").
+thread or the coordinator does not count there ("the Browser Assistant's permission check").
 
-1. **Ask there, only there.** The Penguin thread asks in its own thread, giving the exact
+1. **Ask there, only there.** The BA thread asks in its own thread, giving the exact
    sentence to type (the step: what, from where, to where). No other thread and not the
    coordinator asks for it, collects it or relays it. The coordinator's project-chat post of the
-   ask links the Penguin thread and says to answer there.
+   ask links the BA thread and says to answer there.
 2. **Okay before sign-in.** Get a needed okay before asking the user to sign in, so the
    signed-in work runs at once and the sign-in does not time out ("Sign-ins").
-3. **Ask once.** The Penguin thread never repeats the ask, except after Penguin's check refuses a
+3. **Ask once.** The BA thread never repeats the ask, except after the Browser Assistant's check refuses a
    step (top of this file). Any other thread, or the coordinator, that gets the okay replies
-   with one line linking the Penguin thread and acts on nothing.
+   with one line linking the BA thread and acts on nothing.
 
 ## Sign-ins
 
@@ -130,7 +130,7 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
   spell without use, often 10 to 30 minutes, whatever the browser does.
 - **A sign-in a page keeps only in its tab.** `release` closes every tab.
 
-1. Never tell the user, a thread or the coordinator that Penguin "is signed in" to a site. Open
+1. Never tell the user, a thread or the coordinator that the Browser Assistant "is signed in" to a site. Open
    the site under a claim and look.
 2. A site asks for a sign-in: stop, release, ask the user once in the thread, claim again on the
    user's word typed there. The okay for the work comes first ("The user's okay"), so the
@@ -142,7 +142,7 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
    line means Chrome was ended by a signal and lost its last cookie changes. This is the first
    check only; report the loss to a chat.EA `git` thread either way.
 
-## Penguin folder layout
+## BA folder layout
 
 - `~/claude-browser/` holds only `up.sh`, `up.env`, `upload.env`, `CLAUDE.md`, `logs/`,
   `outbox/`, every dot file and `work/`. No other file goes in it.
@@ -152,14 +152,14 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
   `~/delete/` (item 7) and a file the user put on **Linux files** for a session ("Drive folder
   check"). Any other file or folder still in the root is "loose"; item 7 clears it.
 - Drive is the one central location: a work folder holds files only while its task runs; nothing
-  is stored on Penguin.
+  is stored on the Browser Assistant.
 
 1. **`work/<project>-<task>/`:** everything a session creates. The name starts with the project
    label from the project's entry file. Subfolders: `shots/` (screenshots), `files/` (downloads
    and exports), `scripts/`. Move every download into `files/`. Screenshot name:
    `<site>-<what>-<YYYY-MM-DD>.png`.
-2. **Nothing is kept on Penguin.** Raw mail exports, locked originals and anything else that must
-   last are filed to `___TODO` (item 4); the user names the final Drive folder; the Penguin copy
+2. **Nothing is kept on the Browser Assistant.** Raw mail exports, locked originals and anything else that must
+   last are filed to `___TODO` (item 4); the user names the final Drive folder; the BA copy
    is deleted after the checksum matches.
 3. **Scripts:** a one-off script stays in `scripts/` and goes with its work folder. A reusable
    script goes to a chat.EA `git` thread, which adds it to chat.workspaces `.main/tools/` by pull request.
@@ -168,7 +168,7 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
    that is the only record of a submitted form, confirmation, payment or changed setting is
    filed the same way; no other screenshot is. File each under its final name with one command,
    `cp -n <file> /mnt/chromeos/shared/GoogleDrive/MyDrive/___TODO/`, into the `___TODO`
-   subfolder the thread names when Penguin shows that subfolder, otherwise at the top.
+   subfolder the thread names when the Browser Assistant shows that subfolder, otherwise at the top.
 5. **Personal data:** a download or screenshot with an SSN, credit authorization, application or
    account number is filed (item 4) and goes at release with the rest of the work folder (item 6).
 6. **Retention:** the "End-of-task cleanup" deletes every screenshot you took, then your work
@@ -184,7 +184,7 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
 
 ## End-of-task cleanup
 
-Every Penguin task's last step before `release` (for file work, before `stop_remote_control`),
+Every BA task's last step before `release` (for file work, before `stop_remote_control`),
 browser or not; part of the task, not an extra:
 1. **File** what is needed later to `___TODO` (item 4); check each file's SHA-256 against its copy.
 2. **Delete what you created:** the local copy of every screenshot, download, export, script and
@@ -202,16 +202,16 @@ browser or not; part of the task, not an extra:
 5. A failed or cancelled task still runs steps 1 to 4 for what it created; whatever cannot be
    filed and checked stays in its work folder and is named in step 4.
 
-## Penguin's permission check
+## The Browser Assistant's permission check
 
-Sessions on Penguin run in Claude Code's auto mode. Its check reads the user's own messages in
-the thread (they reach the session word for word), the session's commands and Penguin's
+Sessions on the Browser Assistant run in Claude Code's auto mode. Its check reads the user's own messages in
+the thread (they reach the session word for word), the session's commands and the Browser Assistant's
 `CLAUDE.md`. A thread's instruction, or a user message attached from elsewhere, is never the
-user's word to it; nobody at Penguin is asked. Without settings it trusts only `~/claude-browser`.
+user's word to it; nobody at the Browser Assistant is asked. Without settings it trusts only `~/claude-browser`.
 
-`penguin-claude-config.sh` (chat.workspaces `.main/tools/README.md`) holds Penguin's `CLAUDE.md`
+`penguin-claude-config.sh` (chat.workspaces `.main/tools/README.md`) holds the Browser Assistant's `CLAUDE.md`
 and what the check trusts:
-- `___TODO` on Penguin is the user's own Drive folder.
+- `___TODO` on the Browser Assistant is the user's own Drive folder.
 - Filing one file with `cp -n` from the task's work folder into the top of `___TODO` or a task
   subfolder is allowed; never a folder, a link or an overwrite, never into `_MAILBOX`,
   `_ATTACHMENTS`, `Inbox Ledger` or `doordash-watch`.
@@ -221,7 +221,7 @@ and what the check trusts:
 
 Everything else is judged as Claude Code ships it. A session never adds an allow rule, changes a
 permission mode or passes a flag. What the check trusts changes only in that script, by pull
-request, installed on Penguin on the user's own sentence naming the change. The check is a
+request, installed on the Browser Assistant on the user's own sentence naming the change. The check is a
 model's judgment: it can still refuse an allowed step; the rule at the top of this file holds
 then too.
 
@@ -238,14 +238,14 @@ The two refusals, by their words:
 
 ## Route check
 
-Remote Control can show as connected while the Chrome it drives through Penguin's
+Remote Control can show as connected while the Chrome it drives through the Browser Assistant's
 remote-debugging port is dead. Check this route only when a task needs it, before relying on
 it; no watchdog, background loop, scheduled check or queue of checks, except the three looks of
 "Shown offline".
 
 1. **`list_devices` first.** `penguin (claude-browser)` missing: Remote Control is not running on
-   Penguin. Don't call `start_remote_control` (it posts a "Get the desktop app" card, which
-   [TOOL_USE.md](TOOL_USE.md) forbids). Give the user this one line for Penguin's Linux terminal;
+   the Browser Assistant. Don't call `start_remote_control` (it posts a "Get the desktop app" card, which
+   [TOOL_USE.md](TOOL_USE.md) forbids). Give the user this one line for the Browser Assistant's Linux terminal;
    it starts Remote Control if it is down (and Chrome when a claim holds it) and is safe to
    repeat: `~/claude-browser/up.sh` (chat.workspaces `.main/tools/README.md`; if it says the file
    is missing, the older line
@@ -255,21 +255,21 @@ it; no watchdog, background loop, scheduled check or queue of checks, except the
      respond", which also means the line above. A device or session shown offline follows
      "Shown offline", not this step.
    - Don't reconnect or restart it yourself beyond starting and stopping it as the one-task rule
-     allows. Penguin's timer (`claude-browser.timer`) restarts Remote Control within a minute or
+     allows. The Browser Assistant's timer (`claude-browser.timer`) restarts Remote Control within a minute or
      two of Linux being up, keeps Chrome running only while a claim holds it, and runs the memory
      guard; sessions run no checks of their own.
-2. **Claude's sign-in.** Claude Code's claude.ai sign-in on Penguin ends about 30 days after
-   `/login`; use does not extend it. Once ended, `list_devices` still shows Penguin and every
+2. **Claude's sign-in.** Claude Code's claude.ai sign-in on the Browser Assistant ends about 30 days after
+   `/login`; use does not extend it. Once ended, `list_devices` still shows the Browser Assistant and every
    session fails at its first turn, as `unrecognized_error_text` in the second it connects.
    Before `start_remote_control`, read `___TODO/penguin-heartbeat/status.txt` in Drive ("Drive
    folder check"); its `login` part says:
    - `login ok`, `login ok (…)`: start.
    - `login RENEW by <day>` or `login RENEW now`: start, and give the user once the line
-     `cd ~/claude-browser && claude /login` for Penguin's Linux terminal.
+     `cd ~/claude-browser && claude /login` for the Browser Assistant's Linux terminal.
    - `login NEEDED`: don't start. Give the user that line; wait for the user's word.
    A session failing with `unrecognized_error_text` as it connects is not started again: stop it
    (`stop_remote_control`), give the user that line, wait for the user's word.
-3. After `claim` prints `OK`, from the Remote Control session on Penguin (not a cloud or
+3. After `claim` prints `OK`, from the Remote Control session on the Browser Assistant (not a cloud or
    other-host shell, whose loopback is a different machine), confirm Chrome answers:
    `curl -s -m 3 http://127.0.0.1:9222/json/version` returns JSON when Chrome is up, fails or
    prints nothing when it is down.
@@ -280,26 +280,26 @@ it; no watchdog, background loop, scheduled check or queue of checks, except the
 
 ## Shown offline
 
-Penguin is shown offline when the cloud cannot reach its Remote Control: `list_devices` gives
+The Browser Assistant is shown offline when the cloud cannot reach its Remote Control: `list_devices` gives
 `offline: true` or a `remote_control` state of `offline`, `remote_control_status` gives
-`connected: false` and `served: false`, or the thread shows "went offline". Penguin can be on
+`connected: false` and `served: false`, or the thread shows "went offline". The Browser Assistant can be on
 and awake while shown offline. `last_activity_at` is the time of the last message sent to the
 session. A missing device and "Your device didn't respond" follow "Route check".
 
-1. **Never say Penguin is off, closed or asleep;** never ask the user to open it, wake it or
-   restart anything. Say Penguin cannot be reached right now and the work runs by itself when it
+1. **Never say the Browser Assistant is off, closed or asleep;** never ask the user to open it, wake it or
+   restart anything. Say the Browser Assistant cannot be reached right now and the work runs by itself when it
    is back.
-2. **A brief sent to a running session while Penguin is offline is held** and starts within
+2. **A brief sent to a running session while the Browser Assistant is offline is held** and starts within
    seconds of its return, unwatched. Send one only if it may run at any hour: it says when it
    was written, has the session read the clock first, and carries "No claim at a job's hour".
    Work that must not run late waits for the link. A failed start is not retried before the next look.
 3. **Look again three times:** `list_devices` 15 minutes, 1 hour and 3 hours after the flag
    (`send_later`), then no more.
 4. **Still offline at the 3-hour look:** tell the user and the coordinator once, in one line:
-   since when Penguin cannot be reached, what waits for it, and that it comes back when Penguin
+   since when the Browser Assistant cannot be reached, what waits for it, and that it comes back when the Browser Assistant
    is on with its Wi-Fi connected.
-5. **A claim held when the flag appears:** tell the coordinator. While Penguin's own network is
-   down `up.sh` keeps the claim; extend it at once on the return. With Penguin's network up it
+5. **A claim held when the flag appears:** tell the coordinator. While the Browser Assistant's own network is
+   down `up.sh` keeps the claim; extend it at once on the return. With the Browser Assistant's network up it
    runs out by itself; claim again only after the return.
 6. **Read the cause 2 minutes after the return.** The session the held brief started, or else a
    read-only session (the coordinator's go, no `claim`), runs
@@ -312,7 +312,7 @@ session. A missing device and "Your device didn't respond" follow "Route check".
    `status` without a `net` part = an older `up.sh`: read Remote Control's own timed lines
    instead, with
    `cat ~/claude-browser/logs/remote-control.log.1 ~/claude-browser/logs/remote-control.log 2>/dev/null | sed 's/\x1b\[[0-9;?]*[ -/]*[@-~]//g; s/\r/\n/g' | grep -a -E "^ *\[[0-9:]+\] (Reconnected|Error)" | tail -8`.
-   They give times on Penguin's clock and no kind: report them with each log file's date. An
+   They give times on the Browser Assistant's clock and no kind: report them with each log file's date. An
    `Error` line followed by `Reconnected` explains the spell. Tell the coordinator, who gives the
    user the install line (chat.workspaces `.main/tools/README.md`).
 7. **A deep thread** ([TOOL_USE.md](TOOL_USE.md)) for: an offline spell neither `up.log` nor
@@ -320,31 +320,31 @@ session. A missing device and "Your device didn't respond" follow "Route check".
 
 ## Drive folder check
 
-- `___TODO` on Penguin is ChromeOS's own Drive client, shared into Linux. `___TODO ok` in
+- `___TODO` on the Browser Assistant is ChromeOS's own Drive client, shared into Linux. `___TODO ok` in
   `up.sh status` means mounted, not syncing.
-- Penguin's timer rewrites `penguin-heartbeat/heartbeat.txt` in it about every ten minutes and
+- The Browser Assistant's timer rewrites `penguin-heartbeat/heartbeat.txt` in it about every ten minutes and
   when the network comes back (chat.workspaces `.main/tools/README.md` 3.1); its line starts with
-  the time Penguin wrote it. Beside it: `status.txt` holds the `up.sh status` line, rewritten as
+  the time the Browser Assistant wrote it. Beside it: `status.txt` holds the `up.sh status` line, rewritten as
   often and at once when the sign-in's word changes ("Route check" step 2); `upload.txt` the
   upload's two lines ("Direct upload").
 
 **The metered pause.** ChromeOS pauses Drive sync, both directions, on a connection it rates as
 metered (a phone hotspot), unless **Allow sync on metered networks** is ticked: Files app,
 **Google Drive** selected, the three-dot menu at the top right
-([PENGUIN_REBUILD.md](setup/PENGUIN_REBUILD.md) step 1). Unticked, a pause starts when the
-internet comes back after a dropout and lasts, for hours, until the Chromebook's network state
+([BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md) step 1). Unticked, a pause starts when the
+internet comes back after a dropout and lasts, for hours, until the Browser Assistant's network state
 next changes. A paused client still opens a file on request; `up.sh status` shows nothing.
 
 **The dropped share.** ChromeOS can drop the share of `___TODO` into Linux: the folder's name
 stays and every use fails with "Transport endpoint is not connected". Nothing in Linux puts it
-back, and the Files app still shows the folder as shared with Linux. A Chromebook restart
+back, and the Files app still shows the folder as shared with Linux. A restart of the Browser Assistant's Chromebook
 returns it; try a Linux restart first (right-click the Terminal icon > **Shut down Linux**, then
 open Terminal). `up.sh` sees it within about a minute (chat.workspaces `.main/tools/README.md`
 3.1): `___TODO DISCONNECTED since …` in `up.sh status`, one `drive:` line in `logs/up.log`, one
-notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Drive the heartbeat stops.
+notice on the Browser Assistant's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Drive the heartbeat stops.
 
 - **Heartbeat first.** Before a thread passes a file through `___TODO`, or counts on one arriving
-  there, it reads the heartbeat's line in Drive. With Penguin reachable (`list_devices`), a time
+  there, it reads the heartbeat's line in Drive. With the Browser Assistant reachable (`list_devices`), a time
   over 30 minutes old means the folder is down, paused or dropped: pass nothing through it, skip
   the looks of step 1, use step 5.
 - **A session that meets the dropped share** (the claim's warning, the status line or the error)
@@ -353,10 +353,10 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
   folder and the cleanup report names them.
 - **Its thread** tells a chat.EA `git` thread and sends the coordinator the hold: what waits,
   since when (`grep -h "drive:" ~/claude-browser/logs/up.log | tail -3`), and that a restart of
-  Linux or of the Chromebook frees it. Steps 2 to 4 do not apply; steps 5 and 6 do.
+  Linux or of the Browser Assistant's Chromebook frees it. Steps 2 to 4 do not apply; steps 5 and 6 do.
 - **A chat.EA `git` thread** opens the analysis of [TOOL_USE.md](TOOL_USE.md) for every dropped share.
 
-1. **A few looks, then stop.** A thread passing a file through `___TODO`, to or from Penguin,
+1. **A few looks, then stop.** A thread passing a file through `___TODO`, to or from the Browser Assistant,
    records the file's size and SHA-256 in the thread when the write has finished. It looks for
    the file on the far side then and once a minute after; the last look is 6 minutes after the
    write finished (10 minutes for a file over 25 MB). The first look finding the file whole ends
@@ -364,8 +364,8 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
    - **Whole:** size and SHA-256 match the recorded values. A look in Drive finding the recorded
      size ends the looks; the thread checks the SHA-256 when it reads the file, and a file failing
      that check is missing from step 2 on. Another size or SHA-256, or unreadable: missing.
-   - **No claim for the looks:** to Penguin, a session looks on the mount before `claim`; from
-     Penguin, the session releases and ends its task before the first look, and the cloud thread
+   - **No claim for the looks:** to the Browser Assistant, a session looks on the mount before `claim`; from
+     the Browser Assistant, the session releases and ends its task before the first look, and the cloud thread
      looks in Drive.
    - **Missing at the last look:** look no more, note each look's time, run steps 2 to 6.
 2. **The tick first, then no fix before the cause.** Ask the user whether **Allow sync on
@@ -374,23 +374,23 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
    the looks. Ticked: until the log (step 4) shows the cause, suggest no restart, no sign-out and
    no second share of a folder whose path exists. Never suggest "Clear local data" on
    `chrome://drive-internals`.
-3. **Read three views, changing nothing.** On Penguin: a Remote Control session that does not
+3. **Read three views, changing nothing.** On the Browser Assistant: a Remote Control session that does not
    touch Chrome (the coordinator's go, no `claim`).
    - **Drive:** `get_file_metadata` on the file's id: present, in `___TODO`, not trashed.
    - **The mount:**
      `find /mnt/chromeos/shared/GoogleDrive/MyDrive/___TODO -type f -newermt '<DATE TIME>' -printf '%TY-%Tm-%Td %TT %s %p\n' | sort`,
-     with a date and time on Penguin's clock an hour before the write. The last line is the
+     with a date and time on the Browser Assistant's clock an hour before the write. The last line is the
      newest file; a file's time is its Drive modified time, not its arrival. No line, or a last
      line older than a file Drive holds: incoming has stopped.
    - **Outgoing:** `penguin-heartbeat/heartbeat.txt`, read in Drive. A line over 30 minutes old
-     while Penguin's network is up: outgoing has stopped. A file a task wrote on Penguin: look it
+     while the Browser Assistant's network is up: outgoing has stopped. A file a task wrote on the Browser Assistant: look it
      up in Drive by name; missing, or with another size than the mount's copy, means the same.
-     Judge arrival by a look in Drive, never by the file's Drive times (a file made on Penguin
-     carries Penguin's own file times there). Write no test file into the mount.
+     Judge arrival by a look in Drive, never by the file's Drive times (a file made on the Browser Assistant
+     carries the Browser Assistant's own file times there). Write no test file into the mount.
 4. **Name what stopped and ask the user in one message,** saying what step 3 found and carrying
    step 5. Name the direction that stopped; name no cause the three views and the log do not
    show. A second ask only under "One more ask" below.
-   - **The log, in every case:** in Penguin's own ChromeOS Chrome (not the Claude Chrome) the
+   - **The log, in every case:** in the Browser Assistant's own ChromeOS Chrome (not the Claude Chrome) the
      user opens `chrome://drive-internals`, presses **Export logs** under "Service Log", then
      drags `drivefs_logs.zip` from Downloads onto **Linux files** or attaches it in the thread.
      A session reading a zip on Linux files unpacks a copy into its work folder, leaves the
@@ -401,7 +401,7 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
      `drivefs_N.txt` the one before; times are UTC. `Background syncing has been disabled`
      beside `got notified of network change to online` is the metered pause;
      `Background syncing has been enabled` ends it.
-   - **Both directions:** also ask what Penguin is connected to (home Wi-Fi, another Wi-Fi, a
+   - **Both directions:** also ask what the Browser Assistant is connected to (home Wi-Fi, another Wi-Fi, a
      phone hotspot).
    - **One more ask, only when the log shows the file received:** a picture of `___TODO` in the
      ChromeOS Files app, sorted by date. Files there the mount lacks: the Linux share is stale;
@@ -413,11 +413,11 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
      does not go this way. The session copies the old file from the mount into its work folder,
      checks the copy's SHA-256 against the brief's, applies the parts with `patch`, and checks
      the result's size and SHA-256 against the brief's values for the uploaded file.
-   - **Any other file for Penguin:** the user downloads it from drive.google.com in Penguin's own
+   - **Any other file for the Browser Assistant:** the user downloads it from drive.google.com in the Browser Assistant's own
      ChromeOS Chrome and drags it from Downloads onto **Linux files**. The session copies it into
      its work folder, checks its size and SHA-256 the same way, leaves the user's copy where it
      is and names it in the cleanup report.
-   - **A file from Penguin:** stays in the task's work folder; the cleanup keeps that folder and
+   - **A file from the Browser Assistant:** stays in the task's work folder; the cleanup keeps that folder and
      the report names it.
    - **Two files of one name in `___TODO` afterwards:** leave both; tell the user.
 6. **Report** in the thread and to the coordinator: which direction stopped, the newest file time
@@ -426,13 +426,13 @@ notice on Penguin's screen, `DRIVE FOLDER DISCONNECTED` on a claim's `OK`. In Dr
 
 ## Direct upload
 
-Penguin also sends files to `___TODO` straight over the internet, through a web app in the
+The Browser Assistant also sends files to `___TODO` straight over the internet, through a web app in the
 user's Google account (chat.workspaces `.main/tools/README.md` 3.1); it does not need the share.
 - **Status:** `upload ok` in `up.sh status` = set up and working; `upload off` = not set up;
   `upload FAILING since …` names the error, and the timer retries every minute.
 - **From the cloud:** the first line of `penguin-heartbeat/upload.txt` in Drive starts with the
   time of the last send, about every 30 minutes; the second, `status: …`, is the `up.sh status`
-  line. With Penguin reachable, a time over 75 minutes old means the upload is down: tell a
+  line. With the Browser Assistant reachable, a time over 75 minutes old means the upload is down: tell a
   chat.EA `git` thread.
 - **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to `___TODO/doordash-watch` by
   themselves.

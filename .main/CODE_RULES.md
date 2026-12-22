@@ -89,3 +89,16 @@ The default branch is protected by a ruleset in GitHub. A local hook is not that
 A project's entry file names each ([REPO_RULES.md](REPO_RULES.md) section 8). Today, RSO: screens
 drawn with `innerHTML`; its own style files; emoji as icons; scheduled work on its database's
 scheduler.
+
+## 10. Fixing a bug
+
+- Look at the entire design before choosing the fix: the routine the bug is in, what calls it,
+  and every other place that does the same job. Find why the design allowed the bug.
+- Fix that cause by cleaning up procedures, routines and functions: merge copies into one, delete
+  a path that should not exist, give a value one owner.
+- Patch the one spot only when it is the whole cause, or when something live is broken now. In the
+  second case the clean-up follows as its own change.
+- Clean up only the code that shares the cause. A test holds its behavior before the code moves.
+- A stop in section 5 still holds: look at the design, then propose the clean-up to the user and
+  wait for the answer before making it.
+- The pull request says what was cleaned up, or why a patch was right.

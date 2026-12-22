@@ -20,7 +20,8 @@ defect. Who reviews: [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
   restore it.
 - Record each round's findings in the pull request by cause: new, caused by an earlier fix, or
   left open by one.
-- Fix the whole class a finding names, in that round.
+- Fix the whole class a finding names, in that round, the way [CODE_RULES.md](CODE_RULES.md) fixes
+  a bug.
 
 ## 3. The same failure again
 

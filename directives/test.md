@@ -49,11 +49,11 @@ down (a subagent cannot spawn subagents), each call's `model` per
 number. Every report goes under `.agent-reports/`.
 1. **`test-verifier`** — tests, lint, syntax, secrets. Wait for it.
 2. **`ui-tester`, at most 3 rounds.** Pass `round: <N> of 3` and, from round 2, the
-   previous `.agent-reports/ui-test-report.md`. A fail with a targeted fix: apply the
-   minimum fix yourself, run `/commit-chk`, commit, push, confirm the deploy serves that
-   commit, then the next round. After 3 rounds without a pass, or on an escalation: stop
-   the loop, tell the user, still do step 3 so the picture is complete. A report with an
-   empty *Occlusion & Transition Evidence* section did not run that phase: a skipped
+   previous `.agent-reports/ui-test-report.md`. A fail with a targeted fix: apply it
+   yourself (`.main/CODE_RULES.md` section 10), run `/commit-chk`, commit, push, confirm
+   the deploy serves that commit, then the next round. After 3 rounds without a pass, or on
+   an escalation: stop the loop, tell the user, still do step 3 so the picture is complete.
+   A report with an empty *Occlusion & Transition Evidence* section did not run that phase: a skipped
    phase, never a pass.
 3. **Reviews, in parallel:** `pr-review-toolkit:code-reviewer` and
    `pr-review-toolkit:pr-test-analyzer` (plugin missing: built-in `/code-review` replaces

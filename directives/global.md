@@ -66,7 +66,8 @@ https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/
 # Code conduct
 
 ## Behavior Rules
-`.main/CODE_RULES.md`: stack, safety in the code, evidence, stops, an approved plan, before a push.
+`.main/CODE_RULES.md`: stack, safety in the code, evidence, stops, an approved plan, before a push,
+fixing a bug.
 Toolkit: `/diagnose` finds a cause; `/sdd-loop` builds a feature that is not small.
 
 ## Reuse Before Rewrite

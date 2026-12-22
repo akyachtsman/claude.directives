@@ -24,7 +24,7 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
     (`start_remote_control`, `message_id`); a read-only session needs no sentence.
   - The Browser Assistant's permission check refuses a step: no retry, no other route. Run the "End-of-task
     cleanup", release a held claim, stop the session, report the check's words; another try
-    needs a new message from the user ("the Browser Assistant's permission check").
+    needs a new message from the user ("The Browser Assistant's permission check").
   - The one exception: creating, filing and deleting what the session created (work folder,
     screenshots, downloads, scripts, temp files) under "BA folder layout" and its
     "End-of-task cleanup".
@@ -109,7 +109,7 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
 
 Every okay a BA step waits on. The Browser Assistant's check counts only what the user types in the
 thread holding the Remote Control session; a user message attached or forwarded from another
-thread or the coordinator does not count there ("the Browser Assistant's permission check").
+thread or the coordinator does not count there ("The Browser Assistant's permission check").
 
 1. **Ask there, only there.** The BA thread asks in its own thread, giving the exact
    sentence to type (the step: what, from where, to where). No other thread and not the

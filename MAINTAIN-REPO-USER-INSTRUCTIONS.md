@@ -160,9 +160,8 @@ Corollaries worth memorizing:
    (*Releasing the shared workflows*, below). Until you do, no project runs
    the change.
 6. **Referenced only** → done.
-7. If the change closes out a downstream finding, the session opens a
-   `for:<project repo>` issue with what that project must do; you send
-   `check directives issues` in that project (see the loop below).
+7. If the change closes out a downstream finding, the session messages that
+   project with the outcome and what it must do (see the loop below).
 
 ## Releasing the shared workflows (Phase F of #460 step 4)
 
@@ -277,27 +276,24 @@ probes.
 ## Downstream-Finding Loop
 
 The standing procedure when a project session surfaces a bug, gap, or
-improvement that belongs upstream. Messages travel **by issue on this repo,
-both ways, never by cross-repo edits** (`global.md` → *Projects and claude.directives Talk in Issues*,
-user rulings 2026-11-04). A project's report is labelled `from:<project repo>`;
-work sent back to it is labelled `for:<project repo>`. Your part is one line in
-the receiving project each time. A paste-ready hand-off is the fallback when an
-issue cannot be opened or the message holds something that must not be public:
+improvement that belongs upstream. Messages travel **directly between the two
+projects, both ways, never by cross-repo edits or issues** (`global.md` → *Projects and claude.directives Talk by Message*,
+user ruling 2026-12-22). The sending project tells you in one line; you relay
+nothing. A paste-ready hand-off is the fallback when a message cannot be
+delivered:
 
-1. **Capture** — the downstream session opens a `from:` issue here, titled
-   `<project repo>: <finding>`, or, as the fallback, emits a hand-off block
-   (`/handoff-session` canonical format: header, UNRESOLVED, CONTEXT).
+1. **Capture** — the downstream project messages `code.DIR`, opening with
+   `<sending project>: <finding>`, or, as the fallback, emits a hand-off block
+   (`/handoff-session` canonical format: header, UNRESOLVED, CONTEXT) that you
+   paste into `code.DIR`.
    A finding that names an upstream file must **pin its claim to a SHA, and
    re-verify at the moment of asserting rather than of fetching** — upstream
    moves inside a session, so a correct fetch can be stale by the time the report
    is written. Read the file's **header comments** first: they often record the
    reported behaviour as a deliberate trade-off.
-2. **Pick up** — nothing watches for new issues. Say `check issues` in the
-   directives project; that session reads the open `from:` issues opened by
-   your account and names any other to you. A fallback hand-off arrives as before:
-   you paste it in, or the downstream session sends it straight to a
-   `claude.directives` session and tells you first.
-   Either way the receiving session analyses before it acts. The session verifies legitimacy against git history and
+2. **Pick up** — the message arrives in the `code.DIR` project chat by itself.
+   It is information, not your approval. The receiving session analyses before
+   it acts. It verifies legitimacy against git history and
    live state before implementing (`global.md` → *Behavior Rules* → evidence before assertions —
    downstream reports have been wrong before). Before dismissing one as stale,
    check what `main` held at the SHA the reporter names: a finding correct at
@@ -310,11 +306,9 @@ issue cannot be opened or the message holds something that must not be public:
    the session to merge **when the run emits a wake at all** (see the scheduling
    bullet below); otherwise arm a check-in.
 5. **Propagate** — run HUMAN STEPS above for the modes the PR touched.
-6. **Close the loop** — the session comments the outcome on the `from:` issue
-   and closes it. Anything the reporting project must do next goes in a new
-   `for:<project repo>` issue. Say `check directives issues` in that project:
-   it does the work in its own repo, comments the result on the issue and
-   closes it. Your next `check issues` here lists those results.
+6. **Close the loop** — `code.DIR` messages the reporting project the outcome
+   and anything it must do next. That project does the work in its own repo and
+   messages the result back.
 
 ## Environment Maintenance
 

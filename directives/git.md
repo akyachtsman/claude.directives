@@ -81,8 +81,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   Requirements: `docs/standards/pr-mechanics.md` → *Exits from the verdict gate*.
 - **A finding on template code the project carries unmodified** stays adverse. Don't fix
   it locally (breaks the `/refresh-repo` copy): answer the thread with the traced path (the
-  file, its upstream source, the PR's diff not touching it), send the finding to
-  claude.directives as an issue, hold the PR until the user releases it in a PR comment or
+  file, its upstream source, the PR's diff not touching it), message the
+  finding to claude.directives, hold the PR until the user releases it in a PR comment or
   the upstream fix lands and the project takes it. The release is the user's, never the session's.
 - The checks:
   - **A Codex response naming the current head:** a review, a comment naming the commit,

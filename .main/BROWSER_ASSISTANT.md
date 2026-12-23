@@ -5,8 +5,8 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
 
 ## One task, one site, one tab
 
-- The Browser Assistant (Remote Control device `penguin (claude-browser)`, folder
-  `/home/akyachtsman/claude-browser`) is low on memory. It is every project's default Remote
+- The Browser Assistant (Remote Control device `penguin (browser-assistant)`, folder
+  `/home/akyachtsman/browser-assistant`) is low on memory. It is every project's default Remote
   Control device: start sessions on it by that folder. Read its environment ID from
   `list_devices`, never from a copy in project files or memory.
 - Several tabs or threads at once freeze Chrome and drop the session. The Browser Assistant stays in service;
@@ -34,7 +34,7 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
    Ask your project coordinator before starting a Remote Control session there
    (`start_remote_control`); the coordinator grants the browser to one thread and queues the
    rest. The session's first command, before touching Chrome:
-   `~/claude-browser/up.sh claim "PROJECT: thread title" 15`. Always 15 minutes, never longer;
+   `~/browser-assistant/up.sh claim "PROJECT: thread title" 15`. Always 15 minutes, never longer;
    the same command extends by 15 minutes, only while work runs. Go on only on `OK`.
    - `BUSY`: another thread holds it. Don't touch Chrome. Tell the user in your own thread which
      thread holds it and until when (`claim` also shows a "Claude browser busy" notice on
@@ -69,7 +69,7 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
 4. Use this browser only when no connector and no cloud route covers the need
    ([TOOL_USE.md](TOOL_USE.md)).
 5. **Release is the last step of every browser task.** At the final release run the
-   "End-of-task cleanup" below, then `~/claude-browser/up.sh release "PROJECT: thread title"`
+   "End-of-task cleanup" below, then `~/browser-assistant/up.sh release "PROJECT: thread title"`
    (closes every tab, shuts Chrome down so its memory returns to the Browser Assistant). Then stop the Remote
    Control session (`stop_remote_control`) and say in your reply that the browser is free.
    - **Release before waiting on the user for anything** (a sign-in, a code, a click, an answer,
@@ -102,7 +102,7 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
   started; it restarts Chrome at most once every 15 minutes, and not again while memory stays
   full (it tells the user something else is using it instead).
 - Chrome disappears mid-task: run `claim` once, report what it printed, never retry in a loop.
-- `~/claude-browser/up.sh mem`: memory, the browsers running and their size, the last alerts.
+- `~/browser-assistant/up.sh mem`: memory, the browsers running and their size, the last alerts.
   How it works: chat.workspaces `.main/tools/README.md`.
 
 ## The user's okay
@@ -138,14 +138,14 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
    password is saved in that Chrome.
 3. Do one site's signed-in work in one claim, right after the user signs in.
 4. A sign-in lost between two claims minutes apart, on a site that did not ask before: run
-   `grep -h "stop:" ~/claude-browser/logs/up.log | tail -5` in a read-only session. A `stop:`
+   `grep -h "stop:" ~/browser-assistant/logs/up.log | tail -5` in a read-only session. A `stop:`
    line means Chrome was ended by a signal and lost its last cookie changes. This is the first
    check only; report the loss to a chat.EA `git` thread either way.
 
 ## BA folder layout
 
-- `~/claude-browser/` holds only `up.sh`, `up.env`, `upload.env`, `CLAUDE.md`, `logs/`,
-  `outbox/`, every dot file and `work/`. No other file goes in it.
+- `~/browser-assistant/` holds only `up.sh`, `up.env`, `upload.env`, `CLAUDE.md`, `logs/`,
+  `jobs/`, `outbox/`, every dot file and `work/`. No other file goes in it.
 - Never edit `up.sh`, `up.env` or `upload.env`; never read, print or copy `upload.env` (it holds
   the upload key). Never save a file in `~/Downloads` or `/tmp`.
 - Outside the root only these are allowed: the synced `___TODO` copy (item 4), the user's
@@ -191,11 +191,11 @@ browser or not; part of the task, not an extra:
    temporary file. Delete your work folder `work/<project>-<task>/` only when every file the task
    needs later is filed with a matching checksum (step 1); otherwise leave it and name it in
    step 4. The delete is this command alone, nothing before or after it on the line:
-   `cd ~/claude-browser && rm -r work/<project>-<task>`. Check `~/claude-browser/`,
+   `cd ~/browser-assistant && rm -r work/<project>-<task>`. Check `~/browser-assistant/`,
    `~/Downloads` and `/tmp` for anything else you left; delete that too. Never delete a file you
    did not create without the user's own sentence naming it (item 6).
 3. **Leave nothing waiting:** none of your files in `~/Downloads`, `/tmp` or the root of
-   `~/claude-browser`; no background process you started; `release` closes Chrome next.
+   `~/browser-assistant`; no background process you started; `release` closes Chrome next.
 4. **Report** in the reply, one line: "Cleanup: filed N (checksums match), deleted M, left
    behind: none", or the names of what stayed and why. A file that could not be filed (Drive not
    synced, checksum differs) stays in the work folder and is named for the user.
@@ -207,7 +207,7 @@ browser or not; part of the task, not an extra:
 Sessions on the Browser Assistant run in Claude Code's auto mode. Its check reads the user's own messages in
 the thread (they reach the session word for word), the session's commands and the Browser Assistant's
 `CLAUDE.md`. A thread's instruction, or a user message attached from elsewhere, is never the
-user's word to it; nobody at the Browser Assistant is asked. Without settings it trusts only `~/claude-browser`.
+user's word to it; nobody at the Browser Assistant is asked. Without settings it trusts only `~/browser-assistant`.
 
 `penguin-claude-config.sh` (chat.workspaces `.main/tools/README.md`) holds the Browser Assistant's `CLAUDE.md`
 and what the check trusts:
@@ -243,19 +243,19 @@ remote-debugging port is dead. Check this route only when a task needs it, befor
 it; no watchdog, background loop, scheduled check or queue of checks, except the three looks of
 "Shown offline".
 
-1. **`list_devices` first.** `penguin (claude-browser)` missing: Remote Control is not running on
+1. **`list_devices` first.** `penguin (browser-assistant)` missing: Remote Control is not running on
    the Browser Assistant. Don't call `start_remote_control` (it posts a "Get the desktop app" card, which
    [TOOL_USE.md](TOOL_USE.md) forbids). Give the user this one line for the Browser Assistant's Linux terminal;
    it starts Remote Control if it is down (and Chrome when a claim holds it) and is safe to
-   repeat: `~/claude-browser/up.sh` (chat.workspaces `.main/tools/README.md`; if it says the file
+   repeat: `~/browser-assistant/up.sh` (chat.workspaces `.main/tools/README.md`; if it says the file
    is missing, the older line
-   `cd ~/claude-browser && tmux kill-session -t claude; tmux new -d -s claude 'cd ~/claude-browser && claude remote-control'`
+   `cd ~/browser-assistant && tmux kill-session -t claude; tmux new -d -s claude 'cd ~/browser-assistant && claude remote-control'`
    still works, and its "no server running" message is harmless). Then wait for the user's word.
    - A listed device can still be dead: the session start fails with "Your device didn't
      respond", which also means the line above. A device or session shown offline follows
      "Shown offline", not this step.
    - Don't reconnect or restart it yourself beyond starting and stopping it as the one-task rule
-     allows. The Browser Assistant's timer (`claude-browser.timer`) restarts Remote Control within a minute or
+     allows. The Browser Assistant's timer (`browser-assistant.timer`) restarts Remote Control within a minute or
      two of Linux being up, keeps Chrome running only while a claim holds it, and runs the memory
      guard; sessions run no checks of their own.
 2. **Claude's sign-in.** Claude Code's claude.ai sign-in on the Browser Assistant ends about 30 days after
@@ -265,7 +265,7 @@ it; no watchdog, background loop, scheduled check or queue of checks, except the
    folder check"); its `login` part says:
    - `login ok`, `login ok (…)`: start.
    - `login RENEW by <day>` or `login RENEW now`: start, and give the user once the line
-     `cd ~/claude-browser && claude /login` for the Browser Assistant's Linux terminal.
+     `cd ~/browser-assistant && claude /login` for the Browser Assistant's Linux terminal.
    - `login NEEDED`: don't start. Give the user that line; wait for the user's word.
    A session failing with `unrecognized_error_text` as it connects is not started again: stop it
    (`stop_remote_control`), give the user that line, wait for the user's word.
@@ -274,7 +274,7 @@ it; no watchdog, background loop, scheduled check or queue of checks, except the
    `curl -s -m 3 http://127.0.0.1:9222/json/version` returns JSON when Chrome is up, fails or
    prints nothing when it is down.
 4. `claim` prints `CHROME DOWN`, or Chrome dies while you hold the claim: tell the user to run
-   `~/claude-browser/up.sh` (it starts Chrome while a claim holds it, never stops one a claim
+   `~/browser-assistant/up.sh` (it starts Chrome while a claim holds it, never stops one a claim
    holds), wait for the user's word, re-check. Never start, restart or kill Chrome other than
    through `claim` and `release`; never start or stop the session except as the one-task rule allows.
 
@@ -303,7 +303,7 @@ session. A missing device and "Your device didn't respond" follow "Route check".
    runs out by itself; claim again only after the return.
 6. **Read the cause 2 minutes after the return.** The session the held brief started, or else a
    read-only session (the coordinator's go, no `claim`), runs
-   `~/claude-browser/up.sh status` and `grep -h "network:" ~/claude-browser/logs/up.log.1 ~/claude-browser/logs/up.log 2>/dev/null | tail -20`
+   `~/browser-assistant/up.sh status` and `grep -h "network:" ~/browser-assistant/logs/up.log.1 ~/browser-assistant/logs/up.log 2>/dev/null | tail -20`
    and reports each outage's start and end and every kind its lines name:
    - `no internet`: the Wi-Fi or the internet provider.
    - `no DNS, …`: ChromeOS's name lookup for Linux has stopped.
@@ -311,7 +311,7 @@ session. A missing device and "Your device didn't respond" follow "Route check".
 
    `status` without a `net` part = an older `up.sh`: read Remote Control's own timed lines
    instead, with
-   `cat ~/claude-browser/logs/remote-control.log.1 ~/claude-browser/logs/remote-control.log 2>/dev/null | sed 's/\x1b\[[0-9;?]*[ -/]*[@-~]//g; s/\r/\n/g' | grep -a -E "^ *\[[0-9:]+\] (Reconnected|Error)" | tail -8`.
+   `cat ~/browser-assistant/logs/remote-control.log.1 ~/browser-assistant/logs/remote-control.log 2>/dev/null | sed 's/\x1b\[[0-9;?]*[ -/]*[@-~]//g; s/\r/\n/g' | grep -a -E "^ *\[[0-9:]+\] (Reconnected|Error)" | tail -8`.
    They give times on the Browser Assistant's clock and no kind: report them with each log file's date. An
    `Error` line followed by `Reconnected` explains the spell. Tell the coordinator, who gives the
    user the install line (chat.workspaces `.main/tools/README.md`).
@@ -355,7 +355,7 @@ notice on the Browser Assistant's screen, `DRIVE FOLDER DISCONNECTED` on a claim
   line it files through the outbox ("Direct upload"); otherwise its files stay in the work
   folder and the cleanup report names them.
 - **Its thread** tells a chat.EA `git` thread and sends the coordinator the hold: what waits,
-  since when (`grep -h "drive:" ~/claude-browser/logs/up.log | tail -3`), and that a restart of
+  since when (`grep -h "drive:" ~/browser-assistant/logs/up.log | tail -3`), and that a restart of
   Linux or of the Browser Assistant's Chromebook frees it. Steps 2 to 4 do not apply; steps 5 and 6 do.
 - **A chat.EA `git` thread** opens the analysis of [TOOL_USE.md](TOOL_USE.md) for every dropped share.
 
@@ -437,11 +437,11 @@ user's Google account (chat.workspaces `.main/tools/README.md` 3.1); it does not
   time of the last send, about every 30 minutes; the second, `status: …`, is the `up.sh status`
   line. With the Browser Assistant reachable, a time over 75 minutes old means the upload is down: tell a
   chat.EA `git` thread.
-- **Jobs:** the DoorDash job's results in `~/claude-jobs/out/` go to
+- **Jobs:** the DoorDash job's results in `~/browser-assistant/jobs/out/` go to
   `_Browser Assistant/doordash-watch` by themselves (an older `up.sh`: `___TODO/doordash-watch`).
-- **A session files** by moving the file, under its final name, into `~/claude-browser/outbox/`,
+- **A session files** by moving the file, under its final name, into `~/browser-assistant/outbox/`,
   in the subfolder path it should have under `___TODO`:
-  `mkdir -p ~/claude-browser/outbox/<subfolder> && mv <file> ~/claude-browser/outbox/<subfolder>/`.
+  `mkdir -p ~/browser-assistant/outbox/<subfolder> && mv <file> ~/browser-assistant/outbox/<subfolder>/`.
   The timer sends it within about two minutes and removes it from the outbox; a file gone from
   the outbox is in Drive with matching content. The session records size and SHA-256 before the
   move; its thread checks the Drive copy against them. Use it whenever the share is down; with

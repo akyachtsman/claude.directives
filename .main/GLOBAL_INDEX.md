@@ -77,7 +77,7 @@ Startup step 4 says who reads these.
 - **The Browser Assistant (BA)** is the user's Chromebook and the Claude browser on it. Say Browser
   Assistant or BA in every message and file, never Penguin or Chromebook; name the Chromebook only
   in a step the user does by hand on it. Its technical names stay: Remote Control device
-  `penguin (claude-browser)`, folder `~/claude-browser`, and the `penguin-` script and Drive folder
+  `penguin (browser-assistant)`, folder `~/browser-assistant`, and the `penguin-` script and Drive folder
   names.
 - These rules say project, coordinator, thread, project memory, scheduled task, spawned agent, and
   default, strong and deep-analysis model.

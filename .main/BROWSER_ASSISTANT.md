@@ -322,9 +322,7 @@ session. A missing device and "Your device didn't respond" follow "Route check".
 
 - `___TODO` on the Browser Assistant is ChromeOS's own Drive client, shared into Linux. `___TODO ok` in
   `up.sh status` means mounted, not syncing.
-- **The heartbeat folder** is `_Browser Assistant/penguin-heartbeat` in Drive. No `status.txt` in it =
-  an older `up.sh`: read `___TODO/penguin-heartbeat` instead. Once it holds one, the `___TODO` copy is
-  stale: never read it.
+- **The heartbeat folder** is `_Browser Assistant/browser-heartbeat` in Drive.
 - The Browser Assistant's timer rewrites `heartbeat.txt` in the heartbeat folder about every ten minutes and
   when the network comes back (chat.workspaces `.main/tools/README.md` 3.1); its line starts with
   the time the Browser Assistant wrote it. Beside it: `status.txt` holds the `up.sh status` line, rewritten as

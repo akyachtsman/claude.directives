@@ -6,14 +6,14 @@ prices. What each level is for: [TOKEN_OPTIMIZATION.md](../.main/TOKEN_OPTIMIZAT
 | Level | Model | Model id | Price per million tokens, input / output |
 | --- | --- | --- | --- |
 | 0 | Haiku 5.5 | `claude-haiku-5-5` | $0.10 / $0.50 |
-| 1 | Sonnet 5.5 | `claude-sonnet-5-5` | $2 / $10 |
-| 2 | Opus 5.5 | `claude-opus-5-5` | $4 / $20 |
+| 1 | Sonnet 5.6 | `claude-sonnet-5-6` | $2 / $10 |
+| 2 | Opus 5.6 | `claude-opus-5-6` | $4 / $20 |
 | 3 | Fable 5.2 | `claude-fable-5-2` | $8 / $40 |
 
 - Level 3 uses Fable 5.1 (`claude-fable-5-1`, $10 / $50) where the model picker does not offer
   Fable 5.2.
 - When a new model ships or a price changes, update this file in one pull request and change no
-  other rule file. The monthly token checkup ([TOKEN_CHECKUP.md](TOKEN_CHECKUP.md)) checks this
+  other rule file. The weekly model check ([TOKEN_CHECKUP.md](TOKEN_CHECKUP.md)) checks this
   file.
 
 ## Claude platform

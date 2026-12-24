@@ -48,7 +48,7 @@ to read for each kind of work. Read a file only when the work needs it.
 | Drive files and file names | [DRIVE_RULES.md](DRIVE_RULES.md) |
 | A phone push to the user | [USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md) |
 | GitHub Actions cost in a private repository | [ACTIONS_COST_CONTROL.md](setup/ACTIONS_COST_CONTROL.md) |
-| The monthly size check of startup files | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
+| The monthly size check of startup files; the weekly model check | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
 | A lesson learned | The project's own `learnings.jsonl`; shared ones: [learnings.jsonl](../learnings.jsonl) |
 | Writing or changing a rule | [REPO_RULES.md](REPO_RULES.md) |
 | A message, finding or request to another project | [REPO_RULES.md](REPO_RULES.md); to claude.directives also [global.md](../directives/global.md) |

@@ -1,6 +1,7 @@
 # Token checkup
 
-Keeps what every session loads at startup lean. Each project checks its own files once a month.
+Keeps what every session loads at startup lean. Each project checks its own files once a month;
+the keeper checks the shared files, and the models and prices once a week.
 
 ## 1. What a session loads
 
@@ -33,8 +34,10 @@ One fresh thread per project, on level 1, on a monthly schedule.
    history, reason, quote and date from the always-loaded files where the rule keeps its meaning.
 4. Anything that would drop or change a rule, or a large restructure, is never done in this run.
    Put it to the user once with a recommended pick and record the answer.
-5. Read the provider's models and prices. Report each newer model that fits a level and each
-   changed price, with a recommended update to [MODEL_NAMES.md](MODEL_NAMES.md).
-6. Record the month's figures in the project's own record.
+5. Record the month's figures in the project's own record.
 
-The keeper checks the shared files; each project checks its own.
+## 4. The weekly model check
+
+One fresh thread, on level 1, on a weekly schedule. Read the provider's models and prices. Report
+each newer model that fits a level and each changed price, with a recommended update to
+[MODEL_NAMES.md](MODEL_NAMES.md).

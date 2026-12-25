@@ -133,8 +133,8 @@ same silence the unreachable-review test (`git.md` → *PR Lifecycle*) rejects.
   #293 — or as an inline reply in a review thread. Earlier rounds'
   reviews, comments and replies are irrelevant — they are history, and history
   is what made the previous wording unsatisfiable. Entering the ladder while a
-  SHA-bearing all-clear names the current head means attesting your way past a
-  gate that had already opened.
+  SHA-bearing all-clear names the current head spends a review on a gate that
+  had already opened.
 
   ⚠️ **Why the test is scoped to the current head, not to the lists.** "Both
   lists empty" was the previous wording here and it is wrong: after any flagged
@@ -154,15 +154,9 @@ same silence the unreachable-review test (`git.md` → *PR Lifecycle*) rejects.
      a review round, since the answer is a *comment* carrying an author and a
      timestamp. **Untested as of 2026-08-23** — record the outcome the first
      time it is used.
-  3. **Attest, never infer** — not verifiable. **State the count from before the
-     request only if you captured one, and say plainly that you did not if you
-     didn't.** Requiring a snapshot nothing told you to take would make the last
-     reachable rung unreachable in exactly the case it exists for — the failure
-     this ladder was written to prevent. Cheap prevention: read `issue_read` →
-     `get` once BEFORE each `@codex review`, so the before-count exists when you
-     need it. This is the same shape as the *documented-unavailable* path
-     (`git.md` → *PR Lifecycle*): the protection worth keeping is not that a
-     reaction is provable, but that **nobody clears this gate silently**.
+  3. **A fresh reviewer, never the reaction** — always reachable, and it reads the
+     head itself, so nothing rests on a 👍 that names no commit. It replaced a rung
+     that merged on the reaction after a note on the PR (owner ruling, 2026-12-24).
   A gate that cannot be cleared is not stricter than one that can — it just
   moves the failure from a bad merge to a stalled PR and a drained quota.
 

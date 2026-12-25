@@ -75,8 +75,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   only the clean-verdict test is sufficient.
 - ⚠️ States the _unreachable-review test_ admits sit outside that framing. The exits: the
   **reaction ladder** (nothing from Codex names HEAD); **_unavailable_** (still current);
-  **outage**. Those two, like any state the test admits, clear only with the fallback
-  reviewer's clean verdict. None passes a verdict you can READ or an adverse verdict that
+  **outage**. Those two, like any state the test admits, and a 👍 the ladder cannot tie to
+  HEAD, clear only with the fallback reviewer's clean verdict. None passes a verdict you can READ or an adverse verdict that
   exists. **Every exit stays reachable, and none clears the gate silently.**
   Requirements: `docs/standards/pr-mechanics.md` → *Exits from the verdict gate*.
 - **A finding on template code the project carries unmodified** stays adverse. Don't fix
@@ -161,8 +161,8 @@ Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to rec
 ## Conditional Auto-Merge on Green
 **Auto-merge on green is the RULE.** Gates:
 - CI green on the head SHA;
-- a **clean** current-head Codex verdict, the reaction ladder's attestation, or a state the
-  *unreachable-review test* admits with the fallback reviewer's clean verdict (→ *PR Lifecycle*);
+- a **clean** current-head Codex verdict, a 👍 the reaction ladder ties to HEAD, or the
+  fallback reviewer's clean verdict where the verdict gate allows it (→ *PR Lifecycle*);
 - no unresolved review threads;
 - diff limited to the intended files.
 

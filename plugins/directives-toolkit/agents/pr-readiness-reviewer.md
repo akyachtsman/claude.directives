@@ -79,8 +79,9 @@ You are the final gate before a pull request or merge. Confirm that the branch i
        another review pass — unless the PR records a state `git.md` → *PR Lifecycle*'s **unreachable-review test** admits.
        The two states are an *unavailable* reply still inside its reset window, or a
        request that could not be made or accepted at all — never elapsed silence. With
-       the fallback reviewer's clean review of HEAD also recorded, the row is Clear on
-       that evidence; without it, Pending.
+       the fallback reviewer's clean review of HEAD also recorded, for one of those states
+       or for a 👍 the ladder cannot tie to HEAD, the row is Clear on that evidence;
+       without it, Pending.
    - Important issues are fixed or explicitly documented as accepted follow-ups.
 
 5. **PR readiness**

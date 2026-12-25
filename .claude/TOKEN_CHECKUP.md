@@ -8,6 +8,7 @@ the keeper checks the shared files, and the models and prices once a week.
 - **Every session:** the project's entry file, [GLOBAL_INDEX.md](../.main/GLOBAL_INDEX.md),
   [GUARDRAILS.md](../.main/GUARDRAILS.md), [REPO_RULES.md](../.main/REPO_RULES.md) and the
   project's memory index.
+- **Every code session:** also [global.md](../directives/global.md).
 - **A thread:** also the files its project's entry file names for that work.
 - **A recurring scheduled task:** the files its prompt names, every run.
 
@@ -15,8 +16,9 @@ the keeper checks the shared files, and the models and prices once a week.
 
 | Load | Budget |
 | --- | --- |
-| The three shared startup files | 15,000 together; `GLOBAL_INDEX.md` under 8,000 |
-| A project's entry file with its memory index | 8,000 |
+| Each repository file a session reads at every start | 2,048 (8 KB) |
+| `directives/global.md`, in its place | 4,096 (16 KB) |
+| A project's entry file with its memory index, together | 8,000 |
 | Files read by one run of a recurring task | 8,000 |
 
 Over budget: shorten the rule, or move its detail to the file that owns that work and leave a

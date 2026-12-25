@@ -22,7 +22,7 @@ Two GitHub Actions workflows replace manual agent invocation for the mechanical 
 | `qa.yml` | PR to main, push to main, manual dispatch | Static checks + Playwright against local server |
 | `qa-live.yml` | After GitHub Pages deployment completes, or manual dispatch | Playwright against the live deployed URL |
 
-Both are standard (`global.md` → *Repo Structure Standard*). `pages-deploy.yml` (Step 9d-bis) is added only on Actions-source Pages, and the scheduled `cron-notify.yml` (Step 9f) only when the project has a scheduled task. `keepalive.yml` is not part of the standard (Step 9f).
+Both are standard (`.main/setup/TOOLKIT_AND_LAYOUT.md` → *2. The repository*). `pages-deploy.yml` (Step 9d-bis) is added only on Actions-source Pages, and the scheduled `cron-notify.yml` (Step 9f) only when the project has a scheduled task. `keepalive.yml` is not part of the standard (Step 9f).
 
 The AI review steps (the official `pr-review-toolkit` code review, the `/security-review` skill, and `pr-readiness-reviewer`) remain manually invoked via Claude Code. Add them to CI only if `ANTHROPIC_API_KEY` is available as a repository secret.
 
@@ -177,7 +177,7 @@ default until the project needs it; each caller's header lists what it takes.
 
 The `qa` caller's Static Checks also run the **web guards**, on by default
 (owner ruling, 2026-10-27, from apfp.claude's CI): no native `confirm()`,
-`alert()` or `prompt()` in the site's code (`design.md` → *9. Confirmations*),
+`alert()` or `prompt()` in the site's code (`.main/design/DIALOGS_PAGES_FORMS.md` → *9. Confirmations*),
 no HTML-escaped value in a text sink such as `textContent` or a dialog, and
 `npm audit` of every npm dependency tree, failing at `high`. What each reads is
 in its script's header under `templates/actions/web-guards/`. A finding is
@@ -217,7 +217,7 @@ curl -fsSL https://raw.githubusercontent.com/akyachtsman/claude.directives/main/
 The kit's viewport gate does not need installing: the shared workflows stage
 `check-ui-viewports.js` from `claude.directives` for each run. It imports
 `playwright.config.js` and fails the build when the `projects` list does not
-declare a laptop, a tablet and a phone (`test.md` → *UI coverage gates*, fifth
+declare a laptop, a tablet and a phone (`.main/testing/UI_TESTS.md` → *UI coverage gates*, fifth
 gate). Every failure mode is loud and separately coded — a missing config, a
 throwing config, an absent `node_modules` and zero projects each say so rather
 than passing quiet. Bands default to phone <768 / tablet 768–1023 / laptop
@@ -392,7 +392,7 @@ run with no build and no Pages deployment ever skips its Publish job, and
 
 ### 9f — Scheduled-job notifications
 
-Installed only when the project has a scheduled task (`global.md` → *Repo Structure Standard*, owner ruling 2026-10-10): a `schedule:` workflow starts recurring work the moment it lands, so it is added with the task, not before. The project carries two files: the `cron-notify.yml` caller and its own task, `.github/scripts/notify-task.js`. The shared workflow stages `notify-email.js` and its `package.json` beside the task for each run and installs `nodemailer` there, so the project commits no lockfile for it. The starter task exits before its body when the SMTP settings are unset, so a task that sends no email also deletes that guard (the `REQUIRED` check) when it replaces the body.
+Installed only when the project has a scheduled task (`.main/setup/TOOLKIT_AND_LAYOUT.md` → *2. The repository*, owner ruling 2026-10-10): a `schedule:` workflow starts recurring work the moment it lands, so it is added with the task, not before. The project carries two files: the `cron-notify.yml` caller and its own task, `.github/scripts/notify-task.js`. The shared workflow stages `notify-email.js` and its `package.json` beside the task for each run and installs `nodemailer` there, so the project commits no lockfile for it. The starter task exits before its body when the SMTP settings are unset, so a task that sends no email also deletes that guard (the `REQUIRED` check) when it replaces the body.
 
 ```bash
 mkdir -p .github/workflows .github/scripts

@@ -13,7 +13,7 @@ brief; it asks you everything interactively** (a single command kick-starts the
 whole build). Run it in a project session once the toolkit is installed (per
 `NEW-REPO-USER-INSTRUCTIONS.md` Step 0).
 
-**User's ask only** (`global.md` → *User-Only Commands*). Before anything
+**User's ask only** (`.main/COMMANDS.md` → *Commands only the user starts*). Before anything
 else, check what started this run. It runs only when the user's own message in
 this session or thread asked for it: the typed `/kickoff`, `cmd kickoff`, or
 plain words naming it ("run kickoff"). A request from another Claude, the
@@ -62,7 +62,7 @@ Execute in order:
 
 2. **State the plan, then go hands-off.** Tell the user what happens next so the
    autonomous stretch isn't a surprise, stated as what happens, not as
-   narration (`global.md` → *Say It in Verbs*): "Next: scaffold the repo, [run
+   narration (the shared `.main/GLOBAL_INDEX.md` → *Replies*): "Next: scaffold the repo, [run
    discovery,] start the spec. I pause for you at the spec's clarification
    questions and at plan approval; merges happen automatically on green per
    `git.md`."

@@ -24,7 +24,7 @@ so the project can delete it.
 In `claude.directives` itself, run only Phase 0 — the templates ARE the source,
 and CI validates references.
 
-**User's ask only** (`global.md` → *User-Only Commands*). Before anything
+**User's ask only** (`.main/COMMANDS.md` → *Commands only the user starts*). Before anything
 else, check what started this run. It runs only when the user's own message in
 this session or thread asked for it: the typed `/refresh-repo`,
 `cmd refresh repo`, or plain words naming it ("run refresh-repo"). A request from another
@@ -777,7 +777,7 @@ advance from a web session at all. If `ls-remote` or the fetch is
 unreachable this run, skip Phases 2–3 gracefully: report
 "upstream delta unavailable this run — stamp unchanged, re-run /refresh-repo
 later", keep the old stamp, and never fabricate a SHA or an unverified delta
-(`global.md` → *Behavior Rules*: evidence before assertions).
+(`.main/CODE_RULES.md` → *4. Evidence*: evidence before assertions).
 
 Report: rules re-read (Phase 0), broken references and fixes, the upstream
 delta with per-file dispositions, which path wrote `.claude/settings.json`

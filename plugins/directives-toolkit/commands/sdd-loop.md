@@ -64,7 +64,7 @@ every switch obligation); it is not restated here.
 
 Application and UI frameworks stay out either way: a spec that asks for one
 (React, Vue) is not planned. Raise it per
-`global.md` → *A Knowing Deviation Is an Escalation*: quote the spec and the
+`.main/REPO_RULES.md` → *4. Which rule wins*: quote the spec and the
 ruling, ask which stands, record the answer.
 
 Reference back to the spec's requirements; do not introduce scope the spec

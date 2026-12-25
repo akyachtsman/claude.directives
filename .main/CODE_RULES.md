@@ -81,7 +81,7 @@ The default branch is protected by a ruleset in GitHub. A local hook is not that
 ## 8. Scheduled and automatic work
 
 - Scheduled and event-driven work runs as GitHub Actions workflows defined in the repository.
-- Agent tasks run as Claude scheduled tasks ([TOOL_USE.md](TOOL_USE.md) section 11).
+- Agent tasks run as Claude scheduled tasks ([SCHEDULED_TASKS.md](SCHEDULED_TASKS.md)).
 - No outside automation service and no database scheduler (`pg_cron` with an Edge Function).
 
 ## 9. Named exceptions

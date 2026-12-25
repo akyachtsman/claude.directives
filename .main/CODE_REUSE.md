@@ -24,7 +24,7 @@ Every project follows this file. Sections 1 and 2 are for code; section 3 is for
 ## 3. Rules
 
 - A rule has one home file. Every other file points to it in one line
-  ([REPO_RULES.md](REPO_RULES.md) section 2).
+  ([RULE_WRITING.md](RULE_WRITING.md) section 2).
 - A piece that moves to a shared file leaves one pointer line and nothing else.
 - A file a new one replaces leaves in the same pull request.
 

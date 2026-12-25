@@ -34,4 +34,4 @@ superpowers `brainstorming` — alternatives mandatory, one question per turn):
    reads `brief.md`." Stopping at the gate is deliberate; the user starts the
    next phase.
 
-The message still ends with the status line (`global.md` → *Status Line on Every Stop*).
+The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

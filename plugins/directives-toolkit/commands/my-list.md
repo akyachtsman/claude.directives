@@ -40,4 +40,4 @@ Auto-skills fire on description match. Phases mirror
 Scope: this lists the **directives-toolkit** (our custom toolkit) only. For the
 full set including built-ins and other plugins, use Claude Code's `/help`.
 
-The message still ends with the status line (`global.md` → *Status Line on Every Stop*).
+The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

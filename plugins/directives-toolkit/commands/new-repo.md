@@ -50,7 +50,7 @@ Execute in order:
    `templates/CLAUDE-template.md` in this repo — read it at step 1's SHA:
    `git -C "$d" show <SHA>:templates/CLAUDE-template.md`
    Write it as `CLAUDE.md` and copy each file of `templates/project/` (same SHA)
-   to `.main/` (`.main/REPO_RULES.md` section 10). Drop the scaffolds' HTML
+   to `.main/` (`.main/RULE_WRITING.md` section 4). Drop the scaffolds' HTML
    comments, fill in the repo
    name and live URL from context (`APP_URL` variable / repo name), and leave
    the [bracketed] sections as placeholders for the human to complete
@@ -186,7 +186,7 @@ Execute in order:
    a session resumes after CI and re-arms check-ins, and per-call permission
    prompts defeat unattended monitoring. It is NOT how a session heartbeats:
    schedule a wake to perform a real check, never for liveness alone
-   (`global.md` → *Status Line on Every Stop*). The connector registers under two server-name
+   (the shared `.main/GLOBAL_INDEX.md` → *Replies*). The connector registers under two server-name
    spellings depending on surface (`mcp__Claude_Code_Remote__*` vs
    `mcp__claude-code-remote__*`) and permission rules match exactly, so the
    template lists each tool in BOTH spellings — keep both. Riskier remote
@@ -262,7 +262,7 @@ Execute in order:
    gate is `qa / Static Checks`).
 
 10. **Report to the human.** Lead with the outcome in plain language
-    (`global.md` → *Plain Language First*): the project now carries the standard,
+    (the shared `.main/GLOBAL_INDEX.md` → *Replies*): the project now carries the standard,
     its CI checks every PR, and the bootstrap PR (link it) merges itself on green
     under `git.md` → *Conditional Auto-Merge on Green* — the human's approval is
     not part of that gate. Then name exactly which placeholder sections in

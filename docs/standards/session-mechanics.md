@@ -12,7 +12,7 @@ were replaced with explicit section references, since their targets moved.
 
 ## Provenance and sinks
 
-*Supports:* `directives/global.md` → *Behavior Rules* — when a value's provenance changes, re-audit its sinks in the same diff.
+*Supports:* `.main/CODE_RULES.md` → *4. Evidence* — when a value's provenance changes, re-audit its sinks in the same diff.
 
 A widened writer changes the provenance of every existing read without touching
 any of them. Interpolation that looked safe because the value came from a fixed,
@@ -113,7 +113,7 @@ commits behind, and one carried a claim a later round had already disproved.
 
 ## Mixed edit-and-delete commits
 
-*Supports:* `directives/global.md` → *A Blocked Command Is Not a Blocked Capability* — a commit that both edits and deletes has no API equivalent.
+*Supports:* `.main/TOOL_USE.md` → *5. A refused command* — a commit that both edits and deletes has no API equivalent.
 
 Why there is no equivalent: `push_files` requires `content` on every entry, so
 it cannot express a deletion, and `delete_file` handles one path and commits by
@@ -121,7 +121,7 @@ itself. Do not assume the API can be atomic across a mixed change.
 
 ## Mappings that look obvious and are wrong
 
-*Supports:* `directives/global.md` → *A Blocked Command Is Not a Blocked Capability* — `git rm`, `git checkout -b` and `git merge` have no one-call API substitute.
+*Supports:* `.main/TOOL_USE.md` → *5. A refused command* — `git rm`, `git checkout -b` and `git merge` have no one-call API substitute.
 
 All three are stated because a table invites the substitution. What each
 substitution actually does:
@@ -136,7 +136,7 @@ substitution actually does:
 
 ## The local checkout after an API write
 
-*Supports:* `directives/global.md` → *A Blocked Command Is Not a Blocked Capability* — before resuming local work, make the checkout carry the API's commit.
+*Supports:* `.main/TOOL_USE.md` → *5. A refused command* — before resuming local work, make the checkout carry the API's commit.
 
 A `git fetch` will not fix it: it advances `refs/remotes/origin/<branch>` while
 local `HEAD` and the working tree stay on the pre-API commit.

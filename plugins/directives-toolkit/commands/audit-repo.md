@@ -27,7 +27,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   explicitly DEFERS to another section: the provenance lives at the source,
   so flagging the deferring copy is a false positive (`design.md` → *Stack*
   names a stack and cites `global.md` → *Hosting & Deployment*). Rules carry no
-  dates (`.main/REPO_RULES.md` section 5); git holds the provenance. Across every
+  dates (`.main/RULE_WRITING.md` section 1); git holds the provenance. Across every
   file in `directives/` plus `CLAUDE.md`, find the commit that introduced each
   qualifying section
   (`git log --oneline --reverse -S '<distinctive phrase>' -- <file>` — run
@@ -105,7 +105,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   cannot see: repo-wide directive drift, the CLAUDE.md grade, native parity,
   and structural soundness across the tree.
 - Redundancies and duplications — **a first-class finding class, not a
-  footnote** (`global.md` → *Reuse Before Rewrite*). Hunt for: duplicated code,
+  footnote** (`.main/CODE_RULES.md` → *1. Before writing*). Hunt for: duplicated code,
   repeated literals/constants, copy-pasted blocks, overlapping functions, dead/
   unused code, and above all **near-duplicate implementations of the same
   feature for different entities** (the same view/handler/renderer rewritten

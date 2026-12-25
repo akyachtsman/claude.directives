@@ -1,12 +1,16 @@
-// One home for each rule (.main/REPO_RULES.md section 6). The five directives and
+// One home for each rule (.main/RULE_WRITING.md section 2). The five directives and
 // the .main/ files are read by the same code sessions, so a rule written in both
-// drifts and the older copy wins. Three checks over directives/*.md:
+// drifts and the older copy wins. Four checks:
 //   1. A section listed in POINTERS stays a pointer: its body names its home
-//      file and holds at most MAX_POINTER_LINES non-blank lines.
+//      file and holds at most MAX_POINTER_LINES non-blank lines. A section in
+//      MOVED has no heading left: its name stays in the "Sections that moved"
+//      table, in the row of its home.
 //   2. No sentence of MIN_SENTENCE characters or more also appears in a .main/
 //      file or .claude/MODEL_NAMES.md (whitespace, case, emphasis, links and
 //      table pipes ignored).
-//   3. No directive calls the user "the owner" (.main/GLOBAL_INDEX.md → Words).
+//   3. Every .main/ file is routed: the shared index or directives/global.md
+//      names it, so no rule sits in a file nothing sends a session to.
+//   4. No directive calls the user "the owner" (.main/GLOBAL_INDEX.md → Words).
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
@@ -15,30 +19,45 @@ const MIN_SENTENCE = 60;
 
 const POINTERS = {
   'directives/global.md': {
-    'User-Only Commands': '.main/COMMANDS.md',
-    'Behavior Rules': '.main/CODE_RULES.md',
-    'Reuse Before Rewrite': '.main/CODE_RULES.md',
-    'Plain Language First': '.main/GLOBAL_INDEX.md',
-    'Say It in Verbs': '.main/GLOBAL_INDEX.md',
-    'Pasteable Messages Go in Chat, Quoted': '.main/GLOBAL_INDEX.md',
-    'Progress Visibility': '.main/GLOBAL_INDEX.md',
-    'Status Line on Every Stop': '.main/GLOBAL_INDEX.md',
-    'User Actions Come as Numbered Steps': '.main/GLOBAL_INDEX.md',
-    'Handoffs Carry Only What Dies With the Session': '.main/GLOBAL_INDEX.md',
-    'Escalation Rules': '.main/GUARDRAILS.md',
-    'A Knowing Deviation Is an Escalation': '.main/REPO_RULES.md',
-    'Standing Authorization': '.main/CODE_RULES.md',
-    '"Proceed" — the Standing Directive': '.main/GLOBAL_INDEX.md',
-    'Subagent Model Selection': '.main/TOKEN_OPTIMIZATION.md',
-    'Token Cost and Session Models': '.main/TOKEN_OPTIMIZATION.md',
-    'A Blocked Command Is Not a Blocked Capability': '.main/TOOL_USE.md',
-    'Automations': '.main/CODE_RULES.md',
-    'Pre-Push Verification (Local Gate)': '.main/CODE_RULES.md',
-    'Review Rounds Have to Terminate': '.main/REVIEW_ROUNDS.md',
+    'Scheduling Tools Never Prompt': '.main/TOOL_PERMISSIONS.md',
+    'Projects and claude.directives Talk by Message': '.main/PROJECT_MESSAGES.md',
+    'Network Access Playbook (cloud sessions)': '.main/CLOUD_FACTS.md',
+    'Hosting & Deployment': '.main/HOSTING.md',
+  },
+  'directives/git.md': {
+    'When Codex cannot review': '.main/testing/CODEX_EXCEPTIONS.md',
+    'Repo-settings preflight (warn once per session)': '.main/setup/GITHUB_SETTINGS_AND_LIMITS.md',
   },
   'directives/test.md': {
+    'Playwright': '.main/testing/UI_TESTS.md',
     'Escalation': '.main/GUARDRAILS.md',
   },
+  'directives/data.md': {
+    'Secret Columns': '.main/SUPABASE_AUDIT.md',
+    'Supabase Defaults': '.main/SUPABASE_AUDIT.md',
+  },
+  'directives/design.md': {
+    "Establishing your project's look": '.main/design/LOOK_AND_COLOURS.md',
+    'Charts & data display': '.main/design/LOOK_AND_COLOURS.md',
+    'Diagrams & connectors': '.main/design/LOOK_AND_COLOURS.md',
+  },
+};
+
+// Sections of directives/global.md that left it whole: one row per home in its
+// "Sections that moved" table, so an older reference to the name still lands.
+const MOVED = {
+  '.main/GLOBAL_INDEX.md': ['Plain Language First', 'Say It in Verbs', 'Pasteable Messages Go in Chat, Quoted',
+    'Progress Visibility', 'Status Line on Every Stop', 'User Actions Come as Numbered Steps',
+    'Handoffs Carry Only What Dies With the Session', '"Proceed" — the Standing Directive'],
+  '.main/CODE_RULES.md': ['Behavior Rules', 'Reuse Before Rewrite', 'Standing Authorization', 'Automations',
+    'Pre-Push Verification (Local Gate)', 'Escalation Rules'],
+  '.main/COMMANDS.md': ['User-Only Commands'],
+  '.main/REPO_RULES.md': ['A Knowing Deviation Is an Escalation'],
+  '.main/TOKEN_OPTIMIZATION.md': ['Subagent Model Selection', 'Token Cost and Session Models'],
+  '.main/TOOL_USE.md': ['A Blocked Command Is Not a Blocked Capability'],
+  '.main/REVIEW_ROUNDS.md': ['Review Rounds Have to Terminate'],
+  '.main/PARALLEL_WORK.md': ['Pipelined Execution', 'Burst Intake — Multiple Asks at Once'],
+  '.main/setup/TOOLKIT_AND_LAYOUT.md': ['Repo Structure Standard'],
 };
 
 const stripFences = (s) => s.replace(/^```[\s\S]*?^```/gm, '');
@@ -91,6 +110,22 @@ for (const [file, sections] of Object.entries(POINTERS)) {
   }
 }
 
+// 1b. Moved sections: named in the row of their home, and not back as a heading.
+{
+  const file = 'directives/global.md';
+  const text = stripFences(readFileSync(file, 'utf8'));
+  const rows = (sectionBody(text, 'Sections that moved') || []).filter((l) => l.startsWith('|'))
+    .map((l) => l.split('|').map((c) => c.trim()));
+  for (const [home, names] of Object.entries(MOVED)) {
+    if (!existsSync(home)) { fail(`${file} "Sections that moved": home ${home} does not exist`); continue; }
+    const row = rows.find((c) => c[1].includes(`\`${home}\``));
+    for (const name of names) {
+      if (!row || !row[2].includes(name)) fail(`${file} "Sections that moved": no row sends "${name}" to ${home}`);
+      if (sectionBody(text, name) !== null) fail(`${file}: "${name}" is a section again; its rule lives in ${home}`);
+    }
+  }
+}
+
 // 2. Sentences restated from a .main/ file.
 for (const file of directives) {
   const text = stripFences(readFileSync(file, 'utf8'))
@@ -104,7 +139,18 @@ for (const file of directives) {
   }
 }
 
-// 3. "the owner" for the user.
+// 3. Every .main/ file is routed.
+{
+  const routers = ['.main/GLOBAL_INDEX.md', 'directives/global.md'].map((f) => readFileSync(f, 'utf8')).join('\n');
+  for (const { p } of mainText) {
+    if (p === '.main/GLOBAL_INDEX.md') continue;
+    if (!new RegExp(`(?<![\\w-])${p.split('/').pop().replace(/\./g, '\\.')}`).test(routers)) {
+      fail(`${p}: neither .main/GLOBAL_INDEX.md nor directives/global.md sends anyone to it`);
+    }
+  }
+}
+
+// 4. "the owner" for the user.
 const OWNER_OK = /`[^`]*`|<owner>|\{owner\}|owner-request-only|\bits owner\b|relowner|ownership/gi;
 for (const file of directives) {
   readFileSync(file, 'utf8').replace(/^```[\s\S]*?^```/gm, (m) => m.replace(/[^\n]/g, ''))
@@ -120,4 +166,5 @@ if (failed) {
   process.exit(1);
 }
 console.log(`OK: ${Object.values(POINTERS).reduce((n, s) => n + Object.keys(s).length, 0)} pointer sections, ` +
+  `${Object.values(MOVED).flat().length} moved sections, every .main/ file routed, ` +
   `no directive sentence restates a .main/ file, no "owner" for the user.`);

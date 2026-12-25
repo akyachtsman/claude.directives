@@ -2,7 +2,7 @@
 
 Security trade-offs the owner has explicitly accepted, with the reasoning. The
 RULES these attach to live in the directives; this file holds the audit record
-so the rule text stays short (`global.md` → *Plain Language First*: a rule
+so the rule text stays short (`.main/RULE_WRITING.md` → *1. Writing a rule*: a rule
 states the rule, its reasoning lives elsewhere). Internal-only — not exported.
 
 ## Scheduling-tool allowlist (owner-approved 2026-08-18)

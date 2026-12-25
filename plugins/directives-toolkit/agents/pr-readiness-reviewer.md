@@ -57,8 +57,8 @@ You are the final gate before a pull request or merge. Confirm that the branch i
 
 4. **Reviewer issues**
    - No unresolved critical issues from test verifier, code reviewer, security reviewer, or CI.
-   - **Codex** is judged from its response — the gate, the reaction
-     ladder, the fallback reviewer and the exits are `git.md` → *PR Lifecycle*. With the
+   - **Codex** is judged from its response — the gate and its exits are `git.md` → *PR Lifecycle*, the
+     reaction ladder and the fallback reviewer `.main/testing/CODEX_EXCEPTIONS.md` in claude.directives. With the
      PR number the orchestrator supplies, use `mcp__github__pull_request_read`:
      `get_reviews` (reviewed-commit SHA vs HEAD — by SHA, never timestamp),
      `get_review_comments` (inline findings and inline-reply verdicts, which the

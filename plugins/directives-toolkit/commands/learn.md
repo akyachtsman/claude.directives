@@ -29,7 +29,7 @@ Fields: `ts` (ISO-8601) · `type` (`pattern` | `pitfall` | `preference` |
    is a permanent per-session cost, the same as a directive line — and unlike a
    directive nothing else bounds it. State the lesson and the trigger that should
    recall it; the incident, the diagnosis and the alternatives weighed belong in
-   the commit or PR that produced them (`global.md` → *Plain Language First*). If
+   the commit or PR that produced them (`.main/RULE_WRITING.md` → *1. Writing a rule*). If
    an entry cannot be said in 60 words it is usually two entries, or it belongs in
    CLAUDE.md as a rule rather than here as a memory.
 

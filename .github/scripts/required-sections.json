@@ -1,5 +1,8 @@
 [
-  {"file": "directives/global.md", "sections": ["Escalation Rules", "PR Lifecycle", "Session Start", "Skill Bootstrap", "Review Rounds Have to Terminate", "Parallel Tasking via Subagents", "Subagent Model Selection", "Pipelined Execution"]},
+  {"file": ".main/GLOBAL_INDEX.md", "sections": ["Startup", "Project routing", "Read before the work", "Code work", "Words", "Replies"]},
+  {"file": ".main/GUARDRAILS.md", "sections": ["**YOUR OWN REPOSITORIES ONLY**", "1. **APPROVAL**", "2. **STOP AND ASK**", "3. **EMAIL GUARDRAILS**", "4. **DRIVE GUARDRAILS**", "5. **DATABASES**", "6. **SCHEDULED TASKS**", "7. **SECRETS AND PERSONAL DATA**", "8. **STANDING APPROVALS**"]},
+  {"file": ".main/REPO_RULES.md", "sections": ["1. Scope", "2. Where rules live", "3. What is never a rule", "4. Which rule wins", "5. Writing a rule", "6. How rules are kept", "7. Who writes where", "8. Named exceptions", "9. Fixing a conflict", "10. One layout in every repository"]},
+  {"file": "directives/global.md", "sections": ["PR Lifecycle", "Session Start", "Skill Bootstrap", "Code work", "Parallel Tasking via Subagents", "Async Operations", "Security", "Sections that moved"]},
   {"file": "directives/git.md", "sections": ["PR Lifecycle", "Conditional Auto-Merge on Green", "Repo-settings preflight"]},
   {"file": "directives/design.md", "sections": ["Establishing your project's look", "Cross-platform & responsive", "Accessibility"]},
   {"file": "directives/test.md", "sections": ["Session start", "Playwright", "CI triage", "Escalation"]},

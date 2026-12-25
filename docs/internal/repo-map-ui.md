@@ -3,7 +3,7 @@
 Internal. Read before changing `docs/site/logical-map.html`,
 `docs/site/logical-map.js`, `.github/scripts/build-logical-map.js`, or
 `.github/scripts/check-repo-map-ui.js`. `CLAUDE.md` names the job; this file
-holds the reasoning, per `global.md` → *Plain Language First* (a rule states the
+holds the reasoning, per `.main/RULE_WRITING.md` → *1. Writing a rule* (a rule states the
 rule; its reasoning lives elsewhere).
 
 ## What the map is (owner ruling, 2026-10-05)

@@ -95,12 +95,13 @@ relax its security rules to make something work.
   `select tablename, policyname, cmd, roles from pg_policies ...`).
 - Run `get_advisors` for security findings (missing RLS, exposed tables) and
   surface anything it reports.
-- Run `data.md` → *Secret Columns* on every column that holds a secret: which
+- Run `.main/SUPABASE_AUDIT.md` → *Secret Columns* (a shared file, in
+  claude.directives) on every column that holds a secret: which
   roles inside the same tenant can read it (`information_schema.column_privileges`,
   views, `SECURITY DEFINER` functions), whether a named permission locks it, and
   whether each "tighten later" note is on the accepted-risks list. The advisors
   do not check role-by-role reads inside a tenant.
-- Run `data.md` → *Supabase Defaults*: all three default-grants queries
+- Run `.main/SUPABASE_AUDIT.md` → *Supabase Defaults*: all three default-grants queries
   (existing tables, `postgres`'s default privileges, objects `supabase_admin`
   owns) return no rows, pg_net's queue (if installed) and `supabase_admin`'s
   own default privileges are on the accepted-risks list, pg_net's three rules

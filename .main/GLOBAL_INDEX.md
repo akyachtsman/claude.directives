@@ -32,8 +32,7 @@ to read for each kind of work. Read a file only when the work needs it.
 
 ## Read before the work
 
-Read a row's file only when its work comes up. A file can name another: read that one only when its
-own condition is met.
+A file can name another: read that one only when its own condition is met.
 
 ### Any project
 
@@ -73,8 +72,8 @@ own condition is met.
 
 ## Code work
 
-Startup step 4 says who reads [global.md](../directives/global.md): every code session, at its start.
-Its "Code work" table names the file for each kind of code work.
+Every code session reads [global.md](../directives/global.md) at its start. Its "Code work" table
+names the file for each kind.
 
 ## Words
 

@@ -96,8 +96,8 @@ Before any task:
 ## Playwright
 Read `.main/testing/UI_TESTS.md` before adding a screen, a control, a pop-up, navigation or a page (each
 owes tests named there), and before writing, changing or judging a UI test, its config or a coverage gate.
-Moved there: *Playwright*; *Authenticated flows*; *Stub the collaborators, never the subject*; *Layered
-UI: rendered is not reachable*; *Required UI scenario patterns*; *UI coverage gates*.
+Moved there: *Playwright*; *Authenticated flows*; *Stub the collaborators, never the subject*; *Layered UI: rendered is not
+reachable*; *Required UI scenario patterns*; *UI coverage gates* (also *Overlays fit and scroll*, *One spec set, one viewport source*).
 
 ## Rendered-verification gate (visual changes)
 A rendered-UI change is not done until Playwright rendered the changed surface and

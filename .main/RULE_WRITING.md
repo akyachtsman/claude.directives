@@ -64,6 +64,7 @@ Every project repository is laid out the same way:
 | `.main/RULINGS.md` | Always read, when the project has rulings: the user's standing rulings, the rule alone. |
 | `.main/<TOPIC>.md` | One subject each, read only when the index routes the work there. |
 
-- A file a session reads at every start stays under 8 KB; split it when it grows.
+- A file a session reads at every start stays within its limit in
+  [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) section 2; split it when it grows.
 - Shared text never repeats in a project file; the project file points to it.
 - Templates: `templates/CLAUDE-template.md` and `templates/project/`.

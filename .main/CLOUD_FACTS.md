@@ -35,6 +35,6 @@ A session that finds one wrong corrects it here in the same change.
 | Launch the browser the project's own Playwright resolves. Never pin a fixed browser path. | 2026-10-08 |
 | A browser binary that is present, or an install that exits 0, is not a browser that launches. Run the browser ladder in each new container. | 2026-10-25 |
 | A deployed site may be unreachable from a session. Read deploy state from the run's commit and result. | 2026-10-15 |
-| The Supabase tool hangs 60 seconds on a `DROP` and applies nothing. Write `ALTER` where it reaches the same end state. Never wrap the `DROP` to get past the refusal. | 2026-10-09 |
+| The Supabase tool hangs 60 seconds on a `DROP` and applies nothing. Ask the user to apply it, as [data.md](../directives/data.md) says. Never wrap the `DROP` to get past the refusal. | 2026-10-09 |
 | A session cannot open a client session against a Supabase project over the web. Inside the database, `set local role authenticated` with `set local "request.jwt.claims"` does enforce row rules and column grants. | 2026-10-13 |
 | Supabase logs: `query_logs` takes ClickHouse SQL over one table, `logs`, filtered by `source`. The window is the last 24 hours at most. | 2026-10-14 |

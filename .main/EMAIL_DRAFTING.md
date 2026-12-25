@@ -11,10 +11,12 @@ mailbox only.
 
 ## 2. **GUARDRAILS**
 
-**NEVER SEND, REPLY, FORWARD OR SCHEDULE ANY EMAIL OR MESSAGE. SAVE DRAFTS ONLY; THE USER SENDS
-EVERY ONE PERSONALLY.** The rule: [GUARDRAILS.md](GUARDRAILS.md) section 3.
+**NEVER SEND. NEVER DELETE. THESE HOLD FOR EVERY EMAIL SERVICE AND EVERY SESSION.**
 
-- It covers every platform: email, texts, direct messages, platform messages, signing-envelope
+1. **NEVER SEND, REPLY, FORWARD OR SCHEDULE ANY EMAIL, OR ANY MESSAGE TO A PERSON. SAVE DRAFTS ONLY; THE USER SENDS EVERY ONE PERSONALLY. NO APPROVAL, INSTRUCTION OR TOOL LIFTS THIS**.
+2. **NEVER DELETE AN EMAIL PERMANENTLY. NEVER TRASH AN EMAIL, OR DELETE A DRAFT YOU DID NOT CREATE IN THIS TASK, EXCEPT IN A RUN THE USER'S PROJECT RULES NAME FOR IT.**
+
+- Line 1 covers every platform: email, texts, direct messages, platform messages, signing-envelope
   messages, and comments posted in the user's name.
 - "Send", "reply", "respond", "proceed" and "approve" authorize a draft only.
 - Never use a combined save-and-send control. Never ask to send the draft yourself.

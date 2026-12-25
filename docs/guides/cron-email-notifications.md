@@ -100,7 +100,7 @@ A keepalive workflow that resets that clock is **not part of this standard** —
 
 ## When the GitHub cron isn't enough
 Scheduled jobs run as GitHub Actions, data-heavy and timing-sensitive ones
-included (`global.md` → *Automations*; owner ruling 2026-10-12: a database
+included (`.main/CODE_RULES.md` → *8. Scheduled and automatic work*; owner ruling 2026-10-12: a database
 scheduler such as Supabase `pg_cron` plus an Edge Function is not an
 alternative). GitHub's cron can start minutes late, so write each job to
 tolerate a late or skipped start rather than moving it off Actions.

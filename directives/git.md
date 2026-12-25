@@ -102,21 +102,7 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   - **Match by SHA, not by clock.**
 
 ### When the only signal is a reaction
-- **A bare 👍 never clears the gate FROM THE EMBEDDED SUMMARY** (`issue_read` → `get`:
-  counts only, no author, no time). Check for a SHA-bearing response at HEAD FIRST; only
-  then does `"+1": 0` mean pending. 👀 = received, not clean. Details:
-  `docs/standards/pr-mechanics.md` → *Reading reactions*.
-- **Reaction ladder**, only when no SHA-bearing Codex response names the CURRENT head
-  (judge by head, not by empty lists). Stop at the first available rung:
-  1. **Reaction list:** author + `created_at`, push → request → reaction order, no earlier
-     request unanswered.
-  2. **Ask, don't re-review:** an `@codex` question naming the SHA, answered as a comment.
-  3. **Attest, never infer:** merge on the reaction only after stating on the PR the head
-     SHA, request time, current count, and that the reaction cannot be attributed here. A
-     missing before-count never blocks this rung.
-  A second clean pass adds no new 👍 if an earlier pass left one, so rungs 2–3 are usual
-  then; if the earlier pass was a comment or inline reply, a new 👍 counts for rung 1.
-  Conditions: `docs/standards/pr-mechanics.md` → *The reaction ladder*.
+- Read `.main/testing/CODEX_EXCEPTIONS.md` before counting any reaction.
 - **A CLEAN verdict leaves NO REVIEW**, maybe a comment. A SHA-bearing clean comment or
   thread reply clears the gate. Forms: `docs/standards/pr-mechanics.md` → *Codex delivery forms*.
 
@@ -134,21 +120,7 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   surfacing. A server-side resolution rule is a backstop only (→ *Conditional Auto-Merge on Green*).
 
 ### When Codex cannot review
-- **A usage-limit reply is _unavailable_: not clean, not pending.** The allowance is weekly
-  and shared across Codex, Work, Workspace Agents and ChatGPT for Excel; check the account,
-  not the repo. It opens the merge only through the fallback reviewer, stated on the PR.
-- **Fallback reviewer when Codex is down**, in every state the *unreachable-review test* admits:
-  - A fresh sub-agent on level 1 (`.main/TOKEN_OPTIMIZATION.md` section 4), given only the
-    PR number, head SHA and repo; never the session's plan or summary.
-  - Runs `/code-review` on the PR at that head (`pr-review-toolkit:code-reviewer` where the
-    skill is missing); each finding with file and line.
-  - The session that wrote the change never grades it.
-  - Each finding is fixed or answered on the PR with why it is wrong. A fix is a new head:
-    a fresh agent reviews again; only a clean review of the merged head clears. Rounds:
-    `.main/REVIEW_ROUNDS.md`. The reviewer only reviews (`.main/testing/CI_AND_PR_WORKFLOW.md`).
-  - **Record on the PR before merging**, one comment: the terminal state (reset time, or
-    what the outage showed), head SHA, verdict, what was fixed.
-  - When the allowance returns, the next PR goes back to Codex; nothing merged is re-reviewed.
+Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to record before merging.
 
 ### Requesting a Codex review
 - **Metered per REQUEST** from the shared weekly pool. Verify locally, open the PR once,
@@ -230,54 +202,19 @@ CI never registers (no run, not a red run), in order:
 A manual-dispatch run on the head SHA satisfies the gate.
 
 ## Repo-settings preflight (warn once per session)
-Agents cannot change these. Deliverable: ONE warning per session with the settings path;
-never block work; never re-nag. Check at `/env-chk` or the first PR.
-1. **Allow auto-merge** (`Settings → General → Pull Requests → Allow auto-merge`). Off: the
-   agent squash-merges itself once green. Detect: `GET /repos/{owner}/{repo}` →
-   `allow_auto_merge`, or `enable_pr_auto_merge` rejected with "Auto-merge is not enabled
-   for this repository" (warn, don't retry).
-2. **Automatically delete head branches** (same path). Off: warn once. Detect:
-   `delete_branch_on_merge`. Don't delete stale branches as a workaround (remote sessions get 403).
-3. **Require conversation resolution before merging** (`Settings → Rules → Rulesets →`
-   default-branch ruleset `→ Require a pull request before merging → Require conversation
-   resolution before merging`). Detect: `GET /repos/{owner}/{repo}/rules/branches/{branch}`
-   → `required_review_thread_resolution`. Read fails: report nothing; check threads
-   yourself; a blocked merge with all else green means it is on.
+`.main/setup/GITHUB_SETTINGS_AND_LIMITS.md` section 1, at `/env-chk` or the first PR: one warning, never
+blocking work, never repeated.
 
 ## GitHub API Quota Economy
-- Every session in every repo shares one identity's quota (REST 5,000/h personal token,
-  15,000 via an Enterprise Cloud GitHub App; GraphQL 5,000/10,000 points); the higher route
-  still draws the shared budget. Git transport is free; API and MCP calls are not. One
-  repo's polling can starve another's merge.
-- **REST and GraphQL are SEPARATE pools.** The MCP mixes them: merge is REST;
-  ready-for-review is GraphQL only (`markPullRequestReadyForReview`), so a
-  GraphQL-exhausted session can merge a non-draft PR but not un-draft one.
 - Web session: `gh api` refuses GraphQL; REST stand-ins:
   `.../pulls/<n>/ccr/ready_for_review`, `.../ccr/convert_to_draft`,
   `.../ccr/review_threads`, `.../ccr/comments/<id>/resolve` (and `/unresolve`),
   `.../ccr/auto_merge` (PUT/DELETE).
 - **Un-draft as soon as CI goes green**; draft-on-first-push stands (no concern via the
   REST stand-in).
-- REST or GraphQL: by route first (`.../ccr/...` is REST), then verb. MCP failures to
-  un-draft or read/resolve threads are GraphQL; a 4xx from merge, comment or label
-  endpoints is REST.
-- **Diagnose from the error text:** `API rate limit already exceeded for user ID …` =
-  primary, resets on the rolling hour; **secondary rate limit** named = burst, back off
-  minutes. Either is retryable, never a broken repo or permission.
-
-**Rules:**
 - **Never poll** CI, deploy or PR status: webhook wakes (`global.md` → *Async Operations*).
   - **Polling is asking for something that would have arrived anyway.** A check-in for an
     outcome that COULD end with no wake is not polling. Ask "could this run end in a way
     that emits no wake?" over every conclusion still possible, per outcome, not per
     session. In-flight CI: essentially always yes (cancellation), so arm, and drop at terminal.
-- **Reads:** small pages (`per_page` 5–10), reuse fetched payloads; throttled: WebFetch
-  (unauthenticated).
-- **Writes:** batch changes into fewer PRs. Throttled write: ONE check-in sized to the
-  rolling hour, never a retry loop or burst; it carries the liveness line (`global.md` →
-  *Async Operations*), never a second wake.
-- **Stagger heavy sessions across repos**: sequence them within the hour.
-- **The user's browser is the unmetered fallback** for a green, gate-clean PR: "Ready for
-  review → Squash and merge". GraphQL-only exhaustion: try `.../ccr/ready_for_review`
-  first, else the user clicks *Ready for review* and the session merges over REST without
-  waiting for the hour.
+- A throttled or refused call: `.main/setup/GITHUB_SETTINGS_AND_LIMITS.md` section 2.

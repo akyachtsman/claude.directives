@@ -118,36 +118,8 @@ that exact address.
 
 ## 11. Scheduled tasks
 
-- A task's prompt is short. It names the rules file of its run and restates no rule a repository
-  file holds.
-- One recurring task that checks its own dates and switches itself off when done, never several
-  one-time reminders.
-- A task prompt names the user "the user".
-- A fresh-session task's name and prompt cannot be edited: create it again with the same
-  schedule and prompt, check it, then remove the old one with the user's yes. Deleting a task
-  deletes every thread its runs started; when an old run's thread is still needed, switch the
-  task off.
-- A task bound to another project's thread cannot be changed or deleted by a session; the user
-  does it in claude.ai. A session cannot set a task's connectors; the user adds them.
-- A field a tool reads keeps its machine format and is shown to the user in Pacific time.
+Read [SCHEDULED_TASKS.md](SCHEDULED_TASKS.md) before creating, changing or removing one.
 
 ## 12. Measured facts about cloud sessions
 
-Each fact carries the date it was measured. Re-measure before relying on one in a new container.
-A session that finds one wrong corrects it here in the same change.
-
-| Fact | Measured |
-| --- | --- |
-| Web search runs outside the container and is not subject to its network policy. | 2026-10-12 |
-| Web fetch is subject to the network policy. A refused host fails with `getaddrinfo ENOTFOUND`. Confirm with `curl` (a 403 on CONNECT is the policy) or `curl -sS "$HTTPS_PROXY/__agentproxy/status"`. | 2026-10-12 |
-| A 403 from a host that is reached may be the site's own bot protection. | 2026-10-12 |
-| Running sessions follow a change to the allowed domains within about a minute. | 2026-10-12 |
-| Raw GitHub files and git transport work where general web requests do not. | 2026-10-15 |
-| An unauthenticated request to a private repository returns 404 even when access exists. | 2026-10-12 |
-| Some hosts reset connections from the environment's browser while `curl` succeeds. Use `curl` for content and serve the project locally for a screen check. | 2026-10-08 |
-| Launch the browser the project's own Playwright resolves. Never pin a fixed browser path. | 2026-10-08 |
-| A browser binary that is present, or an install that exits 0, is not a browser that launches. Run the browser ladder in each new container. | 2026-10-25 |
-| A deployed site may be unreachable from a session. Read deploy state from the run's commit and result. | 2026-10-15 |
-| The Supabase tool hangs 60 seconds on a `DROP` and applies nothing. Write `ALTER` where it reaches the same end state. Never wrap the `DROP` to get past the refusal. | 2026-10-09 |
-| A session cannot open a client session against a Supabase project over the web. Inside the database, `set local role authenticated` with `set local "request.jwt.claims"` does enforce row rules and column grants. | 2026-10-13 |
-| Supabase logs: `query_logs` takes ClickHouse SQL over one table, `logs`, filtered by `source`. The window is the last 24 hours at most. | 2026-10-14 |
+Read [CLOUD_FACTS.md](CLOUD_FACTS.md) when a site, a browser, GitHub or Supabase behaves unexpectedly.

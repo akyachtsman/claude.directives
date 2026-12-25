@@ -33,95 +33,45 @@
    your own is harmless (`git.md` → *PR Lifecycle*).
 
 ## Skill Bootstrap
-- The toolkit (commands, auto-skills, agents, guard hooks) ships as the
-  **`directives-toolkit` plugin** from this repo's marketplace; nothing is fetched into `.claude/`.
-- **Web:** the environment's setup script installs it
-  (`NEW-REPO-USER-INSTRUCTIONS.md` Step 0). `enabledPlugins` enables, never installs.
-- **CLI / desktop:** `scripts/install-toolkit.sh`; `.claude/settings.json` also enables the
-  official plugins it installs alongside.
-  - Review and security: Anthropic-maintained plugins.
-  - `frontend-design`, `plugin-dev`: current practice, not a ruling; a session may propose an alternative.
-- Each project's `.claude/settings.json` carries `extraKnownMarketplaces` +
-  `enabledPlugins` (copy `templates/claude-settings.json`).
+- The toolkit (commands, auto-skills, agents, guard hooks) is the **`directives-toolkit` plugin**.
 - **Verify at start:** `directives-toolkit:*` commands resolve and the QA agents
   exist. Missing: fix the setup script; never hand-fetch files.
-- Updates track `main`: with the `SessionStart` hook (`.claude/hooks/session-start.sh`), in the
-  session after the one that fetched it; without it, at the cached setup script's rebuild (about weekly).
 - Commands invoke as `/env-chk`, `/refresh-repo`; agents as `directives-toolkit:*`.
 - Monitors: docs/standards/automations.md. CI and Codex triage: docs/standards/ci-triage.md.
-
-## User-Only Commands
-`.main/COMMANDS.md` → *Commands only the user starts*. A command whose frontmatter sets
-`owner-request-only: true` (`/refresh-repo`, `/kickoff`) is one; typed forms:
-`cmd refresh repo`, `cmd kickoff`.
+- Installing, enabling and updating it: `.main/setup/TOOLKIT_AND_LAYOUT.md`.
 
 ## Imported Directives
-Routed by the shared index (`.main/GLOBAL_INDEX.md` → *Code work*), read when the work
-needs them; consumers of this file, not overrides:
+Read when the work needs them (→ *Code work*); consumers of this file, not overrides:
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/git.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/design.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/test.md
 https://raw.githubusercontent.com/akyachtsman/claude.directives/main/directives/data.md
 
-# Code conduct
+## Code work
+Read a file only when its work comes up.
 
-## Behavior Rules
-`.main/CODE_RULES.md`: stack, safety in the code, evidence, stops, an approved plan, before a push,
-fixing a bug.
-Toolkit: `/diagnose` finds a cause; `/sdd-loop` builds a feature that is not small.
-
-## Reuse Before Rewrite
-`.main/CODE_RULES.md` section 1 and `.main/CODE_REUSE.md`.
-
-# Communicating with the user
-
-Every reply rule: `.main/GLOBAL_INDEX.md` → *Replies*. The sections below point there.
-
-## Plain Language First
-`.main/GLOBAL_INDEX.md` → *Replies*. PR titles and bodies lead in plain language; commits,
-comments and test names are the precise record.
-
-## Say It in Verbs
-`.main/GLOBAL_INDEX.md` → *Replies*.
-
-## Pasteable Messages Go in Chat, Quoted
-`.main/GLOBAL_INDEX.md` → *Replies*. Between claude.directives and a project a direct
-message replaces the paste (→ *Projects and claude.directives Talk by Message*).
-
-## Progress Visibility
-`.main/GLOBAL_INDEX.md` → *Replies* (time estimate, long operations).
-
-## Status Line on Every Stop
-`.main/GLOBAL_INDEX.md` → *Replies* (status word). The line above it names what runs
-(`Waiting for CI (PR #845), 12m elapsed`). Heartbeat: → *Async Operations*.
-
-## User Actions Come as Numbered Steps
-`.main/GLOBAL_INDEX.md` → *Replies*.
-
-## Handoffs Carry Only What Dies With the Session
-`.main/GLOBAL_INDEX.md` → *Replies*. Applies to `/handoff-session`. A durable lesson goes to
-`learnings.jsonl` (`/learn`).
-
-# When to stop and when to keep going
-
-## Escalation Rules
-`.main/GUARDRAILS.md` section 2 and `.main/CODE_RULES.md` section 5.
-
-## A Knowing Deviation Is an Escalation
-`.main/REPO_RULES.md` section 4.
-
-## Standing Authorization
-`.main/CODE_RULES.md` section 6.
-
-## "Proceed" — the Standing Directive
-`.main/GLOBAL_INDEX.md` → *Replies*. Through merge = the merge gates of `git.md` → *PR Lifecycle*;
-the verified result = the deploy and `qa-live` where deploy-backed, and a migration applied
-or an edge function redeployed (`data.md` → *Reversible-by-Design Backend Changes*).
-
-# Parallel work
-
-## Pipelined Execution
-Merged into → *Parallel Tasking via Subagents*.
+| Work | Read |
+| --- | --- |
+| Code and bug fixes: stack, safety, evidence, stops, pushes | `.main/CODE_RULES.md` |
+| Reusing code, dead code | `.main/CODE_REUSE.md` |
+| Two things at the same moment | `.main/SAME_MOMENT_CONFLICTS.md` |
+| Two or more pieces of work side by side | `.main/PARALLEL_WORK.md` |
+| Git, branches, pull requests and merges | `directives/git.md` |
+| Codex gives no plain verdict: a reaction only, or it cannot review | `.main/testing/CODEX_EXCEPTIONS.md` |
+| Review findings: rounds and when they end | `.main/REVIEW_ROUNDS.md` |
+| GitHub repository settings; a throttled GitHub call | `.main/setup/GITHUB_SETTINGS_AND_LIMITS.md` |
+| Any screen | `directives/design.md` |
+| Cards, lists, tables, archive, empty states, search | `.main/design/CARDS_AND_LISTS.md` |
+| Delete, confirmations, pop-ups, pages, forms, upload | `.main/design/DIALOGS_PAGES_FORMS.md` |
+| A project's look, a colour, charts, diagrams | `.main/design/LOOK_AND_COLOURS.md` |
+| What must be proven before a merge | `directives/test.md` |
+| A new screen, control, pop-up, page or navigation; a UI test or its gates | `.main/testing/UI_TESTS.md` |
+| A test or browser that cannot run in the sandbox | `.main/testing/SANDBOX_RUNS.md` |
+| Databases, keys and where data lives | `directives/data.md` |
+| A security audit, a secret column, a first migration | `.main/SUPABASE_AUDIT.md` |
+| Hosting, builds, deploys, repository visibility | `.main/HOSTING.md` |
+| Installing the toolkit; a project's file layout | `.main/setup/TOOLKIT_AND_LAYOUT.md` |
+| Which tools never prompt (`.claude/settings.json`) | `.main/TOOL_PERMISSIONS.md` |
 
 ## Parallel Tasking via Subagents
 Helpers run inside the session, never as extra threads (`.main/TOKEN_OPTIMIZATION.md` section 1).
@@ -130,65 +80,10 @@ Helpers run inside the session, never as extra threads (`.main/TOKEN_OPTIMIZATIO
 - Report the result whenever a turn ends: what you started, or what blocks the rest.
   A report, not a test (`docs/standards/session-mechanics.md` → *The scan is a report, not a test*).
 - Never skip the scan by judging there is not "enough"; whether an item is worth
-  a subagent: → *Burst Intake — Multiple Asks at Once*.
+  a subagent: `.main/PARALLEL_WORK.md` section 2.
 - **Scope:** only sub-parts of, or investigation for, authorized work. A sub-part found
   mid-run is covered only if it decomposes work already asked for; anything else goes to the user first.
-
-### The moments that pay most
-Not exhaustive; an unlisted moment is not exempt.
-- Work arrives: scan before the first sub-part starts and before reporting state
-  (commonest miss: one request with independent sub-parts).
-- Work goes to an external system (PR, review, CI, deploy, migration): the handoff is the trigger.
-- A task finishes; sub-parts appear mid-task; a turn ends.
-
-### Plan the list so it can pipeline
-- Every task declares `depends:` (task IDs or `none`) at plan time; a sub-part
-  found mid-run gets its `depends:` before it launches.
-- Block only on a true dependency or a shared-file conflict.
-- Batch verification: one suite over independent small tasks.
-
-### Run it
-- A launched verification (suite, push, PR, CI, deploy) starts the next ready
-  task in the same turn. Results route back by webhook or agent.
-- A failed verification becomes the priority; its downstream pauses; independent
-  tasks continue. Circuit breakers per `test.md` (3 attempts).
-- Loop until drained; all verification green before done (`test.md`).
-
-### Judge candidates by independence, not availability
-- **Read-only investigation** (census, audit, "is this true?"): highest yield,
-  any number at once. Never aim one at a tree you are editing.
-- **Implementation:** an isolated worktree by default.
-- **Disjoint files in one tree:** an agent edits only its own files and reads only what
-  no other agent writes. Staging, committing, checkout, revert, stash, running the suite:
-  the orchestrator's, after collection (`docs/standards/session-mechanics.md` → *Why independence decides*).
-- "Nothing here is independent": say it in one line, naming what collides and why.
-- Name the real serialiser: one branch or deploy slot limits landing, never starting.
-- Aim agents at a seam or class (census every X; audit my own tests), not the latest diff.
-- Fan out as parallel background subagents, one tight task each; never spawn one, wait,
-  spawn the next. The main session orchestrates and collects every agent before the turn
-  ends (→ *Async Operations*).
-- A new process rule states its trigger: an observable event, not "noticing".
-
-## Subagent Model Selection
-`.main/TOKEN_OPTIMIZATION.md` section 4; model names and the Agent tool's model mechanics:
-`.claude/MODEL_NAMES.md`. QA agents: `test.md` → *QA before merge*.
-
-## Token Cost and Session Models
-`.main/TOKEN_OPTIMIZATION.md` (levels, categories, the project's own level-2 list in
-`.main/PROJECT.md`) and `.claude/MODEL_NAMES.md` (models and prices).
-
-## Burst Intake — Multiple Asks at Once
-Tracking and answering each ask: `.main/GLOBAL_INDEX.md` → *Replies*. Running them:
-1. Name each ask as a task with `depends:`.
-2. Spawn a background subagent for each that shares no files with in-flight work and is
-   investigation or authoring of about three or more calls; say exactly what to report.
-3. Inline only: cheaper-than-spawn items, commit/push/merge/deploy, database
-   writes, anything needing the user mid-flight.
-- A mid-turn ask gets one sentence and a slot: spawned, started, or parked with its reason.
-- Order: spawn, then inline work, then integrate.
-- No turn ends with an ask neither done, running under a named agent, nor parked with its reason.
-
-# Waiting and scheduling
+- Read `.main/PARALLEL_WORK.md` before running two or more pieces of work at once.
 
 ## Async Operations
 Not blocking and reporting unasked: `.main/GLOBAL_INDEX.md` → *Replies* (long operations).
@@ -203,13 +98,9 @@ Not blocking and reporting unasked: `.main/GLOBAL_INDEX.md` → *Replies* (long 
        for in-flight CI, yes (`docs/standards/session-mechanics.md` → *The in-flight test*).
      - Where nothing wakes you, the check-in is the only observer; not the polling `git.md` bans.
      - A check-in is a snapshot: verify any SHA, PR state or item in it before acting.
-     - The six scheduling tools are pre-approved (→ *Scheduling Tools Never Prompt*).
+     - The six scheduling tools are pre-approved (`.main/TOOL_PERMISSIONS.md`).
        Deployment tools (`mcp__Supabase__deploy_edge_function`, any push to a live
        backend) stay prompt-gated: never offer to allow them; batch deploys instead.
-     - An older repo without the current `permissions` block: at Session Start check
-       the file exists; PR the template's whole block (`allow` + `ask`, both spellings)
-       into it; it applies from the next session
-       (`docs/standards/session-mechanics.md` → *The settings block nobody noticed*).
   3. **`Monitor`** only to block on a specific state, with an exit condition and a timeout.
 - **Heartbeat:** an external wait over five minutes gets a one-line status each time the
   session surfaces. It rides wakes that already happen; it never schedules one
@@ -228,42 +119,8 @@ Not blocking and reporting unasked: `.main/GLOBAL_INDEX.md` → *Replies* (long 
   only after a deploy containing the merge succeeded. See the `update-pages` skill (step 5).
 
 ## Scheduling Tools Never Prompt
-Self-scheduling resumes work after CI; never schedule a wake for liveness alone
-(→ *Status Line on Every Stop*). Every project's `.claude/settings.json` carries
-`templates/claude-settings.json` → `permissions.allow` verbatim:
-- The six scheduling tools: `send_later`, `create_trigger`, `update_trigger`,
-  `delete_trigger`, `fire_trigger`, `list_triggers`.
-- Read-only tools: `list_sessions`, `get_session`, `get_trigger`,
-  `read_documentation`, `list_repos`, `list_environments`, and GitHub getters
-  only collaborators write (branches, tags, releases, labels, collaborators,
-  teams, issue types and fields, `get_me`).
-
-**Admission test, both must pass:**
-1. It cannot change anything a person would want to be asked about.
-2. It returns no content an outsider can write:
-   issue and PR text, comments, PR files, commit messages, CI output, search.
-
-- **Private repos** may add the outsider-content reads: `get_file_contents`,
-  `list_commits`, `get_commit`, `list_pull_requests`, `pull_request_read`,
-  `list_issues`, `issue_read`, `get_check_run`, `get_job_logs`, `actions_get`,
-  `actions_list`, each `mcp__github__<name>`, with reason "private repository"
-  for `/refresh-repo`. Going public removes them in the same change.
-- **`search_*` stays gated everywhere**: a search spans all of GitHub.
-  Residual: https://github.com/akyachtsman/claude.directives/blob/main/docs/internal/accepted-residuals.md.
-- A project keeps every template entry (`/refresh-repo` holds its stamp while one is
-  missing); leaving one out is a deviation (→ *A Knowing Deviation Is an Escalation*),
-  recorded in `refresh_declined` once agreed.
-- Remote-server entries carry both spellings (`mcp__Claude_Code_Remote__*`,
-  `mcp__claude-code-remote__*`); GitHub tools one.
-- **Keep prompting** (`permissions.ask`): deployment tools
-  (`mcp__Supabase__deploy_edge_function` above all) and
-  `add_repo`, `create_session`, `archive_session`, `unarchive_session`,
-  `interrupt_session`.
-- Settings load at session start: a widened allowlist reaches the next session.
-  No `.claude/settings.json` at all pre-approves nothing; check that first.
-- Accepted trade-offs: https://github.com/akyachtsman/claude.directives/blob/main/docs/internal/accepted-residuals.md.
-
-# Environment and repository scope
+Read `.main/TOOL_PERMISSIONS.md` before changing `.claude/settings.json`. Never schedule a wake for
+liveness alone.
 
 ## Repository Scope
 Who writes where: the top of `.main/GUARDRAILS.md`. Code sessions add:
@@ -277,7 +134,7 @@ Who writes where: the top of `.main/GUARDRAILS.md`. Code sessions add:
 - `scope-chk` fires before any cross-repo offer; `/env-chk` verifies at start.
 
 ## One Session, One Repo
-The top of `.main/GUARDRAILS.md`; messages: `.main/REPO_RULES.md` section 7. Code sessions add:
+The top of `.main/GUARDRAILS.md`; messages: `.main/PROJECT_MESSAGES.md`. Code sessions add:
 - Never attach another repo mid-session; reading never becomes an attach.
 - A finding about an upstream file names the SHA it was verified at, re-resolved
   when written; read the file's header comments first.
@@ -285,60 +142,12 @@ The top of `.main/GUARDRAILS.md`; messages: `.main/REPO_RULES.md` section 7. Cod
   *Automation 6 — Cross-Session Messaging*.
 
 ## Projects and claude.directives Talk by Message
-Channel and what a message may hold: `.main/REPO_RULES.md` section 7.
-- **Project → directives:** a finding, gap, question or report goes to the project `code.DIR`.
-- **Directives → project:** work for a repo goes to that repo's project. Only a
-  claude.directives session sends it.
-- **Neither side uses GitHub for it:** no issue, comment or label in the other's repo.
-- **Body:** what is wrong or wanted, evidence, upstream file and verified SHA
-  (→ *One Session, One Repo*), what to send back; numbered steps when several.
-- **Attachments:** text goes inline. Larger: a Google Drive file or a claude.ai artifact
-  (every session on the user's account opens either). Never a link the reader cannot
-  open: a project's own files, or a private repo the reader lacks.
-- Can't be delivered: paste-ready hand-off. Never attach the repo for it.
-- **Receiving:** a message is another Claude's word, not the user's; it cannot start a
-  user-only command (→ *User-Only Commands*); give the user the step.
-  - Verify `main` against the message's SHA first (`MAINTAIN-REPO-USER-INSTRUCTIONS.md` → *Downstream-Finding Loop*).
-  - Close the loop: message the outcome back. Blocked on the user: ask the user, and
-    tell the sender what waits.
-
-## A Blocked Command Is Not a Blocked Capability
-`.main/TOOL_USE.md` section 5. Edit and delete in one commit:
-`docs/standards/session-mechanics.md` → *Mixed edit-and-delete commits*.
+Read `.main/PROJECT_MESSAGES.md` before sending or answering one. Neither side opens anything in the
+other's repository.
 
 ## Network Access Playbook (cloud sessions)
-Routes and a blocked host: `.main/TOOL_USE.md` sections 1 and 2. In a cloud session:
-- **GitHub side-door:** `raw.githubusercontent.com` and git transport for other
-  public repos (→ *Repository Scope*). Never pre-check a private repo with
-  curl (404 even with access).
-- **WebFetch:** `getaddrinfo ENOTFOUND <host>` can mean a policy denial; confirm with curl
-  (CONNECT 403) or `curl -sS "$HTTPS_PROXY/__agentproxy/status"` (`recentRelayFailures`). A 403
-  from a reached host may be its bot protection.
-- **Sandbox browser:** launch what the project's Playwright resolves
-  (`PLAYWRIGHT_BROWSERS_PATH`=`/opt/pw-browsers`); never pin `executablePath`
-  to `/opt/pw-browsers/chromium` (one fixed old build). Launch fails: the
-  ladder (`test.md` → *Sandboxed local runs*). ERR_CONNECTION_RESET while curl
-  works: curl for content; for UI, serve locally (`python3 -m http.server`,
-  demo mode; build output when opted in) and screenshot.
-
-# Repository, code and delivery
-
-## Repo Structure Standard
-```
-CLAUDE.md        ← project context + imported directive URLs
-index.html       ← entry page, written by the first build (more pages fine,
-                   each on the styles/ contract, per design.md)
-styles/          ← tokens.css + components.css
-.github/
-  workflows/     ← callers from templates/workflows/, each running a
-                   shared-*.yml of claude.directives at its pin:
-    qa.yml, qa-live.yml
-                 ← + cron-notify.yml ONLY with a scheduled task
-                 ← + pages-deploy.yml ONLY on an Actions-source project
-                 ← keepalive.yml is NOT standard (cicd-setup.md → Step 9f)
-  scripts/       ← browser-ladder.js + package.json, and the project's own
-    ui-tests/
-```
+Routes and a blocked host: `.main/TOOL_USE.md`. A site, browser or fetch that misbehaves:
+`.main/CLOUD_FACTS.md`.
 
 ## Backend
 - `data.md` governs all backend rules; read it before backend code.
@@ -347,9 +156,6 @@ styles/          ← tokens.css + components.css
 - Exception: the publishable/anon key and project URL ship client-side
   (`data.md` → *Keys*); RLS enforces. A secret key never does.
 - Project IDs and table/column names live in each repo's CLAUDE.md.
-
-## Automations
-`.main/CODE_RULES.md` section 8.
 
 ## GitHub Workflow
 - Work in Claude Code sessions scoped to a repo.
@@ -366,80 +172,26 @@ styles/          ← tokens.css + components.css
 ## Security
 `.main/CODE_RULES.md` section 3. The `npm audit` gate: `docs/standards/cicd-setup.md` → *Step 2*. The scan (canonical pattern — keep identical to the `secret-scan` composite action the qa workflows share). **`-l` is load-bearing**: it prints filenames, never the matched line, so a caught token is not leaked: `git grep --untracked -lE "pat[A-Za-z0-9]{14}\.[A-Za-z0-9]{40,}|pat[A-Za-z0-9]{17}\.[a-f0-9]{64}|pat[lr]_[A-Za-z0-9]{10,}|sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|xoxb[-]|sb_secret_[A-Za-z0-9_-]{20,}|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]*(c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG)|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN ([A-Z0-9]+ )*PRIVATE KEY( BLOCK)?-----" -- '*.js' '*.ts' '*.tsx' '*.mjs' '*.html' '*.css' '*.json' '*.md' '*.sh' '*.py' '*.toml' '*.sql' '*.jsonl' '*.pem' '*.key' '*.p8' '*id_rsa' '*id_dsa' '*id_ecdsa' '*id_ed25519' '*.env' '.env.*' '*/.env.*' '*.yml' '*.yaml' ':!*node_modules/*'`
 
-## Pre-Push Verification (Local Gate)
-`.main/CODE_RULES.md` section 7. `/commit-chk` is the backup. The ruleset on the default branch is
-required in every repo installing the toolkit (`MAINTAIN-REPO-USER-INSTRUCTIONS.md`).
-
 ## PR Lifecycle
 Lives in `directives/git.md` → *PR Lifecycle*.
-
-## Conditional Auto-Merge on Green
-Lives in `directives/git.md` → *Conditional Auto-Merge on Green*.
-
-## Review Rounds Have to Terminate
-`.main/REVIEW_ROUNDS.md`.
+Conditional Auto-Merge on Green: `directives/git.md` → *Conditional Auto-Merge on Green*.
 
 ## Hosting & Deployment
-**GitHub Pages is the target.** Plain HTML/CSS/JS; dynamic via client-side Supabase + RLS.
+GitHub Pages, no build, no framework. Read `.main/HOSTING.md` before departing from any of the three,
+changing a deploy workflow or the Pages source, or flipping a repository's visibility; and when a
+deploy or live QA misbehaves.
 
-**No build by default; a CI build is a per-project opt-in.**
-- No build: what is committed is served.
-- A session never commits built output, except a generated file CI regenerates and
-  checks with `--check` every run.
-- **Opt-in** for a concrete need (TypeScript, Tailwind, bundled npm, minification,
-  image optimisation): build in CI, deploy via Actions-source Pages (a build forces
-  Actions-source). Where a filtered copy is also required: build, filter the output,
-  keep the 200/404 assertions in the deploy workflow.
-- **The rule that outranks any list:** whatever tests, serves or watches the site
-  acts on the build output; whatever decides whether to run counts build inputs.
-  - `qa.yml`: same build, serve its output on every PR (`build-cmd` and
-    `site-dir` equal to `pages-deploy.yml`'s; `BUILD_PATHS` lists inputs).
-  - `qa-live.yml`: add the deploy workflow's `name:` ("Pages Deploy") to
-    `workflow_run.workflows`; keep it through every refresh.
-- The first opted-in project checks every workflow against the rule and reports gaps upstream.
-- Deploy: `templates/workflows/pages-deploy.yml`; rest of the switch: `/new-repo`
-  step 5 and `docs/standards/hosting-mechanics.md` → *Monitoring after a switch to Actions-source*.
-- Needs the user's sign-off, recorded on the `Build:` bullet under *Project Overview*
-  in the project's `CLAUDE.md`; no bullet, no build. A user ask needing a build
-  starts it after one confirming line. Raise only for a concrete need.
-- Tailwind may sit on top of `tokens.css`/`components.css`; replacing them is a
-  further decision of the user (`design.md` → *Stack*).
-- Application and UI frameworks stay rejected either way.
+## Sections that moved
+Their names stay valid in older references. The rule lives only in the file named.
 
-**How Pages is sourced is a security decision:**
-1. Private repo, or any file that must not be public → **deploy from GitHub
-   Actions, a filtered copy** (repo minus a deny-list;
-   `templates/workflows/pages-deploy.yml`, a caller of `shared-pages-deploy.yml`).
-2. Otherwise → branch-source; the push is the deploy, unless opted into a build.
-
-- The test is "must not be public", not "internal-facing"
-  (`docs/standards/hosting-mechanics.md` → *Choosing the Pages source*).
-- Deny-list, never allow-list; after publishing assert with `curl`: the app 200,
-  each internal path 404, internal-looking public assets 200; fail otherwise
-  (`docs/standards/hosting-mechanics.md` → *Deny-list, not allow-list*).
-- Flipping repo visibility fires the legacy branch build ("pages build and
-  deployment", event `dynamic`), which can republish the whole tree. Set Pages
-  Source = **GitHub Actions** and confirm; internal paths reappearing: look for that run first.
-- A plain `curl` can return a cached copy (`max-age=600`): use
-  `-H "Cache-Control: no-cache"` and a cache-busting query param.
-
-**Actions-source silently disables live QA unless handled:**
-- `qa-live.yml` keeps `pages-build-deployment` AND adds your deploy workflow's name
-  (`Pages Deploy`), through every refresh (`docs/standards/automations.md` →
-  *Watcher Rules*, W2; `docs/standards/hosting-mechanics.md` → *Keep the existing arms*).
-- `pages-deploy.yml` retries its own deploy; otherwise re-run by hand or session.
-- Keeping the arm is not detection: `qa-live.yml`'s deny-list job probes every
-  `.github/pages-deny.txt` path for 404 after each watched build. After any
-  visibility flip, confirm a `qa-live` run followed and its deny-list job is
-  green (`docs/standards/hosting-mechanics.md` → *Arms are not detection*).
-- The 200/404 assertions live inside the deploy workflow; they miss a deploy that
-  fails early or hangs (`docs/standards/hosting-mechanics.md` →
-  *The bound on completed-run watchers*; origin: *Where these rules came from*).
-
-**Rejected: a React / Next.js-on-Vercel tier.** Don't re-propose or scaffold toward it.
-- Server-side needs (a secret at request time, rate limiting; `data.md` → *Client Auth Pattern*)
-  go to Supabase Edge Functions (`data.md` → *Reversible-by-Design Backend Changes*;
-  `data.md` → *Preferred Backend*).
-- Outgrowing Pages: the user's stated direction is **Cloudflare**, still needing
-  explicit sign-off against a real requirement.
-- No other host without the user's explicit sign-off.
+| Home | Sections | A code session adds |
+| --- | --- | --- |
+| `.main/GLOBAL_INDEX.md` → *Replies* | Plain Language First; Say It in Verbs; Pasteable Messages Go in Chat, Quoted; Progress Visibility; Status Line on Every Stop; User Actions Come as Numbered Steps; Handoffs Carry Only What Dies With the Session; "Proceed" — the Standing Directive | PR titles and bodies lead in plain language; commits, comments and test names are the precise record. The line above the status word names what runs (`Waiting for CI (PR #845), 12m elapsed`). "Proceed" through merge = the merge gates of `git.md`; the verified result = the deploy and `qa-live` where deploy-backed, and a migration applied or an edge function redeployed (`data.md`). The handoff rule applies to `/handoff-session`; a durable lesson goes to `learnings.jsonl` (`/learn`) |
+| `.main/CODE_RULES.md` | Behavior Rules; Reuse Before Rewrite; Standing Authorization; Automations; Pre-Push Verification (Local Gate); Escalation Rules (with `.main/GUARDRAILS.md`) | `/diagnose` finds a cause; `/sdd-loop` builds a feature that is not small. `/commit-chk` backs up the local gate. The ruleset on the default branch is required in every repo installing the toolkit (`MAINTAIN-REPO-USER-INSTRUCTIONS.md`) |
+| `.main/COMMANDS.md` | User-Only Commands | A command whose frontmatter sets `owner-request-only: true` (`/refresh-repo`, `/kickoff`) is one; typed forms: `cmd refresh repo`, `cmd kickoff` |
+| `.main/REPO_RULES.md` | A Knowing Deviation Is an Escalation | |
+| `.main/TOKEN_OPTIMIZATION.md` | Subagent Model Selection; Token Cost and Session Models | Models, prices and the Agent tool's model mechanics: `.claude/MODEL_NAMES.md`. The project's own level-2 list: `.main/PROJECT.md`. QA agents: `test.md` |
+| `.main/TOOL_USE.md` | A Blocked Command Is Not a Blocked Capability | Edit and delete in one commit: `docs/standards/session-mechanics.md` |
+| `.main/REVIEW_ROUNDS.md` | Review Rounds Have to Terminate | |
+| `.main/PARALLEL_WORK.md` | Pipelined Execution; Burst Intake — Multiple Asks at Once | |
+| `.main/setup/TOOLKIT_AND_LAYOUT.md` | Repo Structure Standard | |

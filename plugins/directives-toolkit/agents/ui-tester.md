@@ -139,7 +139,7 @@ After exploration, set viewport to 390×844 and reload. Assert `document.body.sc
 
 ### Phase 6 — Occlusion & Transition Checks
 
-DOM-level queries pass while the pixels are wrong (`test.md` → *Layered UI: rendered is not reachable*); these checks look where the DOM cannot:
+DOM-level queries pass while the pixels are wrong (`.main/testing/UI_TESTS.md` → *Layered UI: rendered is not reachable*); these checks look where the DOM cannot:
 
 - **Occlusion hit-test.** For every overlay, menu, drawer, or sticky layer the
   app exposes — the persistent ones visible on load plus every one revealed
@@ -226,7 +226,7 @@ Use the kit's own helpers, which `app.spec.js` already imports: `gotoAndAuth()`
 from `templates/ui-tests/tests/lib/auth.js` and the `renderWitness` fixture from
 `templates/ui-tests/tests/lib/fixtures.js`; there is no `login()`. A scenario that
 requests `renderWitness` without CALLING it as its first statement records no
-witness and can only ever count as SCHEDULED (`test.md` → *UI coverage gates (blocking)*).
+witness and can only ever count as SCHEDULED (`.main/testing/UI_TESTS.md` → *UI coverage gates (blocking)*).
 
 If the table is missing from `CLAUDE.md` (`.main/TESTING.md` in a split project), stop and report that to the orchestrator in the Feedback Loop result (`Escalate: yes`, reason: the table is missing) — you cannot ask anyone mid-run, and project-specific scenarios are not guessed.
 

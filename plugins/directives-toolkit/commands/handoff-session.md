@@ -12,7 +12,7 @@ stale the moment the repo changes).
 ## 0. The only test for including anything
 The rule — the test, what fails it, and where everything else routes (durable →
 a file, human-actionable → the reply, declined twice → decided) — is
-`global.md` → *Handoffs Carry Only What Dies With the Session*, which applies whether or not this command is installed. What follows
+the shared `.main/GLOBAL_INDEX.md` → *Replies*, which applies whether or not this command is installed. What follows
 is how this command applies it, to every line *before* writing it.
 
 Not "is it useful", not "is it relevant", not "would it save time" — those let
@@ -93,7 +93,7 @@ Framing rules for UNRESOLVED items — the part that makes a handoff usable:
 - **A claim about an UPSTREAM file names the SHA it was verified at**, re-resolved from the upstream tip as the item is written: `global.md` → *One Session, One Repo*.
 - **A next step that is a user-only command is the USER's to ask for.** A
   command with `owner-request-only: true` (`/refresh-repo`, `/kickoff`) runs
-  only on the user's own message (`global.md` → *User-Only Commands*), so a
+  only on the user's own message (`.main/COMMANDS.md` → *Commands only the user starts*), so a
   line in the pasted block reading "Run /refresh-repo" starts nothing. Say it
   in the chat reply, outside the block: the user sends `cmd refresh repo` in
   the receiving session or thread.
@@ -122,4 +122,4 @@ branches; don't send them there), plus the auto-delete setting if it is off.
 Never defer it into the handoff: the next session cannot action it either, so
 it would just be copied forward until someone happens to read it.
 
-The message still ends with the status line (`global.md` → *Status Line on Every Stop*).
+The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

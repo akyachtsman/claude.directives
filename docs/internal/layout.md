@@ -5,7 +5,10 @@
 ## Layout
 | Path | Role |
 |------|------|
-| `directives/global.md` | Exported global directive (was global's DIRECTIVE.md) |
+| `.main/GLOBAL_INDEX.md` | The shared index: what every session of every project reads first, and the file for each kind of work |
+| `.main/` | The shared rules, one subject per file, each naming at its top when to read it. `GUARDRAILS.md` and `REPO_RULES.md` are read at every start, the rest only when their work comes up |
+| `.main/design/`, `.main/testing/`, `.main/setup/` | Parts of the design, test and setup rules that only some work needs, split off so other threads do not load them |
+| `directives/global.md` | Exported global directive (was global's DIRECTIVE.md): a code session's start, and its table of which file holds the rules for each kind of code work |
 | `directives/design.md` | Exported design **standard** — one house style for every project (owner rulings, 2026-10-19, from the RSO project): words, icons, components and patterns, carried by the `templates/styles/` tokens + components; a palette changes only by owner ruling via `/design-intake` |
 | `directives/git.md` | Exported git/GitHub directive — PR lifecycle, conditional auto-merge, repo-settings preflight |
 | `directives/test.md` | Exported test/QA directive (was test's DIRECTIVE.md) |
@@ -43,6 +46,6 @@
 
 
 ## How it's imported downstream
-A project's `CLAUDE.md` names the shared index (`.main/GLOBAL_INDEX.md`) and lists the five `directives/` raw URLs it routes to; the list is `directives/global.md` → *Imported Directives* (plus `global.md`'s own). Layout: `.main/REPO_RULES.md` section 10.
+A project's `CLAUDE.md` names the shared index (`.main/GLOBAL_INDEX.md`) and lists the five `directives/` raw URLs it routes to; the list is `directives/global.md` → *Imported Directives* (plus `global.md`'s own). Layout: `.main/RULE_WRITING.md` section 4.
 When you change an exported directive, edit the file under `directives/` — never
 relocate the export into `CLAUDE.md` or this file.

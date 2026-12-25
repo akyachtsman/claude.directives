@@ -4,7 +4,7 @@
     "inherited-rules": {
       "mode": "fetched live by raw URL at session start \u2014 changes propagate immediately",
       "paths": [
-        ".main/GLOBAL_INDEX.md",
+        ".main/",
         "directives/global.md",
         "directives/git.md",
         "directives/design.md",
@@ -82,6 +82,7 @@
   },
   "paths": {
     "_comment": "One record per exported path: its domain and compartment (the logical view), its durability class, and, where it has one, its swap class. Keyed by path; a key ending in '/' is a directory and covers every file under it. Validated by check-exports.js: every path must exist, every record must name a domain listed under `domains`, a compartment, and a class defined under `classes`, and every shipped file under an exported root must fall inside a record (the reverse pass).",
+    ".main/": { "domain": "global", "compartment": "core", "class": "standard", "swap": "permanent" },
     "directives/global.md": { "domain": "global", "compartment": "core", "class": "standard", "swap": "permanent" },
     "docs/standards/session-mechanics.md": { "domain": "global", "compartment": "core", "class": "reference", "swap": "permanent" },
     "plugins/directives-toolkit/commands/sdd-loop.md": { "domain": "global", "compartment": "method", "class": "orchestrator", "swap": "orchestrator" },
@@ -99,7 +100,6 @@
     ".github/workflows/shared-pages-deploy.yml": { "domain": "global", "compartment": "deploy", "class": "mechanical" },
     "templates/CLAUDE-template.md": { "domain": "global", "compartment": "starter", "class": "artifact" },
     "templates/project/": { "domain": "global", "compartment": "starter", "class": "artifact" },
-    ".main/GLOBAL_INDEX.md": { "domain": "global", "compartment": "starter", "class": "reference" },
     "directives/git.md": { "domain": "git", "compartment": "lifecycle", "class": "standard", "swap": "permanent" },
     "docs/standards/pr-mechanics.md": { "domain": "git", "compartment": "lifecycle", "class": "reference", "swap": "permanent" },
     "templates/pr-checklist.md": { "domain": "git", "compartment": "lifecycle", "class": "artifact" },

@@ -77,7 +77,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    diagnostic and must cost less than what it warns about.
    - `directives/` → no action; rules are fetched live (re-read them now if mid-session)
    - `templates/` → installed copies may be stale → run `/refresh-repo`, which
-     runs only on the USER's own ask (`global.md` → *User-Only Commands*),
+     runs only on the USER's own ask (`.main/COMMANDS.md` → *Commands only the user starts*),
      so this session does not start it on its own. Say so, and give the
      step: send `cmd refresh repo` in this session or thread.
    - `plugins/` → installed toolkit is behind; `/refresh-repo` can't fix it.
@@ -139,7 +139,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    by name. List that directory and compare against the installed toolkit's
    commands and skills. For each collision report both line counts and, where
    the personal copy contradicts a current directive rule, name the rule — a
-   handoff skill saying "summarize everything" contradicts `global.md` → *Handoffs Carry Only What Dies With the Session*. Removing them is the
+   handoff skill saying "summarize everything" contradicts the shared `.main/GLOBAL_INDEX.md` → *Replies*. Removing them is the
    the user's action in their Claude account; no repo PR can, so report and stop.
    No personal skills directory, or no collisions, is a pass.
 8. Connectors & tools — Inventory the session's actual capabilities. Discover
@@ -172,4 +172,4 @@ with a one-line "ready / not ready" verdict and any actions needed before
 starting work, then append the step-8 connectors/tools inventory below the
 verdict (reference info, not pass/fail).
 
-The message still ends with the status line: `global.md` → *Status Line on Every Stop*.
+The message still ends with the status line: the shared `.main/GLOBAL_INDEX.md` → *Replies*.

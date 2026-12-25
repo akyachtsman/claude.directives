@@ -88,4 +88,4 @@ Always end with a compact verdict: for `inspect`, the file count and tree; for
 a pass/fail list of checks. Keep it scannable. A fetch that failed is reported
 as CANNOT READ, never as a missing file. Never modify the target repo.
 
-The message still ends with the status line (`global.md` → *Status Line on Every Stop*).
+The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

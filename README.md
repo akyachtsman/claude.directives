@@ -2,9 +2,14 @@
 
 Consolidated home for the company-wide Claude Code agent directives.
 
-The exported, downstream-imported directives live in `directives/`:
+**Start here:** [.main/GLOBAL_INDEX.md](.main/GLOBAL_INDEX.md) says what every session reads first and
+which file holds the rules for each kind of work. [.main/GUARDRAILS.md](.main/GUARDRAILS.md) is the
+list of things no session does. Each file in `.main/` covers one subject and says at its top when to
+read it.
 
-- `directives/global.md` — global agent behavior standard
+The directives for code projects live in `directives/`:
+
+- `directives/global.md` — what every code session reads at its start, and the file for each kind of code work
 - `directives/git.md` — git/GitHub directive (PR lifecycle, conditional auto-merge, repo-settings preflight)
 - `directives/design.md` — design standard (one house style for every project: words, icons, components, patterns, tokens)
 - `directives/test.md` — test / QA directive

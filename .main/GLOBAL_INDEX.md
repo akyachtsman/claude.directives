@@ -32,42 +32,49 @@ to read for each kind of work. Read a file only when the work needs it.
 
 ## Read before the work
 
+Read a row's file only when its work comes up. A file can name another: read that one only when its
+own condition is met.
+
+### Any project
+
 | Work | Read |
 | --- | --- |
-| Models, thread levels, token use and helpers | [TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md) |
 | Starting, titling and closing a thread; a thread that waits | [THREADS.md](THREADS.md) |
+| Models, thread levels, token use and helpers | [TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md) |
 | A `cmd` command | [COMMANDS.md](COMMANDS.md) |
-| Review before a merge | [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md) |
-| Tools, what a cloud session reaches, scheduled tasks | [TOOL_USE.md](TOOL_USE.md) |
-| A step fails or is blocked, before handing anything to the user | [TOOL_USE.md](TOOL_USE.md) |
-| A tool that worked stops working | [TOOL_USE.md](TOOL_USE.md) |
-| The Browser Assistant | [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) |
-| Rebuilding the Browser Assistant | [BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md) |
+| Tools, connectors, reaching a site or an account | [TOOL_USE.md](TOOL_USE.md) |
+| A scheduled task | [SCHEDULED_TASKS.md](SCHEDULED_TASKS.md) |
 | Writing an email draft, and every other message to a person | [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) |
 | Reading or searching email | [EMAIL_READING.md](EMAIL_READING.md) |
 | Drive files and file names | [DRIVE_RULES.md](DRIVE_RULES.md) |
 | A phone push to the user | [USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md) |
-| GitHub Actions cost in a private repository | [ACTIONS_COST_CONTROL.md](setup/ACTIONS_COST_CONTROL.md) |
-| The monthly size check of startup files; the weekly model check | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
+| The Browser Assistant | [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) |
+| A message, finding or request to another project | [PROJECT_MESSAGES.md](PROJECT_MESSAGES.md) |
+| Writing or changing a rule | [RULE_WRITING.md](RULE_WRITING.md) |
+| Review before a merge | [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md) |
 | A lesson learned | The project's own `learnings.jsonl`; shared ones: [learnings.jsonl](../learnings.jsonl) |
-| Writing or changing a rule | [REPO_RULES.md](REPO_RULES.md) |
-| A message, finding or request to another project | [REPO_RULES.md](REPO_RULES.md); to claude.directives also [global.md](../directives/global.md) |
 
-## Code work
+### When something goes wrong
 
-Startup step 4 says who reads these.
+| What happened | Read |
+| --- | --- |
+| A step fails or is blocked, before handing anything to the user; a tool that worked stops working | [TOOL_USE.md](TOOL_USE.md) |
+| A site, a browser, GitHub or Supabase misbehaves in a cloud session | [CLOUD_FACTS.md](CLOUD_FACTS.md) |
+| The Browser Assistant refuses a step or is shown offline | [BROWSER_ASSISTANT_PROBLEMS.md](BROWSER_ASSISTANT_PROBLEMS.md) |
+| Its Drive folder is stale, or a file did not arrive | [BROWSER_ASSISTANT_DRIVE.md](BROWSER_ASSISTANT_DRIVE.md) |
+
+### Rare setup and upkeep
 
 | Work | Read |
 | --- | --- |
-| Session start, the toolkit, async work, repository scope, messages to claude.directives, hosting | [global.md](../directives/global.md) |
-| Code and bug fixes: stack, safety, evidence, stops, pushes | [CODE_RULES.md](CODE_RULES.md) |
-| Reusing code, dead code, one home for each rule | [CODE_REUSE.md](CODE_REUSE.md) |
-| Review rounds and when they end | [REVIEW_ROUNDS.md](REVIEW_ROUNDS.md) |
-| Two things at the same moment | [SAME_MOMENT_CONFLICTS.md](SAME_MOMENT_CONFLICTS.md) |
-| Git, branches, pull requests and merges | [git.md](../directives/git.md) |
-| Screens, words, icons and components | [design.md](../directives/design.md) |
-| Tests and test runs | [test.md](../directives/test.md) |
-| Databases, keys, hosting and where data lives | [data.md](../directives/data.md) |
+| Rebuilding the Browser Assistant | [BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md) |
+| GitHub Actions cost in a private repository | [ACTIONS_COST_CONTROL.md](setup/ACTIONS_COST_CONTROL.md) |
+| The monthly size check of startup files; the weekly model check | [TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md) |
+
+## Code work
+
+Startup step 4 says who reads [global.md](../directives/global.md): every code session, at its start.
+Its "Code work" table names the file for each kind of code work.
 
 ## Words
 

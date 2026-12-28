@@ -24,13 +24,19 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
   a statement starting `DROP`, `DELETE` or `TRUNCATE`; `ALTER TABLE ... DROP
   COLUMN`; `UPDATE` with no `WHERE`; an `EXECUTE` of such a string (function and
   `DO` bodies included; it splits on `;`). `REVOKE` does not fire it.
-  - A project thread, Cowork session or Routine cannot draw the form; the call
-    times out at 60 s. Terminal and claude.ai chat can.
+  - A project thread draws the form on the web and in the Claude desktop app, for
+    the user with that thread open; so do claude.ai chat and the terminal. The
+    phone app's threads, Cowork, Routines and scheduled runs do not. Unanswered,
+    the call times out at 60 s.
   - **The form stays:** never `skip_elicitations`; nothing answers the form for the user.
-  - A migration the detector would stop is never applied from a project thread. The thread finishes the rest (committed file in the PR, header,
-    inverse, scratch-database proof where kept) and hands the user ONE line for
-    a claude.ai chat with the Supabase connector (or the terminal with
-    `.mcp.json`): `Apply migration <path> from <owner>/<repo> at <commit> to
+  - The thread finishes the rest first (committed file in the PR, header, inverse,
+    scratch-database proof where kept), then asks for the migration (below),
+    saying to keep this thread open on a computer and answer the form within 60
+    seconds. On the user's yes, the thread itself calls `apply_migration`, never
+    a spawned agent.
+  - A timeout: check `list_migrations`, never retry unasked. With no row, or when
+    the user has no computer, hand over ONE line for a claude.ai chat with the
+    Supabase connector (or the terminal with `.mcp.json`): `Apply migration <path> from <owner>/<repo> at <commit> to
     Supabase project "<name>" with apply_migration (name <migration_name>),
     answer the confirmation, then report the result and run <the header's check>.`
   - Fallback: the Dashboard SQL Editor with the SQL unchanged; the committed file

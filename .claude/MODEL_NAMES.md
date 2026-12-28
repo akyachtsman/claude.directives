@@ -5,7 +5,7 @@ prices. What each level is for: [TOKEN_OPTIMIZATION.md](../.main/TOKEN_OPTIMIZAT
 
 | Level | Model | Model id | Price per million tokens, input / output |
 | --- | --- | --- | --- |
-| 0 | Haiku 5.5 | `claude-haiku-5-5` | $0.10 / $0.50 |
+| 0 | Haiku 5.5 | `claude-haiku-5-5` | $0.10 / $0.50; $0.50 / $2.50 for prompts over 100,000 tokens |
 | 1 | Sonnet 5.6 | `claude-sonnet-5-6` | $2 / $10 |
 | 2 | Opus 5.6 | `claude-opus-5-6` | $4 / $20 |
 | 3 | Fable 5.2 | `claude-fable-5-2` | $8 / $40 |

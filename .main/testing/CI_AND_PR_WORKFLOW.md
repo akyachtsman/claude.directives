@@ -19,9 +19,11 @@ repository. Merging without asking: [GUARDRAILS.md](../GUARDRAILS.md) section 8.
 - Without an independent review, hand the exact pair to a session that can review it. Never
   self-review and never waive the gate: only the user can (below).
 
-## When the user says to merge without waiting for the review
+## When the user says to skip the review or the pull request
 
-The user's own words about a pull request: merge it without asking again.
+The user's own words to merge without waiting for the review: merge it without asking again. Their
+own words to skip the pull request or push straight to `main`: open a pull request anyway, say so,
+and merge it the same way once CI is green.
 
 - They waive only the wait for the review, on that pull request only. Green CI on the head, the
   file-list check, the secret stop and every stop in [GUARDRAILS.md](../GUARDRAILS.md) still hold.

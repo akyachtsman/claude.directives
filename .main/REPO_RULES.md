@@ -82,8 +82,8 @@ Read [RULE_WRITING.md](RULE_WRITING.md) before proposing, writing, changing, mov
 - The shared rule files have one keeper, the project `code.DIR`, whose repository this is.
 - Work, a finding or a request for another project, the keeper included, goes to that project as a
   direct message. Read [PROJECT_MESSAGES.md](PROJECT_MESSAGES.md) before sending or answering one.
-- Never commit directly to `main`. Each project names its reviewer
-  ([CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md)).
+- Never commit directly to `main`, even when the user asks for it. What to do then, and who
+  reviews: [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
 
 ## 8. Named exceptions
 

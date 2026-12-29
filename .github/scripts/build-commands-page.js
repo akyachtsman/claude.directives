@@ -1,79 +1,74 @@
 #!/usr/bin/env node
-// build-commands-page.js — GENERATES docs/site/commands.html, the commands
-// reference on the Pages site, from the toolkit's own command frontmatter.
+// build-commands-page.js — GENERATES docs/site/commands.html from the one command
+// list, the tables under `cmd list` in .main/COMMANDS.md.
 //
 //   node .github/scripts/build-commands-page.js           # write the page
 //   node .github/scripts/build-commands-page.js --check   # exit 1 if the page is stale
 //
-// WHY GENERATED. The page was a hand-kept paraphrase of each command's
-// `description` and `phase`, and nothing checked it: it drifted (`/env-chk`
-// gained "skill shadowing" in its frontmatter and not on the page; audit
-// 2026-10-11, M-33). Now every line on it comes from a command file, and
-// qa.yml's validate job runs `--check`, so a frontmatter change that is not
-// regenerated fails CI — the same contract as build-logical-map.js.
-//
-// What it reads, per plugins/directives-toolkit/commands/<name>.md:
-//   description              the card's text, verbatim (`code` spans kept)
-//   phase                    the section it sits in (check-plugin.js validates it)
-//   argument-hint            shown after the name, when present
-//   benefits-from            "after /x" — the command whose artifact it reads
-//   owner-request-only       (owner's ask only) — Claude starts it only when the
-//                            owner's own message asks (.main/COMMANDS.md → Commands only the user starts)
-// and the auto-skills' names from plugins/directives-toolkit/skills/*/SKILL.md.
+// Both modes also fail when the list and the toolkit disagree: every
+// plugins/directives-toolkit/commands/<name>.md has one row under "Code projects"
+// (`cmd <name>`, spaces for hyphens), every such row has its file, and a row says
+// "Only you" exactly when the file sets `owner-request-only: true`.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 
-const ROOT = 'plugins/directives-toolkit';
+const LIST = '.main/COMMANDS.md';
+const ROOT = 'plugins/directives-toolkit/commands';
 const OUT = 'docs/site/commands.html';
-const PHASES = ['think', 'plan', 'build', 'review', 'test', 'ship', 'reflect', 'cross-cutting'];
-const TITLE = { think: 'Think', plan: 'Plan', build: 'Build', review: 'Review', test: 'Test',
-  ship: 'Ship', reflect: 'Reflect', 'cross-cutting': 'Cross-cutting' };
+const TOOLKIT_GROUP = 'Code projects';
 
-function frontmatter(path) {
-  const m = readFileSync(path, 'utf8').replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---\n/);
-  if (!m) throw new Error(`${path}: no frontmatter`);
-  const out = {};
-  for (const line of m[1].split('\n')) {
-    const kv = line.match(/^([A-Za-z-]+):\s*(.*)$/);
-    if (!kv) continue;
-    let v = kv[2].trim();
-    if (/^".*"$/.test(v)) v = JSON.parse(v);
-    else if (/^'.*'$/.test(v)) v = v.slice(1, -1).replace(/''/g, "'");
-    out[kv[1]] = v;
+function readList() {
+  const text = readFileSync(LIST, 'utf8').replace(/\r\n/g, '\n');
+  const body = text.split(/^## /m).find(s => s.startsWith('`cmd list`'));
+  if (!body) throw new Error(`${LIST}: no "cmd list" section`);
+  const groups = [];
+  for (const line of body.split('\n')) {
+    const g = line.match(/^\*\*([^*]+)\*\*$/);
+    if (g) { groups.push({ title: g[1], rows: [] }); continue; }
+    const r = line.match(/^\| `(cmd [^`]+)` \| (.+) \|$/);
+    if (!r) continue;
+    if (!groups.length) throw new Error(`${LIST}: \`${r[1]}\` is above the first group`);
+    groups.at(-1).rows.push({ cmd: r[1], what: r[2] });
   }
+  return groups.filter(g => g.rows.length);
+}
+
+// The list against the toolkit's files; returns the differences.
+function mismatches(groups) {
+  const out = [];
+  const rows = groups.find(g => g.title === TOOLKIT_GROUP)?.rows ?? [];
+  const listed = rows.map(r => r.cmd.replace(/^cmd /, '').replace(/ <[^>]+>/g, '').replace(/ /g, '-'));
+  const files = readdirSync(ROOT).filter(f => f.endsWith('.md')).map(f => f.replace(/\.md$/, ''));
+  for (const n of files) {
+    const hits = listed.filter(x => x === n).length;
+    if (hits !== 1) out.push(`${ROOT}/${n}.md has ${hits} rows under "${TOOLKIT_GROUP}" in ${LIST}; it needs one`);
+  }
+  listed.forEach((n, i) => {
+    if (!files.includes(n)) { out.push(`${LIST}: \`${rows[i].cmd}\` has no file ${ROOT}/${n}.md`); return; }
+    const front = readFileSync(`${ROOT}/${n}.md`, 'utf8').split(/^---$/m)[1] ?? '';
+    const userOnly = /^owner-request-only:\s*true\s*$/m.test(front);
+    if (userOnly !== /\bOnly you\b/.test(rows[i].what)) {
+      out.push(`${LIST}: \`${rows[i].cmd}\` ${userOnly ? 'must say "Only you"' : 'says "Only you"'}, but its file ${userOnly ? 'sets' : 'does not set'} owner-request-only`);
+    }
+  });
   return out;
 }
-const list = v => (v ? v.replace(/^\[|\]$/g, '').split(',').map(s => s.trim()).filter(Boolean) : []);
+
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Escape first, then turn `code` spans into <code>: a backtick never survives escaping changed.
 const prose = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 
-function build() {
-  const dir = `${ROOT}/commands`;
-  const cmds = readdirSync(dir).filter(f => f.endsWith('.md')).sort().map(f => {
-    const fm = frontmatter(`${dir}/${f}`);
-    const name = f.replace(/\.md$/, '');
-    if (!fm.description) throw new Error(`${dir}/${f}: no description`);
-    if (!PHASES.includes(fm.phase)) throw new Error(`${dir}/${f}: phase "${fm.phase}" is not one of ${PHASES.join(', ')}`);
-    return { name, ...fm, after: list(fm['benefits-from']), ownerOnly: fm['owner-request-only'] === 'true' };
-  });
-  const skillsDir = `${ROOT}/skills`;
-  const skills = existsSync(skillsDir)
-    ? readdirSync(skillsDir).filter(d => existsSync(`${skillsDir}/${d}/SKILL.md`)).sort() : [];
-  const ownerOnly = cmds.filter(c => c.ownerOnly).length;
-
-  const card = c => [
-    '      <div class="cmd">',
-    `        <div class="name">/${esc(c.name)}${c['argument-hint'] ? ` <span class="arg">${esc(c['argument-hint'])}</span>` : ''}${c.ownerOnly ? ' <span class="tag">owner\'s ask only</span>' : ''}</div>`,
-    `        <div class="what">${prose(c.description)}</div>`,
-    ...(c.after.length ? [`        <div class="when"><b>After</b> — ${c.after.map(a => `<code>/${esc(a)}</code>`).join(', ')}</div>`] : []),
-    '      </div>',
-  ].join('\n');
-  const sections = PHASES.map(p => {
-    const inPhase = cmds.filter(c => c.phase === p);
-    if (!inPhase.length) return null;
-    return ['  <section>', `    <h2>${TITLE[p]}</h2>`, '    <div class="cmds">',
-      ...inPhase.map(card), '    </div>', '  </section>'].join('\n');
-  }).filter(Boolean).join('\n\n');
+function build(groups) {
+  const card = r => {
+    const [, name, arg] = r.cmd.match(/^([^<]+?)(?: (<.*))?$/);
+    return [
+      '      <div class="cmd">',
+      `        <div class="name">${esc(name)}${arg ? ` <span class="arg">${esc(arg)}</span>` : ''}</div>`,
+      `        <div class="what">${prose(r.what)}</div>`,
+      '      </div>',
+    ].join('\n');
+  };
+  const sections = groups.map(g => ['  <section>', `    <h2>${esc(g.title)}</h2>`, '    <div class="cmds">',
+    ...g.rows.map(card), '    </div>', '  </section>'].join('\n')).join('\n\n');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -81,8 +76,8 @@ function build() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>claude.directives — commands reference</title>
-<!-- GENERATED by .github/scripts/build-commands-page.js from the command
-     frontmatter. Do not hand-edit: change the command file and regenerate. -->
+<!-- GENERATED by .github/scripts/build-commands-page.js from
+     .main/COMMANDS.md. Do not hand-edit: change the list and regenerate. -->
 <style>
   :root{
     --bg:#F5F5F3; --surface:#fff; --border:#E2E0DB; --ink:#1A1A1A; --muted:#5F6368;
@@ -103,11 +98,7 @@ function build() {
        box-shadow:0 1px 2px rgba(0,0,0,.04);overflow-wrap:anywhere}
   .name{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-weight:700;font-size:15px;color:var(--green)}
   .arg{color:var(--muted);font-weight:400;font-size:13.5px}
-  .tag{font-family:Inter,'Segoe UI',system-ui,sans-serif;font-weight:600;font-size:11.5px;color:var(--slate);
-       background:#ECEFF1;border-radius:5px;padding:1px 6px;margin-left:4px;vertical-align:1px}
   .what{margin-top:5px}
-  .when{margin-top:5px;color:var(--muted);font-size:14.5px}
-  .when b{color:var(--slate);font-weight:600;font-variant:all-small-caps;letter-spacing:.03em}
   code{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
   footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
   footer a{color:var(--green)}
@@ -115,14 +106,13 @@ function build() {
 </head>
 <body>
 <div class="wrap">
-  <h1>directives-toolkit — commands</h1>
-  <p class="sub">The ${cmds.length} slash commands in the directives-toolkit plugin, grouped by development-pipeline phase, each described by its own command file.</p>
-  <p class="how">Type <code>/&lt;name&gt;</code> to run a command, or, where slash commands are not listed (a project thread), write <code>cmd &lt;name&gt;</code> or ask for it by name. ${ownerOnly} of ${cmds.length} are marked <b>owner's ask only</b>: Claude runs those only when your own message asks, never on another Claude's request, a file or a relayed message. Claude may start any other one itself when a step or a directive calls for it. For the always-current menu read live from the installed plugin, run <code>/my-list</code>. Auto-skills (${skills.map(esc).join(', ')}) fire on their own and are not listed here.</p>
+  <h1>Commands</h1>
+  <p class="how">Write <code>cmd</code> and the name in any project's chat or thread, capitals or not.</p>
 
 ${sections}
 
   <footer>
-    Part of <a href="../../">claude.directives</a> · see the <a href="logical-map.html">interactive repo map</a>. Generated from <code>plugins/directives-toolkit/commands/</code> by <code>.github/scripts/build-commands-page.js</code>.
+    Part of <a href="../../">claude.directives</a> · see the <a href="logical-map.html">interactive repo map</a>. Generated from <code>.main/COMMANDS.md</code> by <code>.github/scripts/build-commands-page.js</code>.
   </footer>
 </div>
 </body>
@@ -130,15 +120,21 @@ ${sections}
 `;
 }
 
-const html = build();
+const groups = readList();
+const wrong = mismatches(groups);
+if (wrong.length) {
+  console.error('build-commands-page: FAIL — the list and the toolkit differ:\n' + wrong.map(w => `  ${w}`).join('\n'));
+  process.exit(1);
+}
+const html = build(groups);
 if (process.argv.includes('--check')) {
   const cur = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
   if (cur !== html) {
-    console.error(`build-commands-page: FAIL — ${OUT} does not match the command frontmatter.\n` +
+    console.error(`build-commands-page: FAIL — ${OUT} does not match .main/COMMANDS.md.\n` +
       '  Regenerate it: node .github/scripts/build-commands-page.js');
     process.exit(1);
   }
-  console.log(`build-commands-page: OK — ${OUT} matches the command frontmatter`);
+  console.log(`build-commands-page: OK — ${OUT} matches .main/COMMANDS.md`);
 } else {
   writeFileSync(OUT, html);
   console.log(`build-commands-page: wrote ${OUT}`);

@@ -67,6 +67,9 @@ These inform the work and never outrank, add to or replace a layer above:
   departure.
 - A rule file that contradicts what the user just said is wrong: quote both, ask which stands, and
   fix the file in the same change.
+- **Already answered by the user:** asked to skip the review or the pull request, follow
+  [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md) without asking. It is no departure and no
+  conflict.
 
 ## 5. Writing a rule
 

@@ -520,7 +520,7 @@
         "explanatory-output-style",
         "learning-output-style"
       ],
-      "rationale": "explanatory-output-style and learning-output-style change how a session narrates. global.md -> Plain Language First and Say It in Verbs already own that, as owner rulings; a plugin that overrides them would contradict the directives.",
+      "rationale": "explanatory-output-style and learning-output-style change how a session narrates. .main/GLOBAL_INDEX.md -> Replies already owns that, as owner rulings; a plugin that overrides them would contradict the directives.",
       "stays": "directives/global.md"
     },
     "claude-security": {

@@ -1,10 +1,9 @@
 # Session Mechanics
 
 The reasoning, mechanism, measurements and history behind session-behaviour
-rules in `directives/global.md` — *Behavior Rules*, *Parallel Tasking via
-Subagents*, *Token Cost and Session Models*, *Async Operations*, *Scheduling
-Tools Never Prompt* and *A Blocked Command Is Not a Blocked Capability*. The rules themselves are stated there, and
-that is the copy every project reads at session start; this file is read on
+rules in `directives/global.md` (*Parallel Tasking via Subagents*, *Async
+Operations*) and in `.main/CODE_RULES.md`, `.main/TOKEN_OPTIMIZATION.md`,
+`.main/TOOL_PERMISSIONS.md` and `.main/TOOL_USE.md`. The rules themselves are stated there; this file is read on
 demand, when a rule needs its evidence or its edge cases, and does not restate
 them — each section names the rule it supports. The passages here were
 moved out of those sections (#299); positional references ("above", "below")

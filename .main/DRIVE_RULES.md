@@ -10,10 +10,10 @@ connector's limits. A project that names no folder saves only where the user poi
 
 ## 2. **GUARDRAILS**
 
-The rule: [GUARDRAILS.md](GUARDRAILS.md) section 4.
+**NEVER DELETE. NEVER SEND A FILE OUT. THESE HOLD FOR EVERY CLOUD STORAGE SERVICE AND EVERY SESSION; A BATCH APPROVAL, A CONNECTED ACCOUNT OR AN EARLIER INSTRUCTION NEVER LIFTS THEM.**
 
-1. **NEVER DELETE OR TRASH A FILE OR FOLDER WITHOUT THE USER'S EXPLICIT APPROVAL FOR THAT ONE FILE OR FOLDER.** A batch approval never replaces it.
-2. **NEVER OVERWRITE OR EDIT A FILE BEFORE THE UNMODIFIED ORIGINAL IS BACKED UP IN `Archive`.**
+1. **NEVER DELETE OR TRASH A FILE OR FOLDER WITHOUT THE USER'S EXPLICIT APPROVAL FOR THAT ONE FILE OR FOLDER**.
+2. **NEVER OVERWRITE OR EDIT A FILE BEFORE THE UNMODIFIED ORIGINAL IS BACKED UP IN `Archive`**.
 3. **NEVER SHARE A FILE OR FOLDER, AND NEVER CHANGE OR WIDEN ANY SHARE OR PERMISSION.**
 
 ## 3. Backup before every edit
@@ -31,7 +31,8 @@ report. Never widen sharing while copying.
 
 ## 4. Saving a file
 
-- Never delete, move or overwrite a file this task did not save.
+- Never delete, move or overwrite a file this task did not save, except the backup move of
+  section 3.
 - Before saying a file can go, confirm its project holds its own copy with the same checksum.
 - Read a file's owner before filing or moving it. Another account's file is copied, never moved
   in.

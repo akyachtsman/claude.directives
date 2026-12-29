@@ -9,11 +9,6 @@
   `https://raw.githubusercontent.com/akyachtsman/claude.directives/main/<path>`,
   or the same `<path>` in a git copy when that URL fails (→ *Session Start*).
 
-## Identity
-- User: akyachtsman
-- Email: akyachtsman@gmail.com
-- GitHub: https://github.com/akyachtsman
-
 ## Session Start
 1. Read the shared index (`.main/GLOBAL_INDEX.md`), the project index it names, then the
    files they route the work to: this file always, each other directive only when the
@@ -35,7 +30,8 @@
 ## Skill Bootstrap
 - The toolkit (commands, auto-skills, agents, guard hooks) is the **`directives-toolkit` plugin**.
 - **Verify at start:** `directives-toolkit:*` commands resolve and the QA agents
-  exist. Missing: fix the setup script; never hand-fetch files.
+  exist. Missing: fix the setup script; never hand-fetch files. An older toolkit:
+  `.main/COMMANDS.md`.
 - Commands invoke as `/env-chk`, `/refresh-repo`; agents as `directives-toolkit:*`.
 - Monitors: docs/standards/automations.md. CI and Codex triage: docs/standards/ci-triage.md.
 - Installing, enabling and updating it: `.main/setup/TOOLKIT_AND_LAYOUT.md`.

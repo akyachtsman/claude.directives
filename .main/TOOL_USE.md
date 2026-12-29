@@ -49,8 +49,9 @@ Reach a site or an account by these routes, in order, before asking the user for
 ## 5. A refused command
 
 The user works in a browser chat only. Never ask the user to run a terminal
-command, except the lines [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) gives for the Browser
-Assistant itself.
+command, except the lines [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) and
+[BROWSER_ASSISTANT_REBUILD.md](setup/BROWSER_ASSISTANT_REBUILD.md) give for the Browser Assistant
+itself.
 
 | Why it was refused | What it means | What a session may do |
 | --- | --- | --- |

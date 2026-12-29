@@ -73,7 +73,7 @@ Execute in order:
 
 4. **Optional — competitive discovery fan-out** (only if the user opted in at
    step 1). Spawn parallel worker agents **in one batch so they run concurrently**
-   (Agent tool `general-purpose` with web access and `model: sonnet` — each judges a
+   (Agent tool `general-purpose` with web access and the level-1 model — each judges a
    site against a rubric, per `.main/TOKEN_OPTIMIZATION.md` section 4 — or the
    `deep-research` skill),
    **one per target site** (~6–10 of the most popular sites in this app's

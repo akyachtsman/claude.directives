@@ -28,9 +28,9 @@ the environment setup script, enabled in `.claude/settings.json`).
 
 ## Project-Specific Commands
 
-Document the project's validation commands in its `CLAUDE.md` (e.g. HTML and
-workflow-YAML validation, plus lint/tests where applicable) — agents run these as
-part of review.
+The project's validation commands (e.g. HTML and workflow-YAML validation, plus
+lint/tests where applicable) are in its `.main/PROJECT.md` → Required Commands;
+agents run these as part of review.
 
 ## Spec-Driven Development (`/sdd-loop`)
 

@@ -13,8 +13,9 @@ prices. What each level is for: [TOKEN_OPTIMIZATION.md](../.main/TOKEN_OPTIMIZAT
 - Level 3 uses Fable 5.1 (`claude-fable-5-1`, $10 / $50) where the model picker does not offer
   Fable 5.2.
 - When a new model ships or a price changes, update this file in one pull request and change no
-  other rule file. The weekly model check ([TOKEN_CHECKUP.md](TOKEN_CHECKUP.md)) checks this
-  file.
+  other rule file, except the short name in the frontmatter of the toolkit agents `test-verifier` and
+  `pr-readiness-reviewer`, which run on level 1. The weekly model check
+  ([TOKEN_CHECKUP.md](TOKEN_CHECKUP.md)) checks this file.
 
 ## Claude platform
 

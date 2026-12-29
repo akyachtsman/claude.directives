@@ -24,10 +24,11 @@ to read for each kind of work. Read a file only when the work needs it.
 | Insurance | `claude.insurance` | `CLAUDE.md` | A web app |
 | Trading | `claude.trading` | `CLAUDE.md` | A web app |
 | Property | `claude.prop` | `CLAUDE.md` | A web app |
+| code.DIR | `claude.directives` | `CLAUDE.md` | These rules and the toolkit |
 
 - Every project but chat.EA is a code project, as is every repository `/new-repo` bootstraps.
 - A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
-  its named exceptions ([REPO_RULES.md](REPO_RULES.md)).
+  its named exceptions.
 - When the project cannot be identified, use the shared rules and ask only if routing matters.
 
 ## Read before the work
@@ -40,7 +41,6 @@ A file can name another: read that one only when its own condition is met.
 | --- | --- |
 | Starting, titling and closing a thread; a thread that waits | [THREADS.md](THREADS.md) |
 | Models, thread levels, token use and helpers | [TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md) |
-| A `cmd` command | [COMMANDS.md](COMMANDS.md) |
 | Tools, connectors, reaching a site or an account | [TOOL_USE.md](TOOL_USE.md) |
 | A scheduled task | [SCHEDULED_TASKS.md](SCHEDULED_TASKS.md) |
 | Writing an email draft, and every other message to a person | [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) |

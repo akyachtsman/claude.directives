@@ -1,6 +1,6 @@
 // One home for each rule (.main/RULE_WRITING.md section 2). The five directives and
 // the .main/ files are read by the same code sessions, so a rule written in both
-// drifts and the older copy wins. Four checks:
+// drifts and the older copy wins. Five checks:
 //   1. A section listed in POINTERS stays a pointer: its body names its home
 //      file and holds at most MAX_POINTER_LINES non-blank lines. A section in
 //      MOVED has no heading left: its name stays in the "Sections that moved"
@@ -11,6 +11,8 @@
 //   3. Every .main/ file is routed: the shared index or directives/global.md
 //      names it, so no rule sits in a file nothing sends a session to.
 //   4. No directive calls the user "the owner" (.main/GLOBAL_INDEX.md → Words).
+//   5. The guardrails .main/GUARDRAILS.md repeats from their home files are word
+//      for word the same in both (.main/RULE_WRITING.md section 2, "The repeats").
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
@@ -161,10 +163,26 @@ for (const file of directives) {
   });
 }
 
+// 5. The repeated guardrails. The capital lines are compared; a plain bullet under
+// them in the home file is that file's own detail.
+const REPEATS = {
+  '3. **EMAIL GUARDRAILS**': '.main/EMAIL_DRAFTING.md',
+  '4. **DRIVE GUARDRAILS**': '.main/DRIVE_RULES.md',
+};
+for (const [heading, home] of Object.entries(REPEATS)) {
+  const capitals = (file, h) => (sectionBody(readFileSync(file, 'utf8'), h) || [])
+    .map((l) => l.trim()).filter((l) => /^(\d+\. )?\*\*/.test(l));
+  const here = capitals('.main/GUARDRAILS.md', heading);
+  const there = capitals(home, '2. **GUARDRAILS**');
+  if (!here.length || !there.length) { fail(`guardrails "${heading}": none found in .main/GUARDRAILS.md or ${home}`); continue; }
+  for (const l of here.filter((x) => !there.includes(x))) fail(`${home} lacks or rewords a guardrail of .main/GUARDRAILS.md: "${l.slice(0, 90)}"`);
+  for (const l of there.filter((x) => !here.includes(x))) fail(`.main/GUARDRAILS.md lacks or rewords a guardrail of ${home}: "${l.slice(0, 90)}"`);
+}
+
 if (failed) {
   console.error(`${failed} one-home failure(s).`);
   process.exit(1);
 }
 console.log(`OK: ${Object.values(POINTERS).reduce((n, s) => n + Object.keys(s).length, 0)} pointer sections, ` +
   `${Object.values(MOVED).flat().length} moved sections, every .main/ file routed, ` +
-  `no directive sentence restates a .main/ file, no "owner" for the user.`);
+  `no directive sentence restates a .main/ file, no "owner" for the user, repeated guardrails identical.`);

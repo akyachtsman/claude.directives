@@ -6,7 +6,7 @@ model: inherit
 color: magenta
 ---
 
-Read `CLAUDE.md` and the project's imported `data.md` first; the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). Every project value —
+Read `.main/PROJECT.md`, the file the project index routes database work to, and the imported `data.md` first (a project not split yet: `CLAUDE.md`); "`CLAUDE.md`" below means those project files. Every project value —
 Supabase ref, table/column names, script paths, required secrets — comes from there.
 
 ## When to invoke

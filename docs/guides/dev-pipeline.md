@@ -15,8 +15,8 @@ importing only *methods* that fit the constraint below:
   **deliberately not adopted** — it is a local runtime the constraint below
   rules out.
 
-> **Constraint that governs every choice here:** the OWNER is browser-only —
-> he has no terminal, so nothing may depend on him running a command
+> **Constraint that governs every choice here:** the user is browser-only,
+> with no terminal, so nothing may depend on the user running a command
 > (`.main/TOOL_USE.md` → *5. A refused command*). The session
 > has a terminal and git. The site has no build by default; a CI build is a
 > per-project opt-in, and a step that reads the site reads the deployed build
@@ -60,7 +60,7 @@ specs/<slug>/
   design.md      ← 5 Build (/design-intake look-gate → tokens.css + components.css)
 .agent-reports/  ← 6 Review + 7 Test (repo-root, written by the agents:
                    code-review-report.md, security-review-report.md,
-                   test-report.md, ui-test-report.md — see CLAUDE-template.md)
+                   test-report.md, ui-test-report.md — see test.md)
                  ← 8 Ship writes no file: the PR and update-pages' reported
                    live check are the record
 learnings.jsonl  ← 9 Reflect (repo-root, append-only + compaction, auto-consulted)
@@ -203,8 +203,8 @@ complete, nothing to toggle or forget. Nothing here asks the owner for a
 terminal: his only setup step is the one-time env setup-script paste.
 
 What `/new-repo` scaffolds in **every** project:
-- `CLAUDE.md` (from `CLAUDE-template.md`) + the five directive URLs + per-project
-  `styles/` (`tokens.css` + `components.css`, set by `/design-intake`);
+- `CLAUDE.md` (from `CLAUDE-template.md`), with the five directive URLs, and
+  `.main/` (from `templates/project/`) + per-project `styles/` (`tokens.css` + `components.css`, set by `/design-intake`);
   `index.html` is not scaffolded — the first build writes it
 - the `directives-toolkit` plugin (so `env-chk`, the `push-gate` hook, `my-list`, … resolve)
 - the standard workflows — **two unconditionally**: `qa.yml` and `qa-live.yml`
@@ -212,12 +212,12 @@ What `/new-repo` scaffolds in **every** project:
   `cron-notify.yml` is added only when the project has a scheduled task, owner
   ruling 2026-10-10)
 - **plus `pages-deploy.yml` on an Actions-source project only** (it IS the
-  deploy: filter, publish, retry, assert): add its `Pages Deploy` watcher to
-  `qa-live.yml` and list it in the `REQUIRED` file; **branch-source** → do not install it (`cicd-setup.md` → *9d-bis — Pages Deploy (Actions-source only)*).
+  deploy: filter, publish, retry, assert): add `Pages Deploy` to the
+  `qa-live.yml` caller's watch list; **branch-source** → do not install it (`cicd-setup.md` → *9d-bis — Pages Deploy (Actions-source only)*).
   This is the single exception to "no opt-in modules" above, and the condition
   is a fact about the project's Pages source rather than a toggle anyone chooses
-- the Playwright kit (`.github/scripts/ui-tests/`) and the guardrail scripts
-  (`.github/scripts/`: `check-contrast.js` and the rest `qa.yml` names); the
+- the Playwright kit (`.github/scripts/ui-tests/`) and the scripts a
+  directive names (`.github/scripts/`: `browser-ladder.js`, `check-contrast.js`); the
   scheduled-job scripts (`notify-email.js`, `notify-task.js`, `package.json`)
   come with `cron-notify.yml`, only when the project has a scheduled task
 
@@ -239,37 +239,3 @@ and, if any is missing, emits a GitHub Actions **notice** and exits 0 — a
 not-yet-configured repo surfaces a clear message instead of a cryptic
 scheduled-job crash. (Design is the **house style** every project starts from —
 see `design.md` and `docs/guides/design-tooling.md`; a project's own palette only by owner ruling.)
-
-## Implementation status
-
-- **Phase 1 — structure (done):** `phase` + `benefits-from` frontmatter on all
-  commands/skills; `check-plugin.js` validates phase + chain resolution;
-  `/my-list` ordered by phase; this spec.
-- **Phase 2 — the bookends (done):** `/diagnose` (Think → `brief.md`) and
-  `/learn` (Reflect → `learnings.jsonl`); `sdd-loop` now declares
-  `benefits-from: [kickoff, diagnose]`.
-- **Phase 3 — harden the middle (done):** `global.md` gains *evidence before
-  assertions* (verification-before-completion) and *receiving review feedback*
-  (anti-sycophancy); `test.md` gains the *circuit breakers* (attempt cap +
-  runaway-diff stop); `pr-readiness-reviewer` gains the *evidence-currency*
-  staleness gate; `sdd-loop` tasks gain 2–5 min sizing + no-placeholder
-  self-review; `sdd-loop` plan gains the one adaptive plan-review pass (fresh
-  subagent scores `plan.md`, revises under ~8, forces data-flow/failure-mode).
-- **Phase 4 — complete standard scaffold (done):** no opt-in toggle — `/new-repo`
-  scaffolds the full set (all standard workflows + Playwright kit;
-  `keepalive.yml` is excluded, `cicd-setup.md` Step 9f). Since 2026-10-10 (owner ruling) the scheduled
-  job and its scripts are added only when a project has a scheduled task.
-  Once installed, the email kit is active, with a config-guard notice in
-  `notify-task.js`; its secrets are needed only if the project sends email. See "Complete standard scaffold" above.
-- **Design — per-project generative (done; superseded 2026-10-19 by the entry below):** the fixed company design system
-  (10 themes, parity/contrast/theme-contract CI, `design-system.html`) is retired;
-  `design.md` is now a thin method, `/design-intake` establishes each project's
-  own `styles/tokens.css` + `styles/components.css` via `frontend-design` + Stitch,
-  and the WCAG guardrail ships per-project. The migration plan, now implemented,
-  is in git history (removed in batch C, R12).
-- **Design — one house style (2026-10-19):** the owner made the RSO project's UI
-  standard the house style for every project. `directives/design.md` now carries
-  its words, icons, components and patterns, and `templates/styles/` carries its
-  palette, components and shared page script (`components.js`, #471); `/design-intake` adopts them and imports a palette
-  only by owner ruling. Where each project still breaks it: its own
-  `DESIGN-GAPS.md`.

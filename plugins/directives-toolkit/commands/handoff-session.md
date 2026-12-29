@@ -3,10 +3,10 @@ description: "Write a delta-only handoff for a fresh session."
 phase: reflect
 ---
 
-In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
 Produce a session handoff as a **paste-ready chat message** — never write a
-handoff file (anything durable belongs in CLAUDE.md, not a sidecar that goes
+handoff file (anything durable belongs in the rule file that owns it, not a sidecar that goes
 stale the moment the repo changes).
 
 ## 0. The only test for including anything
@@ -60,7 +60,7 @@ user has not answered, positions taken but not recorded) comes first; an empty
 section is dropped rather than left blank. Nothing pending means the one-line
 block from §0 with no sections at all — never a status summary, which the repo
 states better than a paraphrase can. No header restates a standing instruction:
-the receiving session reads CLAUDE.md and the directives at Session Start.
+the receiving session reads the rules its index routes at Session Start.
 
 ```text
 ════════════════════ SESSION HANDOFF — <repo-name> ════════════════════
@@ -98,15 +98,14 @@ Framing rules for UNRESOLVED items — the part that makes a handoff usable:
   in the chat reply, outside the block: the user sends `cmd refresh repo` in
   the receiving session or thread.
 
-Self-check every line against §0. If it's already in CLAUDE.md, the README, a
-workflow file, **a PR body, a commit message, an issue thread, the diff**, or an
-imported directive (`global.md`, `git.md`, `test.md`, `design.md`, `data.md`),
-drop it — or move it THERE and drop it. Restating a merged PR's reasoning is the
+Self-check every line against §0. If it's already in a rule file (`CLAUDE.md`,
+`.main/`, a directive), the README, a workflow file, **a PR body, a commit
+message, an issue thread or the diff**, drop it — or move it THERE and drop it. Restating a merged PR's reasoning is the
 single most common way this command bloats. Never paraphrase a directive rule,
 in an item or a header: the receiving session treats the paraphrase as
 authoritative and skips the live text (observed 2026-07-22, a stale paraphrase
 of `git.md`'s merge-authorization rule mis-applied until the source was read). A
-decision about a directive's *application* to this repo goes in CLAUDE.md.
+decision about a directive's *application* to this repo goes in the project's `.main/` file that owns it.
 
 ## 3. Leave the remote clean (hard exit gate)
 Re-run `git ls-remote --heads origin 'refs/heads/claude/*'` as the last act

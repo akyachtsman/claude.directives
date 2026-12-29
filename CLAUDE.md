@@ -1,15 +1,15 @@
 # CLAUDE.md — Internal Repo Operations
 
 > This file is **internal-only**. It governs sessions working *inside* this repo.
-> It is **not** imported downstream. The exported, company-wide directives that
-> other repos inherit live in `directives/` (`global.md`, `git.md`, `design.md`,
-> `test.md`, `data.md`).
+> It is **not** imported downstream. The shared rules that other repos inherit
+> live in `.main/` (index `.main/GLOBAL_INDEX.md`), and the five code directives
+> in `directives/`.
 
 ## Purpose
 `claude.directives` is the single, consolidated home for the company-wide agent
 standard. It merges the three former repos — `claude.global.directives`,
 `claude.design.directives`, and `claude.test.directives` — into one repo. The
-substance that downstream projects inherit lives in `directives/`; this file
+substance that downstream projects inherit lives in `.main/` and `directives/`; this file
 covers only how to operate *on this repo*.
 
 **Standing upkeep mandate (owner ruling, 2026-10-12).** This repo tracks Claude itself. Keep the scaffolding
@@ -79,21 +79,17 @@ Repo-specific delta:
    Never let it delay the user's actual request — skip or defer if a task is
    already queued.
 
-## Opus-Start List (owner ruling, 2026-11-16)
+## Level-2 list (owner ruling, 2026-11-16)
 `.main/TOKEN_OPTIMIZATION.md` applies here unchanged. Besides `investigate`, `design` and
 `negotiate`, these start on level 2:
-- CI and workflow redesign
-- Cross-repo rule rewrites
+- `ci`: CI and workflow redesign
+- `rules-rewrite`: a rule rewrite across repositories
 
 Everything else (refresh PRs, UI moves, docs, config, PR upkeep) stays on level 1.
 
 ## Escalation rules
 `.main/GUARDRAILS.md` section 2 and `.main/CODE_RULES.md` section 5 apply here unchanged,
 all of them. No repo-specific additions.
-
-`.main/REPO_RULES.md` section 4 applies here too: a rules file in this repo that contradicts
-what the user just said is wrong; quote both, **ask which stands**, and fix the record in the
-same change once the user has answered.
 
 ## Notifications (owner ruling, 2026-08-23)
 Keep the PR subscription until the PR merges, and never substitute a timer for it: `git.md` → *PR Lifecycle*.

@@ -125,6 +125,5 @@ applying to the live database follows the escalation rules here.
 ## Escalation
 - Stop and ask before adopting any backend other than Supabase, or adding a
   second one alongside it (→ *Preferred Backend*).
-- Stop and ask before disabling RLS on any table.
-- Stop and ask before using the service-role key anywhere a browser can reach it.
-- Stop and ask before committing `.mcp.json` or any key material.
+- Never ask to disable RLS, to use the service-role key where a browser can reach it, or to commit
+  `.mcp.json` or a secret: the sections above forbid all three.

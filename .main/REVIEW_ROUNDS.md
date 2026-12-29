@@ -42,4 +42,5 @@ defect. Who reviews: [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
 ## 5. A review that never answers
 
 Ask for the review once more, wait a stated time, then tell the user what is blocked. Never
-merge without it. Never wait in silence.
+merge without it, unless the user says to
+([CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md)). Never wait in silence.

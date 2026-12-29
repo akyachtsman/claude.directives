@@ -17,4 +17,16 @@ repository. Merging without asking: [GUARDRAILS.md](../GUARDRAILS.md) section 8.
   ([TOKEN_OPTIMIZATION.md](../TOKEN_OPTIMIZATION.md)) and reports to the authoring session.
 - A new commit needs a new review of the new pair.
 - Without an independent review, hand the exact pair to a session that can review it. Never
-  self-review and never waive the gate.
+  self-review and never waive the gate: only the user can (below).
+
+## When the user says to merge without waiting for the review
+
+The user's own words about a pull request: merge it without asking again.
+
+- They waive only the wait for the review, on that pull request only. Green CI on the head, the
+  file-list check, the secret stop and every stop in [GUARDRAILS.md](../GUARDRAILS.md) still hold.
+- A finding already posted is shown to the user before the merge.
+- Tell the user in the same reply that it goes in unreviewed, and record that with the head on the
+  pull request.
+- After the merge, get the review of the merged head and tell the user the outcome. A real finding
+  gets a fix in a new pull request.

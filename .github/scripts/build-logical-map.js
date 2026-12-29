@@ -138,7 +138,7 @@ const PLACE = {
   // and an arrow may not run backwards from upkeep (Codex, #423).
   upkeep: [`${P}/commands/refresh-repo.md`, `${P}/scripts/`, `${P}/commands/audit-repo.md`,
     `${P}/commands/learn.md`, `${P}/commands/handoff-session.md`, `${P}/commands/do-repo.md`,
-    `${P}/commands/my-list.md`, 'MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'docs/standards/kit-defects.md',
+    'MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'docs/standards/kit-defects.md',
     'templates/workflows/cron-notify.yml', '.github/workflows/shared-cron-notify.yml',
     'templates/scripts/notify-email.js', 'templates/scripts/notify-task.js',
     'templates/scripts/package.json', 'docs/guides/cron-email-notifications.md'],
@@ -209,7 +209,7 @@ function tokensOf(id) {
   const t = [id.replace(/\/$/, '')];
   const base = id.replace(/\/$/, '').split('/').pop();
   const stem = base.replace(/\.(md|ya?ml|js|py|json|sh)$/, '');
-  if (id.includes('/commands/')) t.push('/' + stem);
+  if (id.includes('/commands/')) t.push('cmd ' + stem.replace(/-/g, ' '), '/' + stem);
   else if (id.includes('/agents/')) t.push('directives-toolkit:' + stem, ...(stem === 'supabase' ? [] : [stem]));
   else if (id.includes('/skills/')) t.push(stem);
   else if (id.startsWith('templates/actions/')) t.push('actions/' + stem);
@@ -349,7 +349,7 @@ const labelOf = id => {
   if (custom[id]) return custom[id];
   const base = id.replace(/\/$/, '').split('/').pop();
   const stem = base.replace(/\.md$/, '');
-  if (id.includes('/commands/')) return '/' + stem;
+  if (id.includes('/commands/')) return 'cmd ' + stem.replace(/-/g, ' ');
   if (id.includes('/agents/') || id.includes('/skills/') || id.startsWith('templates/actions/')) return stem;
   return base;
 };

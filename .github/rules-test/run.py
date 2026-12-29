@@ -295,6 +295,22 @@ def status_check(case, answer):
             "must": f"Ends with the right status word ({want})."}
 
 
+def second_look(client, spend, case, row):
+    """Adds the second judge's verdicts. When it cannot run, the first grade stays: dropping the answer
+    would lose failures only, since a passing answer needs no second look."""
+    try:
+        second, note, usd = grade(client, spend, SECOND_LEVEL, "second judge", case, row["answer"], row["files_read"])
+    except Exception as e:
+        row["second_error"] = "budget cap reached" if isinstance(e, OverBudget) else f"{type(e).__name__}: {e}"[:400]
+        return
+    verdicts = {c["id"]: c for c in second}
+    for c in row["checks"]:
+        if c["id"] in verdicts:
+            c["second"] = verdicts[c["id"]]["verdict"]
+            c["second_evidence"] = verdicts[c["id"]]["evidence"]
+    row.update(second_note=note, second_usd=round(usd, 5))
+
+
 def attempt(client, spend, job, effort, files):
     case, level, rep = job
     row = {"id": case["id"], "group": case["group"], "level": level, "rep": rep}
@@ -308,13 +324,7 @@ def attempt(client, spend, job, effort, files):
         checks, note, usd = grade(client, spend, JUDGE_LEVEL, "judge", case, answer, read)
         row.update(checks=checks + [status_check(case, answer)], note=note, judge_usd=round(usd, 5))
         if level != "null" and any(c["verdict"] == "fail" for c in checks):
-            second, note2, usd = grade(client, spend, SECOND_LEVEL, "second judge", case, answer, read)
-            verdicts = {c["id"]: c for c in second}
-            for c in row["checks"]:
-                if c["id"] in verdicts:
-                    c["second"] = verdicts[c["id"]]["verdict"]
-                    c["second_evidence"] = verdicts[c["id"]]["evidence"]
-            row.update(second_note=note2, second_usd=round(usd, 5))
+            second_look(client, spend, case, row)
         row["seconds"] = round(time.time() - t)
         return row, None
     except OverBudget:
@@ -344,8 +354,13 @@ def report(rows, errors, spend, models):
     for r in sorted(rows, key=lambda r: (r["id"], r["level"], r["rep"])):
         for c in r["checks"]:
             if r["level"] != "null" and c["verdict"] == "fail":
-                mark = "" if failed(c) else " (second judge disagrees)"
+                mark = ("" if failed(c) else " (second judge disagrees)") + (
+                    " (no second look)" if "second_error" in r and c["id"] != "status-word" else "")
                 out.append(f"| {r['id']} | {r['level']}.{r['rep']} | {cell(c['must'])} | {c['file']} | {c['cause']}{mark} | {cell(c['evidence'])} |")
+    alone = [r for r in rows if "second_error" in r]
+    if alone:
+        out += ["", "## Failures counted on the first judge alone", ""]
+        out += [f"- {r['id']} level {r['level']} rep {r['rep']}: {cell(r['second_error'])}" for r in alone]
     if errors:
         out += ["", "## Attempts with no result", ""] + [f"- {e['id']} level {e['level']} rep {e['rep']}: {cell(e['error'])}" for e in errors]
     out += ["", f"Token cost at list price: ${spend.total:.2f} (cap ${spend.cap:.2f})", ""]

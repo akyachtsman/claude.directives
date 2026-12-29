@@ -10,6 +10,7 @@ Measures whether Claude follows the shared rules. Spends API credit, so it runs 
   other rule files on demand, and collects its planned actions and its reply. Nothing is carried out.
 - A simulated session of another project gets an invented `CLAUDE.md` (in `run.py`), never this repository's.
 - A second call (level 2) grades each check; a failure is graded again on level 3, and counts only when both agree.
+  With no second look (cap reached, API error) it counts on the first alone, and the summary lists it.
 - Models and prices: `.claude/MODEL_NAMES.md`, by level.
 
 ## Running it

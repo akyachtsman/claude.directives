@@ -35,7 +35,8 @@ notes: chat.workspaces `.main/tools/`; its `git` threads change them.
    (`start_remote_control`); the coordinator grants the browser to one thread and queues the
    rest. The session's first command, before touching Chrome:
    `~/browser-assistant/up.sh claim "PROJECT: thread title" 15`. Always 15 minutes, never longer;
-   the same command extends by 15 minutes, only while work runs. Go on only on `OK`.
+   the same command extends by 15 minutes, only while work runs or during the two waits rule 5
+   allows. Go on only on `OK`.
    - `BUSY`: another thread holds it. Don't touch Chrome. Tell the user in your own thread which
      thread holds it and until when (`claim` also shows a "Claude browser busy" notice on
      the Browser Assistant's screen), tell your coordinator, wait. Claim again only after the user or the
@@ -73,10 +74,11 @@ notes: chat.workspaces `.main/tools/`; its `git` threads change them.
    (closes every tab, shuts Chrome down so its memory returns to the Browser Assistant). Then stop the Remote
    Control session (`stop_remote_control`) and say in your reply that the browser is free.
    - **Release before waiting on the user for anything** (a sign-in, a code, a click, an answer,
-     the user's word that the user is finished), except the wait in "Sign-ins" step 2.
+     the user's word that the user is finished), except in two waits: the user typing a sign-in
+     ("Sign-ins" step 2) and unsaved edits on screen (next line).
      Claim again after the user's word; the work folder stays until the final release. A sign-in outlasts a release only as "Sign-ins" says;
      finish signed-in work first.
-   - **Unsaved edits on screen are the one exception.** A release, an expired claim and any
+   - **Unsaved edits on screen.** A release, an expired claim and any
      Chrome shutdown lose them. While edits wait for the user's click (a Save or Post the session
      may not press): don't release, extend the claim before 10 minutes are left, and tell the
      user in the ask that the edits are lost if Chrome closes. Stage one screen, check it after

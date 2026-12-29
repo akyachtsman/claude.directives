@@ -104,10 +104,11 @@ reaching a project, before any fix.
 
 - A session reads the two indexes and then only the files they route its work to. Never load
   every file, or every directive, at start.
-- In every rule and tool, "the project's entry file" and "the project's `CLAUDE.md`" mean
-  `CLAUDE.md`, the project index, the files that index names for every start, and the file it
-  routes the work at hand to. Never the whole `.main/`. A project not split yet keeps its whole
-  `CLAUDE.md` and reads it whole.
+- The entry file is the one file "Project routing" names. Where a rule or tool says that a
+  project's entry file, or its `CLAUDE.md`, names, records or holds something, look in that file,
+  the project index, the files that index names for every start, and the file it routes the work at
+  hand to. Never the whole `.main/`. A project not split yet keeps its whole `CLAUDE.md` and reads
+  it whole.
 - `claude.directives` keeps its own rules in `CLAUDE.md`, and the shared index is its project
   index: its `.main/` holds the shared rules.
 - The Desk Assistant's entry file is in `chat.workspaces`, and the files it names are its project

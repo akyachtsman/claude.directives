@@ -192,10 +192,16 @@ Execute in order:
    prompting; do not add them. If the new repository is **private**, also add
    the outsider-content GitHub reads that `global.md` → *Scheduling Tools Never Prompt*
    lists for private repositories, and record `private repository` as the
-   reason for each in `.claude/directive-sync.json`, with the same `jq` form
-   `/refresh-repo` gives (`refresh-repo.md` → *Phase 3 — Stamp and report*),
-   section `permissions.allow (local extra)`, creating the file as `{}` if it
-   is absent. Unrecorded, the first `/refresh-repo` reports each one as an
+   reason for each in `.claude/directive-sync.json` (create it as `{}` if it is
+   absent):
+
+   ```bash
+   jq --arg e "<entry>" --arg r "private repository" \
+     '.refresh_declined["permissions.allow (local extra)"][$e] = $r' .claude/directive-sync.json \
+     > .claude/directive-sync.tmp && mv .claude/directive-sync.tmp .claude/directive-sync.json
+   ```
+
+   Unrecorded, the first `/refresh-repo` reports each one as an
    unexplained extra and holds its stamp back. A public repository never
    carries them. The guard hooks ship inside the plugin.
 

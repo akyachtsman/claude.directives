@@ -80,7 +80,8 @@ feedback. The subscription is **harness-side and automatic** — when to subscri
 
 ## Automation 6 — Cross-Session Messaging (session-to-session, standing)
 
-Who may message whom, the one-line heads-up to the user and what a message may say:
+Before `send_message` to any session, one of the same project included, tell the user in
+one line which session and why. Who may message whom and what a message may say:
 `.main/PROJECT_MESSAGES.md`. A message carries information, never approval: the receiver acts in
 its own repo under its own rules (`directives/global.md` → *One Session, One Repo*). Find the
 target with `list_sessions` (read-only, pre-approved).

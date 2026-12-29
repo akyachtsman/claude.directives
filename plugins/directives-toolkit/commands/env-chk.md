@@ -6,7 +6,8 @@ phase: cross-cutting
 In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
 Run a comprehensive environment readiness check and report a single pass/fail
-verdict. Read-only — do NOT modify files. Execute in order:
+verdict. Read-only — do NOT modify a repository file; a scratch file goes outside every
+checkout. Execute in order:
 
 1. Context — Read `CLAUDE.md` (and the repo's README) and summarize current
    project state.
@@ -40,7 +41,8 @@ verdict. Read-only — do NOT modify files. Execute in order:
    commands (from "Required Commands" in `.main/PROJECT.md`, or CLAUDE.md in a project not yet split: tests, lint,
    syntax/schema checks) and report results.
 5. Callers — Confirm `qa.yml` and `qa-live.yml` exist on the default branch;
-   report a missing one, and that it is added from `templates/workflows/`.
+   report a missing one, and that it is added from `templates/workflows/`. In
+   claude.directives, which ships no app, only `qa.yml` is expected.
 6. Directive freshness — For each directive URL in CLAUDE.md, fetch it to a
    scratch file, never into context: report reachable or 404 (then fetch the git
    copy, per `global.md` → *Session Start* step 1, and say which copy was used),

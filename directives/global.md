@@ -32,7 +32,7 @@
 - **Verify at start:** `directives-toolkit:*` commands resolve and the QA agents
   exist. Missing: fix the setup script; never hand-fetch files. An older toolkit:
   `.main/COMMANDS.md`.
-- Commands invoke as `/env-chk`, `/refresh-repo`; agents as `directives-toolkit:*`.
+- Commands: `.main/COMMANDS.md`; `cmd env chk` is the toolkit command `env-chk`. Agents: `directives-toolkit:*`.
 - Monitors: docs/standards/automations.md. CI and Codex triage: docs/standards/ci-triage.md.
 - Installing, enabling and updating it: `.main/setup/TOOLKIT_AND_LAYOUT.md`.
 
@@ -184,7 +184,7 @@ Their names stay valid in older references. The rule lives only in the file name
 | --- | --- | --- |
 | `.main/GLOBAL_INDEX.md` → *Replies* | Plain Language First; Say It in Verbs; Pasteable Messages Go in Chat, Quoted; Progress Visibility; Status Line on Every Stop; User Actions Come as Numbered Steps; Handoffs Carry Only What Dies With the Session; "Proceed" — the Standing Directive | PR titles and bodies lead in plain language; commits, comments and test names are the precise record. The line above the status word names what runs (`Waiting for CI (PR #845), 12m elapsed`). "Proceed" through merge = the merge gates of `git.md`; the verified result = the deploy and `qa-live` where deploy-backed, and a migration applied or an edge function redeployed (`data.md`). The handoff rule applies to `/handoff-session`; a durable lesson goes to `learnings.jsonl` (`/learn`) |
 | `.main/CODE_RULES.md` | Behavior Rules; Reuse Before Rewrite; Standing Authorization; Automations; Pre-Push Verification (Local Gate); Escalation Rules (with `.main/GUARDRAILS.md`) | `/diagnose` finds a cause; `/sdd-loop` builds a feature that is not small. `/commit-chk` backs up the local gate. The ruleset on the default branch is required in every repo installing the toolkit (`MAINTAIN-REPO-USER-INSTRUCTIONS.md`) |
-| `.main/COMMANDS.md` | User-Only Commands | A command whose frontmatter sets `owner-request-only: true` (`/refresh-repo`, `/kickoff`) is one; typed forms: `cmd refresh repo`, `cmd kickoff` |
+| `.main/COMMANDS.md` | User-Only Commands | A command whose frontmatter sets `owner-request-only: true` (`cmd refresh repo`, `cmd kickoff`) is one |
 | `.main/REPO_RULES.md` | A Knowing Deviation Is an Escalation | |
 | `.main/TOKEN_OPTIMIZATION.md` | Subagent Model Selection; Token Cost and Session Models | Models, prices and the Agent tool's model mechanics: `.claude/MODEL_NAMES.md`. The project's own level-2 list: `.main/PROJECT.md`. QA agents: `test.md` |
 | `.main/TOOL_USE.md` | A Blocked Command Is Not a Blocked Capability | Edit and delete in one commit: `docs/standards/session-mechanics.md` |

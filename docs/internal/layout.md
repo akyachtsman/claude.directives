@@ -23,7 +23,7 @@
 | `MAINTAIN-REPO-USER-INSTRUCTIONS.md` | Owner's post-bootstrap runbook: propagation matrix, releases, branch protection, downstream-finding loop, environment maintenance, domain boundaries |
 | `TIME-SENSITIVE.md` | The register of facts the directives rely on about something OUTSIDE this repo: where each is stated, when last verified, how to re-check it. Walked by every `/audit-repo` run |
 | `index.html` | The repo's only GitHub Pages landing page. The site is published **verbatim**: a tracked `.nojekyll` turns Jekyll off, and `check-paths.js` refuses to run without it |
-| `docs/site/commands.html` | The commands reference. **Generated** by `.github/scripts/build-commands-page.js` from the command frontmatter; never hand-edit it |
+| `docs/site/commands.html` | The commands reference. **Generated** by `.github/scripts/build-commands-page.js` from `.main/COMMANDS.md`; never hand-edit it |
 | `docs/site/logical-map.html` | The repo map. **Generated** by `.github/scripts/build-logical-map.js` from `EXPORTS.json` and the files themselves; never hand-edit it. Its behaviour is hand-written in `docs/site/logical-map.js` |
 | `.gitignore` | Keeps local-only files out of git: `node_modules/`, the project MCP file `.mcp.json` and its legacy path (`data.md` → *MCP Configuration*), plugin-eval results, Python bytecode |
 | `.claude-plugin/marketplace.json` | This repo doubles as a plugin marketplace (`claude-directives`) |

@@ -21,7 +21,7 @@ procedure: a *chain*, not a menu. Sources: `/sdd-loop` + the inherited directive
 | 7 | **Test** | `test-verifier`, `ui-tester`, `/commit-chk` (`test.md` → *QA before merge*) | exists — gated | `.agent-reports/` test reports |
 | 8 | **Ship** | `push-gate` hook, `update-pages`, `qa-live.yml` (live check) | exists — gated | none — the PR and the reported live check |
 | 9 | **Reflect** | `/learn` (alongside `/handoff-session`) | exists | `learnings.jsonl` |
-| — | **Cross-cutting** | `/env-chk`, `scope-chk` (preflight); `/refresh-repo` (re-sync); `/my-list`, `/do-repo`, `doc-comp` (utilities) | exists | — |
+| — | **Cross-cutting** | `/env-chk`, `scope-chk` (preflight); `/refresh-repo` (re-sync); `/do-repo`, `doc-comp` (utilities) | exists | — |
 
 Numbers **3 and 4 are retired**: folded into `/sdd-loop plan` as `## Tasks` and `## Consistency`.
 
@@ -93,7 +93,7 @@ Every command and skill carries:
 | Field | Required | Purpose |
 |-------|----------|---------|
 | `description` | yes | what it does (and, for skills, the auto-trigger) |
-| `phase` | yes | pipeline position — one of `think · plan · build · review · test · ship · reflect · cross-cutting`; drives `/my-list` ordering |
+| `phase` | yes | pipeline position — one of `think · plan · build · review · test · ship · reflect · cross-cutting` |
 | `benefits-from` | optional | upstream command/skill whose artifact it consumes (chain edge); each target must resolve |
 
 **Deliberately *not* adopted:** per-skill `version` (updates track `main` by git SHA; `check-plugin.js` forbids one

@@ -52,7 +52,7 @@ Referenced by the exported directives and the qa agents.
 |------|------------|
 | `site/logical-map.js` | The map's hand-written behaviour: pan/zoom, search, trace |
 | `site/logical-map.html` | The repo map, self-contained (no CDN). **Generated** by `.github/scripts/build-logical-map.js`; never hand-edit it |
-| `site/commands.html` | Commands reference — all 13 toolkit slash commands by pipeline phase, what each does and when to use it |
+| `site/commands.html` | The command list as a page, generated from `.main/COMMANDS.md` |
 | `site/index.html` | Legacy-URL redirect stub to the site-root `../index.html` |
 | `site/.htmlvalidate.json` | html-validate config for the site pages |
 

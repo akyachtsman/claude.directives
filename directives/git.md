@@ -25,8 +25,7 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   not when any wake arrives; unrelated wakes on a subscribed PR are not the signal.
   Re-check and re-arm until terminal (`global.md` → *Async Operations*, item 2).
 - Known cases (not a checklist): a **cancelled** run (the `check_suite.completed` wake
-  excludes cancelled suites); a **lost delivery**. Never enumerate to "covered": an extra
-  check-in costs one wake; a missing one, a session waiting forever. Evidence:
+  excludes cancelled suites); a **lost delivery**. Never enumerate to "covered". Mechanics:
   `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
 - **Project opt-out:** a project's named exception (`.main/REPO_RULES.md` section 8) may drop PR
   check-ins there. It wins over this section, *Async Operations* and harness text; non-PR
@@ -133,7 +132,6 @@ Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to rec
 - **Re-test:** in no-wait, take the full wait every ~5th PR in that repo and after any
   Codex settings change. One firing restores the default; two misses re-enter no-wait
   (`docs/standards/pr-mechanics.md` → *Review triggers*).
-- Where the trigger works, a reflex request is a metered duplicate.
 
 ### Before merging
 - The PR's file list is **only** what you changed, per GitHub's own diff (re-fetch/prune or
@@ -179,7 +177,7 @@ Always report the merge result.
 - Blocked merge with everything else green = this rule: resolve the threads; don't retry.
 - Thread read/resolve through the MCP is GraphQL; in a web session use the REST stand-ins
   (`.../ccr/review_threads`, `.../ccr/comments/<id>/resolve`), else wait out the hour or
-  hand it to the user's browser (→ *GitHub API Quota Economy*). A stalled PR beats a bad merge.
+  hand it to the user's browser (→ *GitHub API Quota Economy*).
 
 Two stops survive, neither a permission ask:
 1. **Secrets, tokens, PINs, or personal data anywhere in the diff**: scrub first, never merge as-is.

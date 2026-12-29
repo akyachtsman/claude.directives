@@ -12,17 +12,12 @@ What must be proven before a merge: `directives/test.md`.
   env var, or a login form shipping a working one in a visible, editable password field.
   The `UI Tests (local server)` job itself is **blocking**: only those skipped scenarios
   are exempt, never a real Playwright failure (`test.md` → *CI triage*).
-- **A scenario that can skip needs a budget sized for the day it stops skipping.** Runtime
-  observed while skipping is zero data, never reassurance. A scenario that can
-  `test.skip()` gets an explicit budget sized for its FIRST REAL run, the unlocking
-  precondition named beside it; re-read the budget **before** the first run once the
-  precondition is met. A first real run's timeout may be a newly loud gate check, not a cost problem.
-- **"No auth gate" is a WINDOW unless the project makes it a proof.** No timeout fixes it.
-  Set **`TEST_AUTH_READY_SELECTOR`** (matching EITHER outcome: the gate or the signed-in
-  shell) or **`TEST_AUTH_READY_REQUEST`** (a URL substring whose settling decides the
-  gate). In CI: repository **variables**, not secrets (the qa carriers pass
-  `vars.TEST_AUTH_READY_*` through the ui-suite composite; a masked selector is unreadable
-  in a failure).
+- **A scenario that can skip needs a budget sized for the day it stops skipping:** an explicit
+  one for its FIRST REAL run, the unlocking precondition named beside it; re-read it **before**
+  that run. A first real run's timeout may be a newly loud gate check, not a cost problem.
+- **"No auth gate" is a WINDOW unless the project makes it a proof.** Set
+  **`TEST_AUTH_READY_SELECTOR`** (matching EITHER outcome: the gate or the signed-in shell) or **`TEST_AUTH_READY_REQUEST`** (a URL substring whose settling decides the
+  gate). In CI: repository **variables**, not secrets (`vars.TEST_AUTH_READY_*`).
   - Both optional; unset, the report says `windowed`, not `proven`.
   - A configured condition that never resolves FAILS, never falls back. A gate-only
     selector times out on every signed-in run.
@@ -30,13 +25,12 @@ What must be proven before a merge: `directives/test.md`.
     `vars.TEST_AUTH_SUCCESS_SELECTOR`): a selector only the signed-in view shows; S2
     requires it VISIBLE after submitting and FAILS without. Unset, S2 reads the gate
     clearing as success.
-- **`waitForFunction`'s page function must be SYNCHRONOUS.** An `async` one runs once;
-  whatever its Promise settles to (`false` included) ends the wait, so the condition is
-  never waited for (`timeout` still bounds that one call). Poll from Node instead:
+- **`waitForFunction`'s page function must be SYNCHRONOUS.** An `async` one
+  never waits. Poll from Node instead:
   `expect.poll()`, or a loop over `page.evaluate`.
 - **Poll the side of the write you are about to assert on.** A `save()` writing a local
-  cache then firing an UNAWAITED remote upsert: poll the persisted side (read back what the
-  reload will read). An unthrottled green is the same race sampled too coarsely.
+  cache then firing an UNAWAITED remote upsert: poll the persisted side (what the
+  reload will read).
 
 ## Authenticated flows (auth-gated apps)
 - Local CI (`qa.yml`) cannot reach the backend: auth-gated scenarios self-skip with no
@@ -52,16 +46,11 @@ What must be proven before a merge: `directives/test.md`.
   UI change with no `ui-tester` run is a readiness blocker (`pr-readiness-reviewer`).
 
 ## Stub the collaborators, never the subject
-A stub stands in for what the test does not claim to prove; stubbing the claim itself
-makes every pass vacuous.
 - **A third-party library processing the project's own content** (its CSS, DOM, PDFs,
   images, fonts) gets at least ONE harness block running the REAL library on the REAL
-  content: pin it as a devDependency and route its CDN URL to the node_modules copy (the
-  `check-acroform-fill` pdf-lib and `check-bug-report` html2canvas-pro pattern). Stub
+  content: pin it as a devDependency and route its CDN URL to the node_modules copy. Stub
   blocks stay for flow, error paths and speed.
-- **The smell:** a stub that had to assume what the library accepts encodes a claim; the
-  claim needs a real-dependency proof.
-- CDN-loaded libraries: nothing in CI runs the real code unless a harness routes it in deliberately.
+- A stub that assumes what the library accepts encodes a claim: prove it on the real dependency.
 
 ## Layered UI: rendered is not reachable
 `offsetParent` proves painted, not reachable.
@@ -83,7 +72,7 @@ makes every pass vacuous.
   container; read; restore.
 - **Sweep a band at every width.** Asserting a layout across widths: resize through EVERY
   integer width in the band, boundaries included (`max-width: 768px` and `min-width: 768px`
-  both match 768). A method for that assertion, not a standing gate; keep it to the band changed.
+  both match 768). Only the band changed; not a standing gate.
 - **Assert the state DURING a transition**, not only the endpoints.
 - **Screenshot the new interaction at 1440×900** before/during/after while authoring; look
   at the pixels before shipping.
@@ -93,9 +82,9 @@ makes every pass vacuous.
 runnable source: the `NAV:`/`CTRL:` tests in `templates/ui-tests/tests/app.spec.js`.
 - **Back-flow / no-loop** — per drill-down hierarchy: go deepest, press the in-app back
   control once per level, assert the path **strictly unwinds** (each back lands on the
-  prior page, never revisits the page just left). Catches circular/ping-pong back navigation.
+  prior page, never revisits the page just left).
 - **Single primary action** — each view exposes exactly one primary CTA of a kind (one
-  "Add X"). Catches duplicate/ghost controls.
+  "Add X").
 
 Any new client-side navigation or back affordance **requires a back-flow test** (back
 returns to the page you came from, via a nav stack, not the last page visited).
@@ -139,8 +128,7 @@ substitute test proves it for every surface the gate names.
     CHECK (exit 21); agreeing, the verdict uses the pre-run reading. The config must still
     import after the run.
   - **The verdict is SCHEDULED:** a band is covered when a project declared at that width
-    has a NON-SKIPPED result. None, or all skipped: FAIL. A green SCHEDULED verdict does not
-    say a test executed.
+    has a NON-SKIPPED result. None, or all skipped: FAIL.
   - **RENDERED needs the witness, CALLED first:** per class, **RENDERED** when a result
     carries the kit's `rendered-viewport` witness at a width in the class, else
     **SCHEDULED-only** (exit code unchanged). Request the `renderWitness` fixture and call

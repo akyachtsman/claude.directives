@@ -5,10 +5,12 @@ before launching a browser outside a project's own test command. Routes and a bl
 
 ## 1. Network and browser
 
+Measured 2026-10-08 to 2026-10-15.
+
 - **GitHub side-door:** `raw.githubusercontent.com` and git transport for other
   public repos (`global.md` → *Repository Scope*). Never pre-check a private repo with
   curl (404 even with access).
-- **WebFetch:** `getaddrinfo ENOTFOUND <host>` can mean a policy denial; confirm with curl
+- **WebFetch** follows the network policy: `getaddrinfo ENOTFOUND <host>` can mean a policy denial; confirm with curl
   (CONNECT 403) or `curl -sS "$HTTPS_PROXY/__agentproxy/status"` (`recentRelayFailures`). A 403
   from a reached host may be its bot protection.
 - **Sandbox browser:** launch what the project's Playwright resolves
@@ -26,13 +28,7 @@ A session that finds one wrong corrects it here in the same change.
 | Fact | Measured |
 | --- | --- |
 | Web search runs outside the container and is not subject to its network policy. | 2026-10-12 |
-| Web fetch is subject to the network policy. A refused host fails with `getaddrinfo ENOTFOUND`. Confirm with `curl` (a 403 on CONNECT is the policy) or `curl -sS "$HTTPS_PROXY/__agentproxy/status"`. | 2026-10-12 |
-| A 403 from a host that is reached may be the site's own bot protection. | 2026-10-12 |
 | Running sessions follow a change to the allowed domains within about a minute. | 2026-10-12 |
-| Raw GitHub files and git transport work where general web requests do not. | 2026-10-15 |
-| An unauthenticated request to a private repository returns 404 even when access exists. | 2026-10-12 |
-| Some hosts reset connections from the environment's browser while `curl` succeeds. Use `curl` for content and serve the project locally for a screen check. | 2026-10-08 |
-| Launch the browser the project's own Playwright resolves. Never pin a fixed browser path. | 2026-10-08 |
 | A browser binary that is present, or an install that exits 0, is not a browser that launches. Run the browser ladder in each new container. | 2026-10-25 |
 | A deployed site may be unreachable from a session. Read deploy state from the run's commit and result. | 2026-10-15 |
 | The Supabase tool asks the user in a form before a `DROP`, and applies nothing if 60 seconds pass with no answer. Follow [data.md](../directives/data.md). Never wrap the `DROP` to get past the form. | 2026-12-28 |

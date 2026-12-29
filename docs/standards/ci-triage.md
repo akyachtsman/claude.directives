@@ -1,7 +1,6 @@
 # CI Triage
 
-Triage for **project** CI in any repo using these agents. Three failure surfaces,
-all delivered as events — no polling:
+Triage for **project** CI. This repo's own: `docs/internal/repo-monitors.md`.
 
 | Signal | Source | Surfaces as |
 |---|---|---|
@@ -9,46 +8,31 @@ all delivered as events — no polling:
 | Codex raised PR concerns | Codex's review on the PR | Codex's verdict (`directives/git.md` → *PR Lifecycle*) |
 | Playwright failure | `qa.yml` / `qa-live.yml` | failing CI check on the PR |
 
-A session subscribed to the PR is woken natively on green and on failure — never poll (`git.md` → *GitHub API Quota Economy*); a single catch-up read at session start is fine.
-
-⚠️ **"Woken on green" is not universal, and the exceptions need a check-in, not
-a poll** — polling is asking for something that would have arrived anyway. Which
-runs end with no wake: `directives/git.md` → *PR Lifecycle*, with each case in `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
-
-> This repo's own CI failures come from its **directive-validation**
-> checks (link / section / path); a downstream project's come from its build /
-> Playwright suite. The triage steps below are the same either way — see
-> `docs/internal/repo-monitors.md` for this repo's specifics.
+- Never poll (`git.md` → *GitHub API Quota Economy*); one catch-up read at session start is fine.
+- A run that can end with no wake needs a check-in: `directives/git.md` → *PR Lifecycle*, `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
 
 ## A CI run failed
 
-1. Open the failed run (the PR's failing check) and read the failing step's logs
-2. Diagnose root cause before touching any code
-3. If the failure is in an **internal link** or **required section** check → it's a
-   repo defect; fix it and push
-4. If the failure is in the **external links** job → it's a sibling repo or rate-limit
-   issue; investigate the URL before suppressing (see `.github/scripts/check-links.js`
-   and `.github/workflows/qa.yml` for the split-locality policy)
-5. If the failure recurs 3+ times with different fixes → escalate
+1. Read the failing step's logs in the failed run
+2. Diagnose the root cause before touching any code
+3. An **internal link** or **required section** check: a repo defect; fix it and push
+4. The **external links** job: a sibling repo or a rate limit; investigate the URL before suppressing
+5. The failure recurs 3+ times with different fixes: escalate
 
 ## Codex raised concerns on a PR
 
-1. Open the PR and read Codex's inline comments
-2. Address each suggestion or explicitly note why it's declined
-3. Request a fresh Codex pass (`@codex review`); never merge until a clean
-   verdict names the current head. Where the verdict lives, and what to do when it
-   arrives as a 👍 or an inline review-thread reply: `directives/git.md` → *PR Lifecycle*,
-   with the delivery forms in `docs/standards/pr-mechanics.md` → *Codex delivery forms*.
+1. Read Codex's inline comments
+2. Address each, or note why it is declined
+3. Request a fresh pass (`@codex review`); never merge until a clean verdict names the current head.
+   Where the verdict lives: `directives/git.md` → *PR Lifecycle*; its forms: `docs/standards/pr-mechanics.md` → *Codex delivery forms*.
 
 ## CI never registered on a PR
 
-No run at all is a different failure from a red run — usually nothing in the
-repo is broken. Follow the escalation ladder in `directives/git.md` → *Conditional Auto-Merge on Green* (close→reopen → empty commit → fresh branch/PR → scope diagnosis),
-and do not edit workflows chasing a bug that isn't there.
+No run at all is not a red run. Follow the ladder in `directives/git.md` → *Conditional Auto-Merge on Green*; do not edit workflows.
 
 ## What not to do
 
-- Do not re-run a failed workflow repeatedly hoping it passes — diagnose first
+- Re-run a failed workflow repeatedly, hoping it passes
 
 ---
 
@@ -56,95 +40,49 @@ and do not edit workflows chasing a bug that isn't there.
 
 ### Two-tier CI architecture
 
-Every project using these agents runs two Playwright workflows:
-- `qa.yml` — static checks + Playwright against local server (runs on PRs targeting `main` and on pushes to `main`)
-- `qa-live.yml` — Playwright against live deployed URL (runs after deployment, authoritative gate)
+- `qa.yml`: static checks + Playwright against a local server (PRs targeting `main`, pushes to `main`)
+- `qa-live.yml`: Playwright against the live URL (after deployment, authoritative gate)
 
 ### Expected outcomes — do not investigate
 
-> Scenario **numbers are per-project** — projects renumber as their suite grows
-> (check the project CLAUDE.md scenario table). Match rules by the scenario's
-> **role**, never by its number alone.
+Scenario **numbers are per-project**: match by the scenario's **role**.
 
-- **Read the auth answer's EVIDENCE before reading its verdict.** The kit's
-  `auth-result` attachment carries `gateEvidence: 'windowed' | 'proven'`, and S2's
-  own skip and failure text names it inline. `windowed` means nothing was visible
-  before the settle expired — which is not the same as nothing existing. A green
-  or skipped auth scenario on `windowed` evidence is **not** a statement that the
-  app has no gate; it is a statement that none appeared in time. Turn it into a
-  decided answer with `TEST_AUTH_READY_SELECTOR` / `TEST_AUTH_READY_REQUEST`
-  (`test.md` → *Playwright*). If S2 fails with `Auth-readiness condition never
-  resolved`, the project's own declared condition did not hold — that is a real
-  app or config problem, not a flake, and re-running will not change it. Likewise
-  `S2 FAIL | TEST_AUTH_SUCCESS_SELECTOR (…) never became visible` (#379): the project's own post-login condition did not hold — a rejected credential, or a selector the signed-in view does not render.
-- **A skipped auth scenario is not always an exemption.** S2 skips when there is
-  genuinely no gate and no credential; it now **fails** when credentials ARE
-  supplied and no gate is found, because config asserting a gate while the
-  scenario lands on a page without one is a contradiction — usually a gate on a
-  sub-route while the suite navigated to the baseURL. Check `APP_URL` first.
-- `UI Tests (local server)` **skips** in the auth scenario or interaction sweep
-  (upstream kit: S2/S3) when no credential is available from either source
-  (`TEST_AUTH_CREDENTIAL`, or a login form that ships a working one in a
-  visible, editable password field)
-  → The kit self-skips these rather than failing; a skip is the exemption, and it
-  is the ONLY one. `advisory-run` ships `'false'`, so the job is blocking: an
-  actual red in those scenarios — a credential IS supplied and the backend is
-  unreachable or returns `4xx`, printed as `API status: no call` / `API status:
-  4xx` — is a real failure to fix, not an expected one to wave through.
-- Any sandbox-run Playwright failure with "Host not in allowlist"
-  → Environment network policy blocks the live URL — not an app defect
+- **Read the auth answer's evidence before its verdict** (`auth-result` attachment, `gateEvidence`).
+  `windowed`: no gate appeared in time, never proof there is none; decide it with
+  `TEST_AUTH_READY_SELECTOR` / `TEST_AUTH_READY_REQUEST` (`test.md` → *Playwright*).
+  - `Auth-readiness condition never resolved`, or `S2 FAIL | TEST_AUTH_SUCCESS_SELECTOR (…) never became visible`:
+    a real app or config problem; re-running changes nothing.
+- S2 **fails** when a credential IS supplied and no gate is found: check `APP_URL` first.
+- `UI Tests (local server)` **skips** S2/S3 when neither source supplies a credential. That skip is
+  the only exemption: a red there with a credential (`API status: no call` / `API status: 4xx`) is a
+  real failure.
+- A sandbox run failing with "Host not in allowlist": the network policy, not an app defect.
 
 ### Real failures — must investigate
 
-- **Page-load scenario** failure (upstream kit: S1) in local runner → app fails to load entirely, investigate immediately
-- **Responsive-layout scenario** failure (upstream kit: S4) in local runner → layout-only, no backend dependency, should always pass
-- Any failure in `qa-live.yml` → real failure against the live app, must fix before done
-- **A scenario TIMEOUT** (`Test timeout of Ns exceeded`) → a real failure, and the
-  one most often waved through. It reads as infra noise, so nobody chases it —
-  the same shape as *"a cancelled run is not a red one"*, one layer down at the
-  test level. It means the budget sits below the work the scenario actually does.
-  ⚠️ **First question, before any of the below: did this scenario just stop
-  skipping?** A previously-green suite that starts timing out usually has a
-  scenario whose precondition was just satisfied — a credential set, a page
-  declared, a flag flipped. Its recorded duration was zero on every prior run, so
-  its budget was never sized against anything, and the run that reveals that is
-  its FIRST one, not a regression (`test.md` → *Playwright*). The tell is cheap:
-  compare the timing-out scenario's history — skips, not fast passes — and check
-  what changed in repo config rather than in the app. Rule this in or out before
-  you go looking at profiles or at the app, because everything below assumes a
-  scenario whose cost you have observed before.
-  ⚠️ **Check the OTHER profiles before concluding anything**: the interaction
-  sweep is uncapped and costs (element count × project count), and a WIDER
-  viewport clips fewer controls, so it sweeps MORE of them. In `claude.trading`
-  the phones passed at 97.5% of budget and tablet crossed first — a healthy-
-  looking pass at the wall is the same finding as the timeout beside it.
-  ⚠️ **Then establish the work is EXPECTED and FINITE before touching the
-  budget.** Raising a timeout is the right fix only when the scenario is doing
-  work it is supposed to do and simply needs longer. A hung app, an infinite
-  render loop, a request that never settles or a genuine performance regression
-  ALSO present as a timeout — and there, re-sizing masks a product defect and
-  buys a slower red later. The discriminator is whether the cost scales with
-  something you can name (elements, projects, depth) and lands where that
-  arithmetic predicts. If it does not, the defect is in the app, not the bound.
-  Only once it does: re-size from the measured worst case with real headroom,
-  never to just-above-observed, and re-check the ENCLOSING job bound — a
-  per-test ceiling raised past its job converts a test failure into a job
-  cancellation
+- **Page-load scenario** (S1) in the local runner: the app does not load.
+- **Responsive-layout scenario** (S4) in the local runner: layout only, should always pass.
+- Any failure in `qa-live.yml`: fix before done.
+- **A scenario TIMEOUT** (`Test timeout of Ns exceeded`), in order:
+  1. Did it just stop skipping (a credential set, a page declared, a flag flipped)? Then its budget
+     was never sized (`test.md` → *Playwright*). Compare its history: skips, not fast passes.
+  2. Check the OTHER profiles: the interaction sweep costs elements × projects, and a wider viewport
+     sweeps MORE. A pass close to the budget is the same finding.
+  3. Establish the work is EXPECTED and FINITE: its cost scales with something you can name and lands
+     where that predicts. Otherwise the defect is in the app; never raise the budget.
+  4. Only then re-size from the measured worst case with real headroom, and re-check the enclosing
+     job bound.
 
 ### Checking for a post-event workflow run
 
-1. Compare the newest run's `created_at` against the triggering event timestamp
-2. If nothing is newer → stop parsing, trigger manually
-3. Never re-query the same cached tool result looking for a run that does not exist
+1. Compare the newest run's `created_at` against the triggering event's time
+2. Nothing newer: trigger manually
+3. Never re-query the same cached result
 
 ### When to trigger qa-live.yml manually
 
-- After a PR merges, only once a deploy run that contains the merge commit has
-  succeeded and `qa-live.yml` did not fire on it. That run's SHA may be a later
-  `main` head: a stuck deploy's recovery dispatches `main` as it then stands.
-- Any time live app behavior needs verification and auto-trigger cannot be
-  waited on, once the live site serves the commit under test
+- After a PR merges, only once a deploy run that contains the merge commit has succeeded and
+  `qa-live.yml` did not fire on it. That run's SHA may be a later `main` head.
+- Live behavior needs verification now, once the live site serves the commit under test.
 
-No deploy run for the merge commit within ~2 minutes is a **stuck deploy**, not
-a cue for live QA: `qa-live.yml` run then would test the previous deploy.
-Recover the deploy per the `update-pages` skill's step 5 (stuck detection) first.
+No deploy run within ~2 minutes of the merge is a **stuck deploy**: recover it first (`update-pages` skill, step 5).

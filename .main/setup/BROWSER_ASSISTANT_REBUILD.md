@@ -5,19 +5,19 @@ Drive, plus the sign-ins. Every script named here is in chat.workspaces, under t
 
 ## What the Browser Assistant runs
 
-| Job | Script in chat.workspaces | On the Browser Assistant | Rule |
+| Job | Script in chat.workspaces | On the BA | Rule |
 | --- | --- | --- | --- |
-| Claude browser (the Browser Assistant) and `claude remote-control` | `.main/tools/claude-browser-up.sh` | `~/browser-assistant/up.sh`, timer `browser-assistant.timer` | [BROWSER_ASSISTANT.md](../BROWSER_ASSISTANT.md), chat.workspaces `.main/tools/README.md` |
-| What Claude Code on the Browser Assistant is told and what its permission check trusts | `.main/tools/penguin-claude-config.sh` | `~/browser-assistant/CLAUDE.md`, the `autoMode` section of `~/.claude/settings.json` | [BROWSER_ASSISTANT.md](../BROWSER_ASSISTANT.md), chat.workspaces `.main/tools/README.md` |
+| Claude browser (the BA) and `claude remote-control` | `.main/tools/claude-browser-up.sh` | `~/browser-assistant/up.sh`, timer `browser-assistant.timer` | [BROWSER_ASSISTANT.md](../BROWSER_ASSISTANT.md), chat.workspaces `.main/tools/README.md` |
+| What Claude Code on the BA is told and what its permission check trusts | `.main/tools/penguin-claude-config.sh` | `~/browser-assistant/CLAUDE.md`, the `autoMode` section of `~/.claude/settings.json` | [BROWSER_ASSISTANT.md](../BROWSER_ASSISTANT.md), chat.workspaces `.main/tools/README.md` |
 | DoorDash job (Avanti adjustments, daily 8 PM PT) | `.main/projects/business/doordash-job/doordash-watch.mjs`, `.main/projects/business/doordash-job/doordash-watch-install.sh` | `~/browser-assistant/jobs/doordash-watch.mjs`, timer `doordash-watch.timer` | chat.workspaces `.main/projects/business/DOORDASH.md`, chat.workspaces `.main/projects/business/doordash-job/README.md` |
 | Billing-site PDF downloads into `___TODO` | `.main/tools/chromebook-download-prefs.sh` | a setting in the Claude Chrome profile | [BROWSER_ASSISTANT.md](../BROWSER_ASSISTANT.md) |
 
 The Google Apps Scripts (Assistant Monitor, Email log, attachment drop) run in the user's Google
-account without the Browser Assistant; their steps are in chat.workspaces `.main/setup/GOOGLE_SCRIPTS_SETUP.md`.
+account without the BA; their steps are in chat.workspaces `.main/setup/GOOGLE_SCRIPTS_SETUP.md`.
 
 ## Rebuild steps
 
-Use a replacement machine for the Browser Assistant: the DoorDash job, `up.sh` and the download setting use the Drive folder
+Use a replacement machine for the BA: the DoorDash job, `up.sh` and the download setting use the Drive folder
 ChromeOS shares with Linux (`/mnt/chromeos/shared/GoogleDrive/MyDrive/`). On another Debian or
 Ubuntu machine, change that Drive path in those three.
 
@@ -67,6 +67,6 @@ state. Only the Remote Control environment id refers to the machine; threads rea
 
 ## Keeping this current
 
-`claude-browser-up.sh` is the source of `up.sh`: change it in chat.workspaces, then install it on the Browser Assistant
+`claude-browser-up.sh` is the source of `up.sh`: change it in chat.workspaces, then install it on the BA
 (chat.workspaces `.main/tools/README.md` 3.1). `penguin-claude-config.sh` is the source of its two files: change
-it in chat.workspaces, then install it on the Browser Assistant.
+it in chat.workspaces, then install it on the BA.

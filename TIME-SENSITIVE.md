@@ -2,17 +2,9 @@
 
 This file lists the places the directives lean on something **outside this
 repo** that can change without this repo changing: Claude models and Claude Code,
-GitHub, Codex, the test environment, and outside services. Each of those facts
-was true when it was written and has to be re-checked.
+GitHub, Codex, the test environment, and outside services. Internal to this repo; not imported downstream.
 
-**What is NOT here:** the owner's standing directives. A ruling such as
-"squash-merge on green" or "RLS always on" changes only when the owner rules
-again, so it never expires. Where a ruling rests on a platform fact (e.g. the
-merge gate relies on how Codex posts a verdict), the FACT is listed here and the
-ruling is not.
-
-Internal to this repo; not imported downstream. Downstream projects receive the
-corrections through the directives they already import.
+**NOT here:** the owner's standing directives. Where a ruling rests on a platform fact, only the FACT is listed.
 
 ## How the rows work
 **A row is a pointer, not a specification** (owner ruling, 2026-09-24).
@@ -29,9 +21,7 @@ corrections through the directives they already import.
   creates anything**: no PR, session, environment save, deploy, install or test
   repo. When in doubt, it is ⏳.
 
-This is a register that grows, not a proof of completeness. It started from a
-census of every tracked Markdown file on 2026-09-24; a topic found missing later
-is added by the pass that finds it.
+A topic found missing is added by the pass that finds it.
 
 ## When to re-check
 - **Every `/audit-repo` run** walks the list (`CLAUDE.md` → *Session Start*, step
@@ -119,7 +109,7 @@ is added by the pass that finds it.
 | Pages build events under each Pages source | `docs/standards/hosting-mechanics.md` → *Monitoring after a switch to Actions-source* | 2026-10-11 | The `page_build` section of GitHub's events-that-trigger-workflows reference, read over `raw.githubusercontent.com/github/docs/main/content/` (`actions/reference/workflows-and-actions/events-that-trigger-workflows.md`; docs.github.com is egress-blocked in web sessions) |
 | Pages deploy failure and cache patterns | `plugins/directives-toolkit/skills/update-pages/SKILL.md` | never verified; first entered 2026-09-24 (reported 2026-10-12) | ⏳ The next deploy that misbehaves |
 | Where repo settings live (auto-merge, branch delete, conversation resolution) | `git.md` → *Repo-settings preflight* | 2026-10-11 | GitHub docs, read over `raw.githubusercontent.com/github/docs/main/content/` (`repositories/configuring-branches-and-merges-in-your-repository/`; docs.github.com is egress-blocked in web sessions); `GET /repos/{owner}/{repo}/rules/branches/main` |
-| Scheduled-workflow inactivity auto-disable | `plugins/directives-toolkit/commands/new-repo.md` | 2026-10-11 | GitHub Actions docs, read over `raw.githubusercontent.com/github/docs/main/content/` (`actions/how-tos/manage-workflow-runs/disable-and-enable-workflows.md`; docs.github.com is egress-blocked in web sessions) |
+| Scheduled-workflow inactivity auto-disable | `docs/guides/cron-email-notifications.md` → *Keep it alive* | 2026-10-11 | GitHub Actions docs, read over `raw.githubusercontent.com/github/docs/main/content/` (`actions/how-tos/manage-workflow-runs/disable-and-enable-workflows.md`; docs.github.com is egress-blocked in web sessions) |
 | Actions cache scope | `docs/standards/cicd-setup.md` → *Step 1* | 2026-10-11 | GitHub Actions cache docs, read over `raw.githubusercontent.com/github/docs/main/content/` (`actions/reference/workflows-and-actions/dependency-caching.md`; docs.github.com is egress-blocked in web sessions) |
 | Pages serves every committed path of a branch-source site | `docs/standards/hosting-mechanics.md` → *Choosing the Pages source* | 2026-10-11 | `curl -I` this repo's Pages URL for `CLAUDE.md` and a `docs/internal/` file |
 | What the GitHub MCP reads return for reactions and labels on a PR | `docs/standards/pr-mechanics.md` → *Reading reactions* | 2026-10-11 | `issue_read` (`get`, `get_labels`) and `pull_request_read` (`get`) on a merged PR of this repo |

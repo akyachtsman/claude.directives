@@ -9,10 +9,10 @@ Fetch a doc only when working in its area; never bulk-read at start.
 - `docs/standards/code-review-standard.md` — blocking vs. non-blocking review criteria
 - `docs/guides/usage-guide.md` — agent installation, review boundaries, `.agent-reports/` layout
 - `docs/standards/ci-triage.md` — expected vs. real CI failures, workflow trigger rules
-- `docs/standards/pr-mechanics.md` — evidence behind `git.md` → *PR Lifecycle* (missing wakes, verdict-gate exits, reaction ladder, review metering)
-- `docs/standards/session-mechanics.md` — evidence behind `global.md`'s session rules
-- `docs/standards/hosting-mechanics.md` — evidence behind `global.md` → *Hosting & Deployment*
-- `docs/standards/viewport-classes-history.md` — evidence behind the viewport-classes gate (`.main/testing/UI_TESTS.md`)
+- `docs/standards/pr-mechanics.md` — mechanics behind `git.md` → *PR Lifecycle* (missing wakes, verdict-gate exits, reaction ladder, review metering)
+- `docs/standards/session-mechanics.md` — mechanics behind `global.md`'s session rules
+- `docs/standards/hosting-mechanics.md` — mechanics behind `global.md` → *Hosting & Deployment*
+- `docs/standards/viewport-classes-history.md` — mechanics behind the viewport-classes gate (`.main/testing/UI_TESTS.md`)
 
 ### QA/data agents — ship in the directives-toolkit plugin
 From the `directives-toolkit` plugin (`global.md` → *Skill Bootstrap*), namespaced
@@ -110,8 +110,7 @@ check, reading the diff, "static checks are green", "it will run in CI".
 Any change that creates, edits or deletes saved data (the stale-copy bug: right after
 Save, wrong on reopen, right after refresh):
 - **Every sibling operation, not just the one touched or reported:** add,
-  edit/rename, move/reorder, delete, whichever the object supports. A fix to delete is a
-  reason to test add.
+  edit/rename, move/reorder, delete, whichever the object supports.
 - **Every checkpoint, the same expected value at each:**
   1. right after Save;
   2. close and reopen the same panel or dialog, no page reload;
@@ -178,8 +177,7 @@ A scenario or a browser that cannot run here: read `.main/testing/SANDBOX_RUNS.m
 `node .github/scripts/browser-ladder.js chromium` (it needs .github/scripts/package.json beside it).
 
 ## CI triage
-- `qa.yml` runs on push to `main` and on PRs targeting `main` (the PR trigger covers branch
-  commits; listing `claude/**` under push would run everything twice).
+- `qa.yml` runs on push to `main` and on PRs targeting `main`; never list `claude/**` under push.
 - Static Checks must pass before merge. The local `UI Tests` job is **blocking by default**
   for the static/no-backend tier (the suite runs fully against the bundled local server).
   A repo may set the ui-suite composite's `advisory-run: 'true'` as an explicit, temporary
@@ -187,7 +185,7 @@ A scenario or a browser that cannot run here: read `.main/testing/SANDBOX_RUNS.m
   remains the authoritative live gate for auth/backend-dependent flows.
 - `qa-live.yml` failures against the live app are fixed before work is done.
 - **Quarantine, don't blanket-disable:** a single flaky UI spec is skipped alone with a
-  tracking note; never `continue-on-error` on the whole UI job (silently drops all coverage).
+  tracking note; never `continue-on-error` on the whole UI job.
 - Workflow YAML is validated on every CI run: keep it parseable.
 
 ## Circuit breakers (autonomous fix loops)

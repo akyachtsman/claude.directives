@@ -95,7 +95,7 @@ notes: chat.workspaces `.main/tools/`; its `git` threads change them.
   user could see, never a browser the user started; Chrome at most once every 15 minutes.
 - Chrome disappears mid-task: run `claim` once, report what it printed, never retry in a loop.
 - `~/browser-assistant/up.sh mem`: memory, the browsers running and their size, the last alerts.
-    How it works: chat.workspaces `.main/tools/README.md`.
+  How it works: chat.workspaces `.main/tools/README.md`.
 
 ## The user's okay
 

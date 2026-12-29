@@ -12,8 +12,7 @@ repository.
 - **CLI / desktop:** `scripts/install-toolkit.sh`; `.claude/settings.json` also enables the
   official plugins it installs alongside.
   - Review and security: Anthropic-maintained plugins.
-    - `frontend-design`, `plugin-dev`: a session may propose an alternative.
-
+  - `frontend-design`, `plugin-dev`: a session may propose an alternative.
 - Each project's `.claude/settings.json` carries `extraKnownMarketplaces` +
   `enabledPlugins` (copy `templates/claude-settings.json`).
 - Updates track `main`: with the `SessionStart` hook (`.claude/hooks/session-start.sh`), in the

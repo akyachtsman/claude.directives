@@ -499,7 +499,7 @@ const FLOW = [
   ['cron-email-notifications.md', 'package.json', 'exp', 'sets up'],
   // Phase 0 re-reads global.md always and any other directive the session has
   // already read, so all five are drawn.
-  ['/refresh-repo', 'global.md', 'ret', 'Phase 0 re-reads it', 'a', '`directives/global.md`, the project index'],
+  ['/refresh-repo', 'global.md', 'ret', 'Phase 0 re-reads it', 'a', "`directives/global.md`, the project's"],
   ...['git.md', 'design.md', 'test.md', 'data.md'].map(d =>
     ['/refresh-repo', d, 'ret', 'Phase 0 re-reads it when the session has read it', 'a', 'or home file this']),
 ];

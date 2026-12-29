@@ -47,8 +47,8 @@ scripts, untracked files that ride into the refresh PR.
 
 The session's working rules were loaded at session start and do NOT update
 themselves. Re-read, on live `main`: `.main/GLOBAL_INDEX.md`, `.main/GUARDRAILS.md`,
-`.main/REPO_RULES.md`, `directives/global.md`, the project index with the files it names
-for every start, and each directive (`git.md`, `design.md`, `test.md`, `data.md`) or home file this
+`.main/REPO_RULES.md`, `directives/global.md`, the project's `CLAUDE.md`, its index with the
+files it names for every start, and each directive (`git.md`, `design.md`, `test.md`, `data.md`) or home file this
 session already read. Nothing else.
 Note: plugin content and `.claude/settings.json`
 load at session start only — a mid-session upstream merge never reaches THIS

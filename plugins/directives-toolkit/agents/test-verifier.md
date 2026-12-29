@@ -6,7 +6,7 @@ model: sonnet
 color: yellow
 ---
 
-Read `.main/PROJECT.md` first, and `.main/TESTING.md` for the tests (a project not split yet: `CLAUDE.md`); "`CLAUDE.md`" below means those two. Read another `.main/` file only when the task names it. Every project-specific value — URLs, IDs, paths,
+Read `CLAUDE.md`, the project index, the files it names for every start and the one it routes test work to first; "`CLAUDE.md`" below means those (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when the task names it. Every project-specific value — URLs, IDs, paths,
 workflow names — comes from there; hardcode none of them here. Secrets are the
 exception: they come from the environment, never from a file in the repo.
 

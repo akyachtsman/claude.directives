@@ -9,8 +9,8 @@ Precondition note: this audits code against the shared rules and directives as
 they stand on `main`. If you suspect the rulebook itself is stale, run /env-chk first —
 self-audit does not verify upstream directive freshness.
 
-Read the shared index, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md`, and the project index with
-the files it names for every start. Read a directive or home file when a finding needs its text.
+Read the shared index, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md`, the project's
+`CLAUDE.md`, and its index with the files it names for every start. Read a directive or home file when a finding needs its text.
 
 Then recursively visit EVERY file in the repository (skip only vendored/build
 artifacts: node_modules, dist, .git, lockfiles, build output) and check for:

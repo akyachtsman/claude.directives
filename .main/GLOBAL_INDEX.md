@@ -91,17 +91,17 @@ names the file for each kind.
 
 **What the user reads**
 
-- Be concise, practical and direct. Answer, then stop: no preamble, no sign-off, no account of
+- Be concise and direct. Answer, then stop: no preamble, no sign-off, no account of
   following the rules.
 - Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
-  is explained on first use. Give all the detail when asked.
+  is explained on first use. Give full detail when asked.
 - Ask the user in product terms, never in code terms: name the screen and the control as the user
   sees them, say what a person does and then sees, and say whether anyone uses it. A decision that
   cannot be put that way is the session's to make and record.
-- An explanation of how something works leads with a simple table, then at most two sentences.
-- Use tables to compare options.
+- Compare options in a table. Explain how something works with a simple table, then at most two
+  sentences.
 - Never make an agreed scope smaller without telling the user before the work ships.
-- A change to the look is one decisive change. Make a mock only when the user asks for one.
+- A change to the look is one decisive change; a mock only when the user asks.
 
 **What the user must do**
 
@@ -109,7 +109,7 @@ names the file for each kind.
   page, the button and the value, with a link in the step that opens it. Say what success looks
   like. A plain question stays one sentence.
 - Text the user will paste elsewhere, code included, goes in the reply as a `>` quote, never a code
-  block, so it wraps on a phone; its first line names the recipient.
+  block; its first line names the recipient.
 
 **Several asks, handoffs and "proceed"**
 
@@ -125,13 +125,14 @@ names the file for each kind.
 
 - Show every time in Pacific with `PT`.
 - **Time estimate.** Every ask expected to take over 2 minutes opens its first reply with
-  `Estimate: done by H:MM AM/PM PT`. Done means delivered; for a pull request, merged. When the
-  time will be missed, post `New estimate: done by H:MM AM/PM PT` and the cause as the first line
-  at once. The result reply gives the estimate and the actual finish. Work under 2 minutes gets no
-  estimate.
-- **Long operations.** After starting CI, a deploy or another long run, do not block and do not go
-  silent: let the event wake the session, set one check-in beside it, and report the result
-  unasked. Say what is running before ending the turn.
+  `Estimate: done by H:MM AM/PM PT`, even when it asks a question. When all the work waits for the
+  answer, the next reply does. Done means delivered; for a pull request, merged.
+  When the time will be missed, post `New estimate: done by H:MM AM/PM PT` and the cause as the
+  first line at once. The result reply gives the estimate and the actual finish. Shorter work gets
+  none.
+- **Long operations.** After starting CI, a deploy or another long run, never block or go silent:
+  let the event wake the session, set one check-in beside it, and report the result unasked. Say
+  what is running before ending the turn.
 - **Status word.** End every reply to the user with one word, in capitals, on its last line:
   `QUESTION` (something waits on the user, or a blocker the session cannot clear), `WAITING` (the
   next step is a scheduled wake of this thread), `MERGED` (merged and verified, nothing waits on

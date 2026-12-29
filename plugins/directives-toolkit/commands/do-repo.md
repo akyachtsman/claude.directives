@@ -3,34 +3,23 @@ description: "Inspect, compare, or audit any public GitHub repo over raw URLs an
 argument-hint: "<owner/repo> [inspect|compare <target>|audit]"
 phase: cross-cutting
 ---
-Generic cross-repo operator. Invoked as `/do-repo <repo> <command>`, where
-`<repo>` is `owner/name` (or a bare name under `akyachtsman`) and `<command>` is
-one of the verbs below. **Read-only**: never write to, branch, or open PRs
+Generic cross-repo operator: `/do-repo <repo> <command>`, where `<repo>` is `owner/name` (or a bare name under
+`akyachtsman`) and `<command>` is one of the verbs below. **Read-only**: never write to, branch, or open PRs
 against the target repo, and never touch this session's working tree or `.git`.
 
-**Transport: raw URLs for files, git for refs and listings — never the API.** A
-web session's proxy refuses `api.github.com` (and so `gh api`) and the codeload
-tarball for any repo the session was not opened on, which is every repo this
-command exists for (verified 2026-10-08: 403, "GitHub access to this repository
-is not enabled for this session"; WebFetch is refused too).
-`raw.githubusercontent.com` and git transport serve any public repo with no auth
-and no quota. For a listing, a **blob-less shallow clone into a scratch
-directory** fetches the tree and no file contents; `--no-checkout` leaves
-nothing on disk but the scratch `.git`, which is deleted after.
+**Transport: raw URLs for files, git for refs and listings — never the API** (`api.github.com`, `gh api`,
+codeload and WebFetch are refused for other repos). For a listing: a blob-less shallow clone into a scratch
+directory, deleted after.
 
-Shell state does not carry between separately-run blocks, so each block below
-sets everything it uses. Set `repo=` (and `path=` where named) at its top.
+Set `repo=` (and `path=` where named) at the top of each block; shell state does not carry between blocks.
 
-Repo-ops family note: current-repo lifecycle is `/new-repo`, `/refresh-repo`,
-`/audit-repo`; THIS command is the other-repo READ adapter. The verb list below
-is **closed** — unknown verb → refuse and list the supported verbs; never
-improvise one.
+The verb list is **closed**: unknown verb → refuse and list the supported verbs. Current-repo lifecycle is
+`/new-repo`, `/refresh-repo`, `/audit-repo`.
 
 ## Commands
 
 ### inspect
-List every file in the repo (full recursive tree) at the default branch's head
-— paths only; the blob-less listing carries no sizes:
+List every file (full recursive tree) at the default branch's head, paths only:
 ```bash
 repo="<owner/name>"
 src="https://github.com/$repo.git"
@@ -50,9 +39,8 @@ else
 fi
 if [ -n "$objs" ]; then rm -rf "$objs"; fi
 ```
-Report the file list, grouped by directory, with the count. Sizes are not in a
-blob-less listing; where they matter (large files, binaries), read the few
-candidates by raw URL and report their byte counts. To read a specific file:
+Report the file list, grouped by directory, with the count. Where sizes matter, read the few candidates by raw
+URL and report their byte counts. To read a specific file:
 ```bash
 repo="<owner/name>"; path="<path>"
 ref=$(git ls-remote --symref "https://github.com/$repo.git" HEAD \
@@ -62,30 +50,19 @@ ref=$(git ls-remote --symref "https://github.com/$repo.git" HEAD \
 ```
 
 ### compare <target>
-Diff the repo (or a path within it) against `<target>`, where `<target>` is
-another `owner/name`, a `repo:path`, or a local file. Steps:
+Diff the repo (or a path within it) against `<target>`: another `owner/name`, a `repo:path`, or a local file.
 1. `inspect` both sides to get their file/section inventories.
-2. For overlapping files, fetch both by raw URL into temp files and show a
-   content diff (`git diff --no-index -- a b` on the temp files).
-3. Summarize: what exists only on the left, only on the right, and what differs.
-Use this to confirm whether content from an old repo has been migrated into a new
-one.
+2. For overlapping files, fetch both by raw URL into temp files and show a content diff (`git diff --no-index -- a b`).
+3. Summarize: only on the left, only on the right, what differs.
 
 ### audit
-Run `/audit-repo`'s checklist (directive drift, errors, redundancies, logic
-correctness, structural soundness) against the FETCHED tree — read-only,
-findings-only, same severity grouping. That command's definition is canonical;
-do not maintain a separate audit spec here. For an audit that reads many files,
-clone without `--filter=blob:none` (still `--depth 1 --no-checkout`, into a
-scratch directory) and read each with `git -C "$objs" show HEAD:<path>`, rather
-than one raw request per file. If the caller names specific
-expectations (`audit <repo> expects:<a,b,c>`), additionally verify each listed
+Run `/audit-repo`'s checklist against the FETCHED tree: read-only, findings-only, same severity grouping. For
+many files, clone without `--filter=blob:none` (still `--depth 1 --no-checkout`, into a scratch directory) and
+read each with `git -C "$objs" show HEAD:<path>`. With `audit <repo> expects:<a,b,c>`, also verify each listed
 path/section exists and report which are missing.
 
 ## Output
-Always end with a compact verdict: for `inspect`, the file count and tree; for
-`compare`, the three-way only-left / only-right / differs summary; for `audit`,
-a pass/fail list of checks. Keep it scannable. A fetch that failed is reported
-as CANNOT READ, never as a missing file. Never modify the target repo.
+End with a compact verdict: `inspect`, the file count and tree; `compare`, the only-left / only-right / differs
+summary; `audit`, a pass/fail list of checks. A failed fetch is CANNOT READ, never a missing file.
 
 The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

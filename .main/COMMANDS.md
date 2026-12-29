@@ -24,8 +24,7 @@ Show this list:
 
 ## `cmd threads`
 
-The coordinator posts, in the project chat, the list of every open thread in the project, in the
-exact format below. A thread that receives `cmd threads` passes it to its coordinator with the
+The coordinator posts, in the project chat, every open thread in the project, in the format below. A thread that receives `cmd threads` passes it to its coordinator with the
 user's message attached.
 
 **Data.** List the threads active since the coordinator session started or in the last 24 hours,
@@ -66,18 +65,12 @@ Say "close 4–5" and I'll resolve them.
 QUESTION
 ```
 
-- The first line is always `Here's every open thread. The ones that need you come first.`
-- Each group label is bold, on its own line, followed by a blank line.
-- The numbering runs on across all groups.
-- Each item starts with a link to the thread. The short title is two to five words in plain
-  language, never the thread's dotted label.
-- In **Needs you** and **Still working**, the link is followed by a colon and one plain sentence.
-  In **Done, can close**, the link stands alone, or is followed by a short clause only when it
-  adds something.
+- First line, bold group labels and numbering across groups: always as shown.
+- The short title is two to five plain words, never the thread's dotted label.
+- A **Done, can close** item gets a short clause only when it adds something.
 - Every pull request named in an item is a link.
-- The closing line is `Say "close N–M" and I'll resolve them.`, with the item numbers of the
-  **Done, can close** group; for a single item, `Say "close N"`. Leave the line out when that
-  group is empty.
+- The "close" line carries the numbers of the **Done, can close** group; one item: `Say "close N"`;
+  none: leave the line out.
 - The last line is the status word of [GLOBAL_INDEX.md](GLOBAL_INDEX.md): `QUESTION` when **Needs
   you** or **Done, can close** has items, otherwise `DONE`.
 - Never write strike-through, check marks or thread icons in the list.

@@ -1,20 +1,12 @@
 # Scheduled jobs with email notifications
 
-A scheduled **GitHub Actions** job that runs a Node script and emails a
-notification. Transport-agnostic (any SMTP provider) and DST-safe. It carries
-no guard against GitHub's 60-day scheduler auto-disable (public repositories
-only); that limit counts inactivity, so a repo where PRs land is not at risk
-(*Keep it alive* below).
+A scheduled **GitHub Actions** job that runs a Node script and emails a notification (any SMTP provider, DST-safe).
 
-A project gets this kit **when it has a scheduled task** (owner ruling,
-2026-10-10): a `schedule:` workflow starts recurring work the moment it lands,
-so `/new-repo` does not install it by default; add it with the task
+A project gets this kit **when it has a scheduled task** (owner ruling, 2026-10-10); add it with the task
 (`docs/standards/cicd-setup.md` Step 9f). The SMTP secrets and variables are
-needed only if the project sends email (NEW-REPO-USER-INSTRUCTIONS Step 1). The
-shipped entry point `notify-task.js` **guards on the config and emits a GitHub
-Actions notice (not a crash) if a required secret/variable is missing**, then
-skips — so an unconfigured repo is obvious in the Actions log. Replace the body
-of `notify-task.js` with your project's real notification.
+needed only if the project sends email (NEW-REPO-USER-INSTRUCTIONS Step 1). `notify-task.js`
+**emits a GitHub Actions notice and skips if a required secret/variable is missing**. Replace its body with your
+project's real notification.
 
 ## Files
 - `.github/workflows/cron-notify.yml`  — the scheduled job, a caller of `shared-cron-notify.yml` (runs `notify-task.js`)
@@ -41,9 +33,7 @@ The shared workflow stages `notify-email.js` (the SMTP helper `notify-task.js`
 | `ALERT_FROM` | optional, default = `SMTP_USER` |
 | `ALERT_TO` | recipient address; defaults to `SMTP_USER` (change anytime, no redeploy) |
 
-> Only the **credential** (`SMTP_PASS`) is a Secret — host, port, user, and the
-> alert addresses are non-sensitive, so they live in *Variables* where they stay
-> editable without a redeploy. **On a public repo, never put a credential
+> **On a public repo, never put a credential
 > (`SMTP_PASS`, any key or PAT) in a Variable — Variables are world-readable.**
 
 > The task's own backend inputs are separate (see the data directive
@@ -90,13 +80,8 @@ The shared workflow stages `notify-email.js` (the SMTP helper `notify-task.js`
   ```
 
 ## Keep it alive
-GitHub **disables scheduled workflows in a public repository after 60 days of
-repository inactivity** —
-inactivity, not elapsed time, so a repo where PRs land never approaches it and
-needs nothing here. GitHub emails repo admins before disabling, and re-enabling
-is one click.
-
-A keepalive workflow that resets that clock is **not part of this standard** — why: `docs/standards/cicd-setup.md` → *9f — Scheduled-job notifications*.
+GitHub **disables scheduled workflows in a public repository after 60 days of repository inactivity** (it emails
+admins first; re-enabling is one click). A keepalive workflow is **not part of this standard**: `docs/standards/cicd-setup.md` → *9f — Scheduled-job notifications*.
 
 ## When the GitHub cron isn't enough
 Scheduled jobs run as GitHub Actions, data-heavy and timing-sensitive ones

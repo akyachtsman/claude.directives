@@ -9,8 +9,7 @@ source, flipping a repository's visibility, or when a deploy misbehaves.
 - No build: what is committed is served.
 - A session never commits built output, except a generated file CI regenerates and
   checks with `--check` every run.
-- **Opt-in** for a concrete need (TypeScript, Tailwind, bundled npm, minification,
-  image optimisation): build in CI, deploy via Actions-source Pages (a build forces
+- **Opt-in** for a concrete need: build in CI, deploy via Actions-source Pages (a build forces
   Actions-source). Where a filtered copy is also required: build, filter the output,
   keep the 200/404 assertions in the deploy workflow.
 - **The rule that outranks any list:** whatever tests, serves or watches the site

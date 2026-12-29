@@ -19,26 +19,26 @@ The two refusals, by their words:
 
 ## Shown offline
 
-The Browser Assistant is shown offline when the cloud cannot reach its Remote Control: `list_devices` gives
+The BA is shown offline when the cloud cannot reach its Remote Control: `list_devices` gives
 `offline: true` or a `remote_control` state of `offline`, `remote_control_status` gives
-`connected: false` and `served: false`, or the thread shows "went offline". The Browser Assistant can be on
+`connected: false` and `served: false`, or the thread shows "went offline". The BA can be on
 and awake while shown offline. `last_activity_at` is the time of the last message sent to the
 session. A missing device and "Your device didn't respond" follow "Route check".
 
 1. **Never say the Browser Assistant is off, closed or asleep;** never ask the user to open it, wake it or
-   restart anything. Say the Browser Assistant cannot be reached right now and the work runs by itself when it
+   restart anything. Say the BA cannot be reached right now and the work runs by itself when it
    is back.
-2. **A brief sent to a running session while the Browser Assistant is offline is held** and starts within
+2. **A brief sent to a running session while the BA is offline is held** and starts within
    seconds of its return, unwatched. Send one only if it may run at any hour: it says when it
    was written, has the session read the clock first, and carries "No claim at a job's hour".
    Work that must not run late waits for the link. A failed start is not retried before the next look.
 3. **Look again three times:** `list_devices` 15 minutes, 1 hour and 3 hours after the flag
    (`send_later`), then no more.
 4. **Still offline at the 3-hour look:** tell the user and the coordinator once, in one line:
-   since when the Browser Assistant cannot be reached, what waits for it, and that it comes back when the Browser Assistant
+   since when the BA cannot be reached, what waits for it, and that it comes back when the BA
    is on with its Wi-Fi connected.
-5. **A claim held when the flag appears:** tell the coordinator. While the Browser Assistant's own network is
-   down `up.sh` keeps the claim; extend it at once on the return. With the Browser Assistant's network up it
+5. **A claim held when the flag appears:** tell the coordinator. While the BA's own network is
+   down `up.sh` keeps the claim; extend it at once on the return. With the BA's network up it
    runs out by itself; claim again only after the return.
 6. **Read the cause 2 minutes after the return.** The session the held brief started, or else a
    read-only session (the coordinator's go, no `claim`), runs
@@ -51,7 +51,7 @@ session. A missing device and "Your device didn't respond" follow "Route check".
    `status` without a `net` part = an older `up.sh`: read Remote Control's own timed lines
    instead, with
    `cat ~/browser-assistant/logs/remote-control.log.1 ~/browser-assistant/logs/remote-control.log 2>/dev/null | sed 's/\x1b\[[0-9;?]*[ -/]*[@-~]//g; s/\r/\n/g' | grep -a -E "^ *\[[0-9:]+\] (Reconnected|Error)" | tail -8`.
-   They give times on the Browser Assistant's clock and no kind: report them with each log file's date. An
+   They give times on the BA's clock and no kind: report them with each log file's date. An
    `Error` line followed by `Reconnected` explains the spell. Tell the coordinator, who gives the
    user the install line (chat.workspaces `.main/tools/README.md`).
 7. **A deep thread** ([TOOL_USE.md](TOOL_USE.md)) for: an offline spell neither `up.log` nor

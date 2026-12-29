@@ -3,8 +3,6 @@
 Read this when a test or a browser cannot run in the sandbox, or when recording what a project cannot
 run here. The two absolute rules: `directives/test.md` → *Sandboxed local runs*.
 
-A sandbox run can fail for environment reasons alone.
-
 A scenario that cannot run here: **supply the missing thing** (an unreachable app host → a
 local static server with `APP_URL` pointed at it). A blocked runtime CDN import needs
 vendoring, rewriting or proxying instead.
@@ -28,8 +26,7 @@ date, the causes, and what would make it wrong.
   node .github/scripts/browser-ladder.js chromium
   ```
 
-  It tries the present browser, then `playwright install`, then `install --with-deps`,
-  **launching after each**. Exit 0: no ceiling for that browser; exit 1 quotes the launch
+  Exit 0: no ceiling for that browser; exit 1 quotes the launch
   error (the record's evidence). CommonJS: it runs only beside .github/scripts/package.json
   (`"type": "commonjs"`); the two install together. **Grade on whether the browser
   LAUNCHES**, never on an install's exit code or a dependency-phase abort.

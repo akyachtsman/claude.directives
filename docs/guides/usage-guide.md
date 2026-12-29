@@ -1,8 +1,7 @@
 # Usage Guide
 
-How agents and skills get into a project, and where their reports go. Agents and
-skills are **not** a committed runtime dependency — they bootstrap fresh from
-`claude.directives` each session.
+How agents and skills bootstrap into a project, and where their reports go. They come fresh from
+`claude.directives` each session, never committed.
 
 ## Installation
 

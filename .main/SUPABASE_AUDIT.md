@@ -5,7 +5,7 @@ project's first migration, and before exposing a schema, enabling `pg_graphql` o
 
 ## Secret Columns
 
-A row policy decides which rows, never which columns. Every backend security
+Every backend security
 audit, and any change adding a secret column (before merge), runs these four
 checks. No backend: N/A.
 1. **List every secret column:** passwords, outside-service logins, API keys,
@@ -23,9 +23,8 @@ checks. No backend: N/A.
    row policy alone is never the lock.
 4. **A "readable by all, tighten later" note fails the audit unless it is on the
    accepted-risks list.** Search code, migrations and comments for deferrals
-   ("for now", "if the threat model changes", a TODO by a grant or policy). Fix
-   each or record it (*Record accepted residuals*, `directives/data.md`). A deferral only in a
-   comment is a finding.
+   ("for now", a TODO by a grant or policy). Fix each or record it (*Record accepted residuals*,
+   `directives/data.md`). One left only in a comment is a finding.
 
 ## Supabase Defaults
 

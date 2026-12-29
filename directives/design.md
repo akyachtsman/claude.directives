@@ -193,8 +193,7 @@ the product, each from its own token pair in `tokens.css`:
 
 ## Script loading
 An inline `<script>` binding listeners goes at the end of `<body>`, or wraps its bindings
-in `DOMContentLoaded` (with a `document.readyState` fast-path). Binding to an unparsed
-element silently kills every later handler (`test.md`'s console-error gate catches it).
+in `DOMContentLoaded` (with a `document.readyState` fast-path).
 
 ## Cross-platform & responsive
 Every UI works on desktop, tablet and phone; design responsive-first:
@@ -204,8 +203,7 @@ Every UI works on desktop, tablet and phone; design responsive-first:
   holds; only the part that changed (the message, the list) grows or shrinks inside it. Its
   width comes from the window or the person's own act (folding a panel, turning a phone),
   never from a tab, tick box, message, loading line or empty list. A centred block capped by
-  `max-width` also gets `width: 100%`: as a grid or flex item it shrinks to its content
-  (the house `.page` does). Proof: the project's own scenario asserts the frame's left and
+  `max-width` also gets `width: 100%`. Proof: the project's own scenario asserts the frame's left and
   right edges are unchanged after each state change.
 - **Touch and pointer:** every action works by tap, click and keyboard. **No hover-only
   states or controls**; pair every `:hover` with a tap or focus equivalent.

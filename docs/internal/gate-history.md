@@ -1,17 +1,7 @@
 # Gate History — why the local gate looks like this
 
-Internal. `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)* once kept one line
-of purpose per command; since 2026-10-11 it runs `qa.yml`'s `validate` job through
-`run-local-gate.py` and keeps only the steps outside that job and the hard rules
-a session must follow (batch C, S1). The round-by-round
-history and evidence behind those lines lives with the script it is about, in that
-script's header comment under **HISTORY MOVED FROM CLAUDE.md (2026-09-23)**. This
-file holds the part with no single script home: history about a byte-identical
-pair (editing one copy would break the paired-file check), about a step that is not
-a script, and about the gate as a whole. Moved verbatim on 2026-09-23 (owner
-ruling: slim `CLAUDE.md`, move history to script headers or `docs/internal/`).
-Since 2026-10-07 it also holds the incident history behind `/refresh-repo`'s
-rules (*Refresh-repo history*), which the command keeps only as rules.
+Internal. Incident detail is in git history and in each script's header comment (**HISTORY MOVED FROM CLAUDE.md
+(2026-09-23)**). This file says where to look, and lists what has no script of its own.
 
 ## Where each script's history now lives
 
@@ -32,170 +22,66 @@ rules (*Refresh-repo history*), which the command keeps only as rules.
 
 ## The ui-tests `npm install` step
 
-From the Local gate comment: RUN THIS FIRST: BOTH viewport checks below resolve
-@playwright/test from templates/ui-tests, and on a clean tree the cases exit 1
-with "CANNOT RUN" before a single case runs (#347 round 36). One-time ~2.4s
-network step; node_modules/ is gitignored and no lockfile is written.
+Run it first: both viewport checks resolve `@playwright/test` from `templates/ui-tests`, and on a clean tree the cases
+exit 1 with "CANNOT RUN". `node_modules/` is gitignored and no lockfile is written.
 
 ## Run the gate after `git add`
 
-The rule stays in `CLAUDE.md`. Its evidence: Measured 2026-08-26 on #325: the
-gate passed 14 checks with `templates/scripts/check-py-warnings.py` untracked,
-and `check-exports` failed on that exact file in CI one minute later. This is the
-fail-open family (#323) inside the gate itself — a pass and a did-not-look are the
-same output.
+An untracked file passes the gate locally and fails `check-exports` in CI (#325).
 
 ## `build-logical-map.js --check` and `node --check`
 
-From the `qa.yml` bullet in *Self-test monitoring*: It also runs
-`build-logical-map.js --check`, so a committed map that no longer matches
-the tree fails the build, and `node --check` over the exported JS templates
-— `Repo Map UI` exercises this repo's own map suite, not `templates/ui-tests/`, so
-without that step a syntax error in the largest file we ship would be found by a
-downstream project's CI rather than ours.
+`qa.yml` also runs `build-logical-map.js --check` (a committed map must match the tree) and `node --check` over the
+exported JS templates, which `Repo Map UI` does not exercise.
 
 ## Retired gates
 
-| Gate | Retired | Why |
+| Gate | Retired | Replaced by |
 |---|---|---|
-| `check-action-siblings.py` and `check-action-siblings-cases.py` | 2026-10-27 (#460 step 5) | They refused an untracked file under `templates/actions/*/`, because `/new-repo` and `/refresh-repo` once copied a composite's directory and twice copied only its `action.yml` (#353). Since Phase E of #460 step 4 neither installs a composite: the shared workflows check this repo out at the called commit, so a composite's siblings are whatever that commit tracks, and `qa.yml`'s `Shared QA self-test` runs both composites from exactly such a checkout on every PR. An untracked sibling now fails there |
-| Check 6's npm-in-YAML reader in `check-refresh-derivation.py`, with its eleven cases | 2026-10-27 (#460 step 5) | It asked a workflow caller that ran `npm` in `.github/scripts` to name `package.json`. Since Phase E the derivation's callers are `directives/*.md` alone, so no caller can be YAML; the rest of check 6 (local `require`/`import`, the CommonJS manifest) stays |
-| The inline `Validate workflow YAML` step in `qa.yml` | 2026-10-12 | It ran `yaml.safe_load` over the workflows and `templates/actions/*/action.yml`, which accepts an anchor in an `action.yml` and a merge key anywhere, both refused by GitHub |
-| `check-landing-cards.js` and the landing-page `:root` palette `diff` | 2026-10-08 | The two landing pages (`index.html`, `docs/site/index.html`) were merged into the root page by owner decision; `docs/site/index.html` is now a redirect stub, so the checker had nothing left to sync. Its 2026-08-22 ruling on what it guaranteed went with it. Its single-page assertions were NOT retired: they moved into `check-paths.js`'s third pass — each card is an `<a>` with an `href` of the shape `docs/site/<filename>.html`, closed by `</a>`, the root page has at least one card, and every target is a tracked regular file; the target check widened to every same-site link in every tracked `.html` page, read by a spec tokenizer and resolved as a browser would (Codex on #415). Only the sync half (count, order, attributes, content across two pages) went |
+| `check-action-siblings.py` and `check-action-siblings-cases.py` | 2026-10-27 (#460 step 5) | `qa.yml`'s `Shared QA self-test`, which runs both composites from a checkout of the called commit |
+| Check 6's npm-in-YAML reader in `check-refresh-derivation.py` | 2026-10-27 (#460 step 5) | Nothing: the derivation's callers are `directives/*.md` alone |
+| The inline `Validate workflow YAML` step in `qa.yml` | 2026-10-12 | The parser in `.github/scripts/gh_yaml.py`, which refuses what GitHub refuses |
+| `check-landing-cards.js` and the landing-page `:root` palette `diff` | 2026-10-08 | `check-paths.js`'s third pass; the two landing pages were merged |
 
 ## Refresh-repo history
 
-Moved from `plugins/directives-toolkit/commands/refresh-repo.md` on 2026-10-07
-(audit of 2026-10-06, finding F). The command keeps every rule, every command and
-the short reason a session needs to apply each one; the incidents that produced
-those rules live here, under the command's own section names.
+The failures `/refresh-repo`'s rules prevent, by the command's own sections. Detail: git history of this file.
 
 ### Phase 1 — the tree-fetch guard
 
-- **Shell options.** The block runs the same under `-e`, `-u` and
-  `-o pipefail` because each was a separate Codex finding on #394; it is tested
-  against all of them rather than fixed one option at a time.
-- **The tree-object marker.** claude.prop, 2026-10-05: a 403 from a
-  project-scoped session landed its JSON error body in `$tree`, which is
-  non-empty, so the old emptiness test passed and every reference printed
-  BROKEN — five false alarms. Hence the clean-exit-plus-`TREE <sha>` first-line
-  test.
-- **Remote-session transport** was verified 2026-07-18 by apfp.claude: `gh`
-  absent, `api.github.com` proxy-blocked or rate-limited, raw URLs served.
+- The block runs the same under `-e`, `-u` and `-o pipefail` (#394).
+- A 403's JSON error body is non-empty, so the guard tests a clean exit plus a `TREE <sha>` first line.
 
 ### Phase 1.5 — installed-copy integrity
 
-- **Why the pass exists.** Identified gap, 2026-07-19: Phase 2 sees only what
-  upstream changed, so an accidental session edit to a project's `qa.yml` would
-  never have been flagged.
-- **`CANNOT-VERIFY` vs `NO-TEMPLATE`.** The audit of 2026-10-06 found any failed
-  fetch read as `NO-TEMPLATE`, so a blocked host, a timeout or a 5xx skipped a
-  file that may well have drifted. Only a 404 is `NO-TEMPLATE` now.
-- **`.github/actions/*/*`, not `*/action.yml`.** The composites copy row moved to
-  whole directories in #347 round 35; this scan did not, and round 36 caught the
-  half that was left. Same shape as the miss it corrected: a fix applied at one
-  level and not the one under it.
-- **No exception list.** An allow-list of files permitted to differ is the same
-  failure shape as a watch list pinned to one workflow name. `pages-retry.yml`
-  earned an exemption on 2026-08-17 and the list never learned; a verbatim
-  refresh would have deleted that hardening and re-broken the trigger it also
-  fixed (raised by apfp.claude, 2026-08-19).
-- **Disposition by diff.** 2026-08-19 produced one drift of each kind — an
-  unexplained edit and a hardening upstream had not absorbed — and only the
-  diff separated them. "Never silently preserve" exists because keeping without
-  reporting is how a fix once spent two days in one repo.
+- Phase 2 sees only what upstream changed; this pass sees local drift.
+- Only a 404 is `NO-TEMPLATE`; any other failed fetch is `CANNOT-VERIFY`.
+- `.github/actions/*/*`, not `*/action.yml` (#347).
+- No exception list: decide each drift by its diff, and report every one kept.
 
 ### Phase 2 — the path table and the skip rule
 
-- **The ui-tests row outranks a "take it wholesale" instruction.**
-  `claude.insurance` was told exactly that on 2026-08-26, by an upstream
-  session; diffing first is the only reason its `LIVE_TARGET` reachability split
-  survived — a locally-defined guard, absent upstream, without which three
-  scenarios would have run against a backend-less server on a blocking job.
-- **Kit defects.** #327: S2's fail-open reached projects that followed the
-  per-file kit rule exactly, because the fix hunk was weighed as "evolution".
-- **The scripts row is derived, not hand-listed.** A hand-list there fell behind
-  its own general form twice: `check-ui-viewports.js` was missing when
-  `claude.insurance` refreshed, and every UI job there would have died at step
-  resolution had the row been applied literally (directives#321). Reading the
-  skip rule's exception as "qa-invoked" is what let that script be skipped.
-- **A directive is a caller.** `test.md` tells a session to run
-  `.github/scripts/browser-ladder.js`, which no workflow or composite invokes.
-  The derivation found it once directives joined the caller set, and the skip
-  rule then skipped it as an absent local path — so a refresh installed a
-  directive naming a file it had not delivered, and the documented command died
-  with MODULE_NOT_FOUND (Codex, directives#355). Same class as #321 and #353, a
-  third time.
-- **Absent scheduled workflows.** `claude.trading` correctly declined
-  `cron-notify.yml` on 2026-08-26: its `notify-task.js` was still the bootstrap
-  stub that prints a placeholder and exits, no SMTP vars were set, and its real
-  scheduled work runs as `pg_cron` inside Supabase. Installing it would have
-  bought a daily checkout, a daily `npm install` and a no-op, forever. It checked
-  first that the file was not load-bearing, which is now the rule's own test.
+- The ui-tests row outranks a "take it wholesale" instruction.
+- A kit bug fix needs a kit-defects entry, or it reads as evolution (#327).
+- The scripts row is derived, not hand-listed (#321), and a directive counts as a caller (#355).
+- An absent scheduled workflow is declined when nothing depends on it.
 
 ### Deriving the referenced-script set
 
-- **Installed set, not delta.** The PR that introduced the "changed ∪
-  co-installed" rule was its own worked case: it changed
-  `templates/workflows/qa.yml` and did not touch
-  `templates/actions/ui-suite/action.yml`, so a delta-scoped derivation never
-  derived `check-ui-viewports.js` — #321 again, reproduced by the command
-  written to prevent it.
-- **Path, not invocation prefix.** Reported by PROP6, 2026-09-01, and measured
-  before the fix: the earlier form required `node ` or `python3 ` immediately
-  before `.github/`, so the real `ui-suite/action.yml` line returned no match at
-  all. The `package-lock.json` defect (`\.(js|py)` unterminated matching inside
-  `.json`) was latent in the old pattern too; the prefix requirement only kept
-  it from being reached. `check-refresh-derivation.py` was added to pin this.
-- **Mention as accepted cost.** The prose once said the opposite ("Match on the
-  INVOCATION, not the bare path"); it was left standing when the pipeline was
-  inverted, and Codex caught the contradiction on #345.
-- **Nested scripts.** Found by Codex on #345 round 2, as a guard bug: the
-  guard's own ground truth was slash-blind too, so neither scan could see
-  `.github/scripts/nested/a.py` truncating to `.github/scripts/nested`.
-- **Token boundary.** Measured on #345: the concatenation defect only exists in
-  `$buf`, so no per-caller scan can see it.
-- **The output moves.** Run against `main` on 2026-08-26 with `qa.yml` and
-  `ui-suite/action.yml` as callers, it yielded four scripts
-  (`check-contrast.js`, `workflow-ref-guard.py`, `check-job-bounds.py`,
-  `check-ui-viewports.js`), and five once directives#325 added
-  `check-py-warnings.py` to `qa.yml`.
+**Every way the derivation has failed, each one silently:**
 
-**Every way the derivation has failed, each one silently.** Nine to date, none
-hypothetical; four of the first five came from *fixing* the one before it:
-
-1. Written in the table cell with its pipes escaped for markdown — `\|` in
-   `grep -E` matches a literal pipe character, so it matched nothing and
-   exited 0.
-2. Pointed at `templates/workflows/` and `templates/actions/`, which do not
-   exist in a project — *No such file or directory*, and `sort` exited 0
-   regardless.
-3. Ran the fetch loop inside `refs=$(…)`, so a mid-loop `exit 1` left only the
-   subshell: a failed caller yielded a partial set that passed an emptiness
-   check.
-4. Asserted the result must be non-empty — which fails closed on a legitimate
-   delta whose only changed caller invokes no script.
-5. Scoped the input to the delta rather than to everything the refresh
-   installs (above).
-6. Required an invocation prefix, missing the quoted `$GITHUB_WORKSPACE` form
-   (PROP6).
-7. Concatenated callers without a delimiter, merging a trailing script path into
-   the next file's first word (#345).
-8. Excluded `/` from the character class, truncating nested scripts (#345
-   round 2).
+1. A pattern with its pipes escaped for markdown matched nothing and exited 0.
+2. Pointed at `templates/` paths a project does not have.
+3. Ran the fetch loop inside `refs=$(…)`, so `exit 1` left only the subshell.
+4. Asserted a non-empty result, which fails a legitimate delta.
+5. Scoped the input to the delta, not to everything the refresh installs (#321).
+6. Required an invocation prefix, missing the quoted `$GITHUB_WORKSPACE` form.
+7. Concatenated callers without a delimiter (#345).
+8. Excluded `/` from the character class, truncating nested scripts (#345).
 9. Took only YAML callers, missing a script only a directive names (#355).
 
 ### Phase 3 — read is not applied
 
-- **The unapplied delta path.** claude.prop measured it on 2026-10-06:
-  `templates/scripts/check-job-bounds.py` was in the delta of the refresh that
-  stamped `96c370f`, was not applied, and appeared in neither of the next two
-  deltas. It stayed stale for five weeks, until a delta-independent diff found
-  it.
-- **Whole-kit comparison.** claude.prop's two longest-standing kit divergences
-  were never named by any refresh, because workflows name kit files by bare
-  filename and a kit whose template did not change was never compared
-  (claude.prop, 2026-10-06).
-- **Settings as sets.** claude.prop's `.claude/settings.json` sat 42 permission
-  entries behind for six weeks, because a read but unapplied settings delta was
-  stamped (claude.prop, 2026-10-06).
+- A delta path read but not applied was stamped, and never came back in a later delta.
+- A kit whose template did not change was never compared.
+- A settings delta read but not applied left a project behind on permission entries.

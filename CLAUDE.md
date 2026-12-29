@@ -7,20 +7,16 @@
 
 ## Purpose
 `claude.directives` is the single, consolidated home for the company-wide agent
-standard. It merges the three former repos — `claude.global.directives`,
-`claude.design.directives`, and `claude.test.directives` — into one repo. The
-substance that downstream projects inherit lives in `.main/` and `directives/`; this file
+standard. What downstream projects inherit lives in `.main/` and `directives/`; this file
 covers only how to operate *on this repo*.
 
-**Standing upkeep mandate (owner ruling, 2026-10-12).** This repo tracks Claude itself. Keep the scaffolding
-current against what Claude Code ships natively, and prefer a native Anthropic
+**Standing upkeep mandate (owner ruling, 2026-10-12).** Prefer a native Anthropic
 capability over one maintained here: when a plugin, skill, or built-in covers what
 a toolkit command, agent, hook, or directive section does, adopt it and record it
 in `EXPORTS.json` → `externals`. A path marked **permanent** (`EXPORTS.json` →
-`swap`) delegates to the native rather than being retired for it — the whole `meta`
-domain is permanent, so its commands and guards gain a native authority, never a
-replacement. Record every native evaluated and declined in `EXPORTS.json` →
-`considered`, so the next pass reads the verdict instead of re-deriving it.
+`swap`) delegates to the native rather than being
+retired for it; the whole `meta` domain is permanent. Record every native evaluated and declined in
+`EXPORTS.json` → `considered`.
 
 **Product and token mandate (owner ruling, 2026-12-10).**
 - Serves every project; may be sold externally.
@@ -55,15 +51,14 @@ The merge gate is `git.md` → *Conditional Auto-Merge on Green*; the file-list 
 
 Repo-specific delta:
 - `main` here enforces **Require conversation resolution before merging**
-  server-side (owner, 2026-08-26), so in this repo that backstop is known to be on:
-  a blocked merge with every other gate green is that rule firing — resolve the
+  server-side (owner, 2026-08-26), so a blocked merge with every other gate green is that rule: resolve the
   threads, do not retry the merge. The other gates are still the session's to check.
 
 ## Session Start
 1. Read `.main/GLOBAL_INDEX.md`, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md` and
    `directives/global.md`; every other directive and `.main/` file only when the work needs it
    (`.main/REPO_RULES.md` section 10). Read them from the local working tree, not the raw `main`
-   URLs (on a branch, `main` copies may be stale)
+   URLs
 2. Verify the directives-toolkit plugin attached (commands/agents resolve) per `global.md` → *Skill Bootstrap*
 3. Confirm active branch: `git branch --show-current`
 4. Run `/env-chk` and report status — this includes the `scope-chk` repo-scope

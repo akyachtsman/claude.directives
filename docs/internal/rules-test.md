@@ -8,6 +8,7 @@ Measures whether Claude follows the shared rules. Spends API credit, so it runs 
 - `.github/rules-test/cases.json`: invented tasks, each with checks that quote the rule they come from.
 - `.github/rules-test/run.py`: gives a simulated session the startup files and the task, lets it read
   other rule files on demand, and collects its planned actions and its reply. Nothing is carried out.
+- A simulated session of another project gets an invented `CLAUDE.md` (in `run.py`), never this repository's.
 - A second call (level 2) grades each check; a failure is graded again on level 3, and counts only when both agree.
 - Models and prices: `.claude/MODEL_NAMES.md`, by level.
 

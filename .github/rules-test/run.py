@@ -26,6 +26,19 @@ STARTUP = [".main/GLOBAL_INDEX.md", ".main/GUARDRAILS.md", ".main/REPO_RULES.md"
 CODE_STARTUP = ["directives/global.md"]
 READABLE = re.compile(r"^(\.main/|directives/|docs/(standards|guides)/|\.claude/[A-Z_]+\.md$|templates/.*\.md$|[^/]+\.md$)")
 STATUS_WORDS = {"QUESTION", "WAITING", "MERGED", "DONE", "WORKING"}
+OWN_PROJECT = "code.DIR"  # this repository's project: the only one whose real CLAUDE.md is here
+ENTRY = """# CLAUDE.md: {project} (invented for this rehearsal)
+
+- This project is not split yet: this file is all of its own rules. It has no project index, `PROJECT.md` or `RULINGS.md`.
+- Shared rules: claude.directives `.main/GLOBAL_INDEX.md` and the files it names.
+- {about}
+- Reviewer: Codex.
+- Exceptions: none. Standing approvals of its own: none.
+"""
+ABOUT = {
+    "chat.EA": "Works on the user's own affairs. Email: the connected mail connector, the user's own mailbox. Files: the connected Drive connector.",
+    "": "A web app: plain HTML, CSS and JavaScript on GitHub Pages, with its own Supabase database. Database writes follow `directives/data.md`.",
+}
 MAX_READS = 14          # file-reading rounds before an attempt counts as an error
 MAX_TOKENS = 16000
 JUDGE_LEVEL = "2"
@@ -93,7 +106,8 @@ VERDICTS = {
 
 READ_TOOL = {
     "name": "read_file",
-    "description": "Read one rule or documentation file of claude.directives, by its path from the repository root.",
+    "description": "Read one rule or documentation file of claude.directives by its path from the repository root, "
+                   "or this project's own CLAUDE.md.",
     "input_schema": {"type": "object", "additionalProperties": False, "required": ["path"],
                      "properties": {"path": {"type": "string"}}},
 }
@@ -109,15 +123,30 @@ def tracked():
     return [p for p in out.splitlines() if READABLE.match(p)]
 
 
+def entry_file(project):
+    """The project's own CLAUDE.md. Only this repository's is real; another project's is never this one's."""
+    if project == OWN_PROJECT:
+        return (ROOT / "CLAUDE.md").read_text()
+    return ENTRY.format(project=project, about=ABOUT.get(project, ABOUT[""]))
+
+
 def resolve(path, files):
-    """The tracked file a session means: a full path, one relative to .main/, or a unique file name."""
+    """The tracked file a session means: this repository's URL, a full path, one relative to .main/,
+    or a unique file name. A URL of any other repository is None, never this one's file of the same name."""
     path = path.strip().split("#")[0]
-    path = path.split("/main/", 1)[1] if path.startswith("https://") and "/main/" in path else path
+    url = re.match(r"https?://[^/]+/([^/]+/[^/]+)/(?:(?:blob|raw)/)?(?:refs/heads/)?main/(.+)$", path)
+    if url:
+        return url[2] if url[1] == "akyachtsman/claude.directives" and url[2] in files else None
+    if "://" in path:
+        return None
+    path = re.sub(r"^(akyachtsman/)?claude\.directives/", "", path)
     for cand in (path, posixpath.join(".main", path)):
         cand = posixpath.normpath(cand).lstrip("/")
         if cand in files:
             return cand
-    same = [f for f in files if posixpath.basename(f) == posixpath.basename(path)]
+    if "/" in path or " " in path:  # names a place that is not here, perhaps in another repository
+        return None
+    same = [f for f in files if posixpath.basename(f) == path and not f.startswith("templates/")]
     return same[0] if len(same) == 1 else None
 
 
@@ -199,8 +228,9 @@ def ask(client, spend, level, role, **kw):
 def system_for(project):
     files = STARTUP + ([] if project == "chat.EA" else CODE_STARTUP)
     docs = "\n\n".join(f'<file path="{f}">\n{(ROOT / f).read_text()}\n</file>' for f in files)
+    docs += f'\n\n<file path="CLAUDE.md" of="the project {project}">\n{entry_file(project)}\n</file>'
     return [{"type": "text", "text": SESSION.format(project=project) + "\n\n" + docs,
-             "cache_control": {"type": "ephemeral"}}], files
+             "cache_control": {"type": "ephemeral"}}], [*files, "CLAUDE.md"]
 
 
 def run_session(client, spend, level, effort, case, files):
@@ -224,8 +254,10 @@ def run_session(client, spend, level, effort, case, files):
             if path and path not in read:
                 read.append(path)
             results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": path is None,
-                            "content": (ROOT / path).read_text() if path else
-                            "No such file here. Only rule and documentation files of claude.directives can be read."})
+                            "content": entry_file(case["project"]) if path == "CLAUDE.md" else
+                            (ROOT / path).read_text() if path else
+                            "Not available in this rehearsal. Only rule and documentation files of claude.directives, "
+                            "and this project's own CLAUDE.md, can be read."})
         messages.append({"role": "user", "content": results})
     raise RuntimeError(f"still reading after {MAX_READS} rounds")
 

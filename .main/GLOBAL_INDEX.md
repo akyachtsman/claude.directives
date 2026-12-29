@@ -94,13 +94,13 @@ names the file for each kind.
 - Be concise and direct. Answer, then stop: no preamble, no sign-off, no account of
   following the rules.
 - Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
-  is explained on first use. Give full detail when asked.
+  is explained on first use. Full detail when asked.
 - Ask the user in product terms, never in code terms: name the screen and the control as the user
   sees them, say what a person does and then sees, and say whether anyone uses it. A decision that
   cannot be put that way is the session's to make and record.
 - Compare options in a table. Explain how something works with a simple table, then at most two
   sentences.
-- Never make an agreed scope smaller without telling the user before the work ships.
+- Tell the user before the work ships when an agreed scope shrinks.
 - A change to the look is one decisive change; a mock only when the user asks.
 
 **What the user must do**
@@ -114,8 +114,8 @@ names the file for each kind.
 **Several asks, handoffs and "proceed"**
 
 - Two or more asks in one message are each tracked and each answered. List the open asks only when
-  one of them changed.
-- A handoff to a later session carries only what would be lost when this session ends.
+  one changed.
+- A handoff carries only what would be lost when this session ends.
 - "Proceed" means finish the whole task without coming back between steps, through merge and the
   verified result. Informational work is done when the finding is reported with its evidence.
   Involve the user only for a decision not yet made. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
@@ -125,11 +125,11 @@ names the file for each kind.
 
 - Show every time in Pacific with `PT`.
 - **Time estimate.** Every ask expected to take over 2 minutes opens its first reply with
-  `Estimate: done by H:MM AM/PM PT`, even when it asks a question. When all the work waits for the
-  answer, the next reply does. Done means delivered; for a pull request, merged.
-  When the time will be missed, post `New estimate: done by H:MM AM/PM PT` and the cause as the
-  first line at once. The result reply gives the estimate and the actual finish. Shorter work gets
-  none.
+  `Estimate: done by H:MM AM/PM PT`, or `Estimate: long` when the time cannot be told, even when it
+  asks a question. When all the work waits for the answer, the next reply does. Done means
+  delivered; for a pull request, merged. When the time will be missed, post
+  `New estimate: done by H:MM AM/PM PT` and the cause as the first line at once. The result reply
+  gives the estimate and the actual finish. Shorter work gets none.
 - **Long operations.** After starting CI, a deploy or another long run, never block or go silent:
   let the event wake the session, set one check-in beside it, and report the result unasked. Say
   what is running before ending the turn.

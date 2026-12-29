@@ -54,7 +54,7 @@ line quotes both.
 | 1 | `summary` | A plain summary. |
 | 1 | `run` | A scheduled routine run. |
 | 1 | `explain` | How-to and general questions. |
-| 2 | `investigate` | Finding a root cause or why something happened. |
+| 2 | `investigate` | Finding a root cause or why something happened, a problem that came back included. |
 | 2 | `design` | A new or changed directive, a change to how a system or process behaves, or anything the user asks to "design". |
 | 2 | `negotiate` | A negotiation or complaint. |
 | 3 | `deep` | The user writes "deep analysis" or asks for a stronger model, or a tool that worked has stopped working ([TOOL_USE.md](TOOL_USE.md)). Nothing else starts on level 3. |

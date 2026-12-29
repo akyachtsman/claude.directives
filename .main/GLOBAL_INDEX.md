@@ -1,7 +1,7 @@
 # Global index
 
-Every session of every project of the user reads this file first, on live `main`. It names the file
-to read for each kind of work. Read a file only when the work needs it.
+Every session of every project of the user reads this file first, on live `main`. Read any other
+file only when the work needs it.
 
 ## Startup
 
@@ -96,8 +96,9 @@ names the file for each kind.
 - Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
   is explained on first use. Full detail when asked.
 - Ask the user in product terms, never in code terms: name the screen and the control as the user
-  sees them, say what a person does and then sees, and say whether anyone uses it. A decision that
-  cannot be put that way is the session's to make and record.
+  sees them, say what a person does and then sees, and say whether anyone uses it.
+- Settle a reversible or technical choice without asking, and record it. Every stop, approval and
+  guardrail still holds.
 - Compare options in a table. Explain how something works with a simple table, then at most two
   sentences.
 - Tell the user before the work ships when an agreed scope shrinks.

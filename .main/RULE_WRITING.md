@@ -54,7 +54,8 @@ rule stay as written.
 
 ## 4. One layout in every repository
 
-Every project repository is laid out the same way:
+Every project repository but `claude.directives` ([REPO_RULES.md](REPO_RULES.md) section 10) is laid
+out the same way:
 
 | File | Holds |
 | --- | --- |

@@ -14,7 +14,8 @@ Read the shared index, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md`, the project
 
 Then recursively visit EVERY file in the repository (skip only vendored/build
 artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
-- Directive drift — code/config that violates a directive rule.
+- Directive drift — code/config that violates a directive rule, and a project rule
+  that contradicts a shared one with no line under the project index's "Exceptions".
 - **Rule provenance — was this ever DECIDED?** Consistency checks cannot see
   this: a rule nobody ratified is usually perfectly self-consistent, which is
   exactly why it survives every other pass. On 2026-08-21 a six-agent run
@@ -29,7 +30,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
   so flagging the deferring copy is a false positive (`design.md` → *Stack*
   names a stack and cites `global.md` → *Hosting & Deployment*). Rules carry no
   dates (`.main/RULE_WRITING.md` section 1); git holds the provenance. Across every
-  file in `directives/` plus `CLAUDE.md`, find the commit that introduced each
+  file in `directives/` and `.main/` plus `CLAUDE.md`, find the commit that introduced each
   qualifying section
   (`git log --oneline --reverse -S '<distinctive phrase>' -- <file>` — run
   `git rev-parse --is-shallow-repository` FIRST and `git fetch --unshallow` if

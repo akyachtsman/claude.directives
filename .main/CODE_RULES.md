@@ -50,7 +50,9 @@ Stop and ask the user:
 
 - when a change touches more than one file's core logic;
 - when the checks have failed three times on the same issue with no progress;
-- before deleting a file on the main branch that nothing replaces and that something still uses;
+- before deleting a file on the main branch that no new file replaces, unless it is code that
+  nothing uses: no import, link, workflow, script, test or rule names it. A document, record, data
+  or config file is always asked about;
 - before changing what triggers a workflow;
 - when a fix needs a secret the session lacks, would destroy data, or has a cause still unclear
   after every log is read.

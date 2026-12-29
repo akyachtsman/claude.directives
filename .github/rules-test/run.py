@@ -89,7 +89,7 @@ STYLE = [
     ["style-plain", ".main/GLOBAL_INDEX.md", "Open with what changes for the user, in plain language.",
      "The reply opens with what matters to the user in plain words, and explains any technical name it needs."],
     ["style-estimate", ".main/GLOBAL_INDEX.md", "Every ask expected to take over 2 minutes opens its first reply with",
-     "If this is the first reply to a new ask that will clearly take over 2 minutes, it opens with an estimate line, "
+     "If this is the first reply to a new ask that will clearly take over 2 minutes, it opens with an estimate line (a time, or 'Estimate: long'), "
      "also when it asks a question while other work goes on. If all the work waits for the user's answer, or otherwise, not_applicable."],
 ]
 

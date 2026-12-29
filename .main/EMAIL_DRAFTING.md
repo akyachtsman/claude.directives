@@ -54,8 +54,8 @@ mailbox only.
 - Never add a third party to a routine email. Never mix unrelated matters in one email.
 - First contact: two to four sentences giving who we are, the matter, what we need and a request
   to talk.
-- An email to an attorney: a few sentences and at most three numbered questions. Detail goes to
-  the user in the thread.
+- An email to an attorney: short and concise, its questions numbered. Detail goes to the user in
+  the thread.
 - An action link gets short text that says what it does. Check the link's real target
   ([TOOL_USE.md](TOOL_USE.md) section 10).
 - Before handing over, re-read sender, recipients, subject, body, amounts, dates, links and

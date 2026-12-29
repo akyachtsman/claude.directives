@@ -163,6 +163,7 @@ Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to rec
 - CI green on the head SHA;
 - a **clean** current-head Codex verdict, a 👍 the reaction ladder ties to HEAD, or the
   fallback reviewer's clean verdict where the verdict gate allows it (→ *PR Lifecycle*);
+  waived only by the user's own words (`.main/testing/CI_AND_PR_WORKFLOW.md`);
 - no unresolved review threads;
 - diff limited to the intended files.
 

@@ -3,12 +3,12 @@ description: "List the toolkit's commands and auto-skills — read live from the
 phase: cross-cutting
 ---
 List every command and auto-skill the `directives-toolkit` plugin provides in
-this session, as a menu **ordered by development-pipeline phase** (see
-`docs/guides/dev-pipeline.md`). **Read them live — never hardcode the list** so the
+this session, as a menu **ordered by development-pipeline phase**. **Read them live — never hardcode the list** so the
 menu stays accurate as the toolkit changes:
 
-1. Locate the plugin in this session and read each `commands/<name>.md` and
-   `skills/<name>/SKILL.md` frontmatter — capture its `description`, **its
+1. Locate the plugin in this session and read only the frontmatter of each
+   `commands/<name>.md` and `skills/<name>/SKILL.md`, never the body
+   (`awk '/^---$/{n++} n<2' <file>`) — capture its `description`, **its
    `phase`**, and whether it sets `owner-request-only: true`. In this repo the source is `plugins/directives-toolkit/`;
    downstream it lives wherever the plugin is installed — Glob for the
    `directives-toolkit` `commands/` and `skills/` dirs rather than assuming a

@@ -30,9 +30,9 @@ phase first **reads the prior artifact** and refuses if it's missing — order i
 specify → plan → implement.
 
 **Constitution: inherited, never regenerated.** spec-kit's first phase writes a
-constitution of principles. We already have one — the directives routed from
-`CLAUDE.md` (`global.md`, `git.md`, `design.md`, `data.md`, `test.md`). Every phase treats
-those as binding: read them, cite the relevant rules, flag any violation. Do not
+constitution of principles. We already have one — the shared rules and the
+directives. All are binding on every phase; read the ones the indexes route this
+phase's work to, cite the rule a decision rests on, flag any violation. Do not
 generate a fresh principles file.
 
 ## Phase 1 — specify  (`/sdd-loop specify <feature>`)
@@ -96,7 +96,7 @@ over spec + plan rather than hand-rolling a review.
 
 **Plan self-review (one adaptive pass) — before showing it to the user.** After
 drafting, launch a **fresh reviewer subagent** (Agent tool, clean context —
-browser-only path, `model: sonnet` — it is review work, per `.main/TOKEN_OPTIMIZATION.md` section 4 — no extra servers) to score the plan 0–10 on
+browser-only path, the level-1 model — it is review work, per `.main/TOKEN_OPTIMIZATION.md` section 4 — no extra servers) to score the plan 0–10 on
 completeness vs the spec, simplicity matched to the brief's ambition, **failure-mode
 coverage**, and constitution-fit. Revise `plan.md` in place for anything under
 ~8, and require it to spell out the **data flow and main failure modes** before

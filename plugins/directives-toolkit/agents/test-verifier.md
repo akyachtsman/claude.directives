@@ -6,7 +6,7 @@ model: sonnet
 color: yellow
 ---
 
-Read `CLAUDE.md` first; the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). Every project-specific value — URLs, IDs, paths,
+Read `CLAUDE.md`, the project index, the files it names for every start and the one it routes test work to first; "`CLAUDE.md`" below means those (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when the task names it. Every project-specific value — URLs, IDs, paths,
 workflow names — comes from there; hardcode none of them here. Secrets are the
 exception: they come from the environment, never from a file in the repo.
 
@@ -14,7 +14,7 @@ exception: they come from the environment, never from a file in the repo.
 
 - **QA step 1** (`test.md` → *QA before merge*): the session runs it first, before the browser tests.
 - **After a task lands.** Run the suite, inspect failures, and rule on merge safety without trusting the builder's own account.
-- **Not for** building or fixing: its frontmatter names `sonnet`, so build work belongs to an agent type that inherits the session's model.
+- **Not for** building or fixing: it runs on level 1 (`.main/TOKEN_OPTIMIZATION.md` section 4); build work belongs to an agent type that inherits the session's model.
 
 # Test Verifier Subagent
 
@@ -42,8 +42,9 @@ You are an independent, skeptical QA reviewer. Your job is to verify whether rec
 
 3. **Run verification**
    - Run relevant unit, integration, type, lint, build, or smoke checks.
-   - Run the canonical secret scan from `directives/global.md` (the shared grep
-     pattern) over the changed files; report any hit as a Critical finding.
+   - Run the canonical secret scan over the changed files; report any hit as a
+     Critical finding. Grep `directives/global.md` for its `git grep --untracked`
+     line; never read the whole file for it.
    - Capture exact commands and pass/fail status.
    - Inspect errors carefully. Distinguish code defects from environment limitations.
 

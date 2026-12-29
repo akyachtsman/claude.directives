@@ -7,8 +7,7 @@ Material, Apple HIG).
   (→ *Tokens & components*). Never a second one beside it.
 - **No group fits:** never invent. Ask the user in product terms, record the answer as a
   ruling in the project's `CLAUDE.md`, and message it to claude.directives to join the standard.
-- **A project ruling disagrees:** it wins in that project; tell the user, so this file is
-  corrected or the exception recorded here.
+- **A project departs** only by a named exception (`.main/REPO_RULES.md` section 8).
 - **Known gaps:** the project's own `DESIGN-GAPS.md` at the repo root, one line per screen
   and group with its file. A change touching a listed screen fixes it and deletes the line,
   or says in the PR why not and keeps the line.

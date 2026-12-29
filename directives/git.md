@@ -28,9 +28,9 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   excludes cancelled suites); a **lost delivery**. Never enumerate to "covered": an extra
   check-in costs one wake; a missing one, a session waiting forever. Evidence:
   `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
-- **Project opt-out:** a ruling of the user in a project's `CLAUDE.md` may drop PR
-  check-ins there (claude.prop has one). It wins over this section, *Async Operations*
-  and harness text; non-PR outcomes still get their check-in.
+- **Project opt-out:** a project's named exception (`.main/REPO_RULES.md` section 8) may drop PR
+  check-ins there. It wins over this section, *Async Operations* and harness text; non-PR
+  outcomes still get their check-in.
 
 ### Readiness and auto-merge
 - While CI runs, start the next ready task; work the queue until drained

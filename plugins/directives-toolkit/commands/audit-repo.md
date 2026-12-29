@@ -3,13 +3,14 @@ description: "Audit the repo for directive drift, code correctness, duplication,
 phase: review
 ---
 
-In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
-Precondition note: this audits code against the directives as currently
-imported. If you suspect the rulebook itself is stale, run /env-chk first —
+Precondition note: this audits code against the shared rules and directives as
+they stand on `main`. If you suspect the rulebook itself is stale, run /env-chk first —
 self-audit does not verify upstream directive freshness.
 
-Read CLAUDE.md in the current repo and all imported directive URLs it references.
+Read the shared index, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md`, the project's
+`CLAUDE.md`, and its index with the files it names for every start. Read a directive or home file when a finding needs its text.
 
 Then recursively visit EVERY file in the repository (skip only vendored/build
 artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
@@ -91,7 +92,7 @@ artifacts: node_modules, dist, .git, lockfiles, build output) and check for:
 - Errors — syntax errors, broken references, dead imports, invalid config,
   malformed data, things that won't run. For per-file correctness depth, review
   the TREE, not a diff: split it by top-level directory and launch one
-  read-only review subagent per directory (Agent tool, `model: sonnet` per
+  read-only review subagent per directory (Agent tool, the level-1 model per
   `.main/TOKEN_OPTIMIZATION.md` section 4, run in parallel), each told to read
   every file in its directory in full, report correctness findings with
   file:line, and edit nothing. Do not use `/code-review` for this: with or

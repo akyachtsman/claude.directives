@@ -18,7 +18,7 @@
 //   argument-hint            shown after the name, when present
 //   benefits-from            "after /x" — the command whose artifact it reads
 //   owner-request-only       (owner's ask only) — Claude starts it only when the
-//                            owner's own message asks (global.md → User-Only Commands)
+//                            owner's own message asks (.main/COMMANDS.md → Commands only the user starts)
 // and the auto-skills' names from plugins/directives-toolkit/skills/*/SKILL.md.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 

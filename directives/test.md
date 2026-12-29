@@ -84,14 +84,12 @@ write findings to `.agent-reports/`.
 - Scheduling allowlist: `.claude/settings.json` copied verbatim from
   `templates/claude-settings.json`, never hand-edited (`global.md` → *Scheduling Tools Never Prompt*).
 
-## Session start — required actions
-Before any task:
+## Session start — before test work
 1. Read the project's state and its Project-Specific Test Scenarios (`.main/PROJECT.md`,
    `.main/TESTING.md`; `CLAUDE.md` before the split).
-2. Don't subscribe to open PRs at start (`git.md` → *PR Lifecycle*).
-3. Read the last run's status ONCE via `mcp__github__actions_list`; never a poll
+2. Read the last run's status ONCE via `mcp__github__actions_list`; never a poll
    loop (`git.md` → *GitHub API Quota Economy*).
-4. Confirm `qa.yml` and `qa-live.yml` are in `.github/workflows/`; add any missing from `templates/workflows/`.
+3. `qa.yml` or `qa-live.yml` missing (`/env-chk` reports it): add it from `templates/workflows/`.
 
 ## Playwright
 Read `.main/testing/UI_TESTS.md` before adding a screen, a control, a pop-up, navigation or a page (each
@@ -195,8 +193,8 @@ A scenario or a browser that cannot run here: read `.main/testing/SANDBOX_RUNS.m
 ## Circuit breakers (autonomous fix loops)
 Fixing failures without a human in the loop (CI triage, the ui-tester loop in *QA before
 merge*), stop before thrashing:
-- **Cap attempts:** at most 3 fix attempts on the same failure, then escalate (the
-  3-failures stop of `.main/GUARDRAILS.md` section 2; the ui-tester loop's 3 rounds are this cap).
+- **Cap attempts:** `.main/GUARDRAILS.md` section 2 (3 failures on one issue) and
+  `.main/TOKEN_OPTIMIZATION.md` section 5; the ui-tester loop's 3 rounds are this cap.
 - **Watch the diff:** a "fix" that balloons or touches files unrelated to the failure means
   the diagnosis is wrong: stop, re-diagnose from the evidence, never pile on changes.
 - **Re-verify each attempt fresh** (`.main/CODE_RULES.md` section 4); never assume the

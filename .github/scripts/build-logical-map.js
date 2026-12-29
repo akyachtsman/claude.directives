@@ -497,10 +497,11 @@ const FLOW = [
   ['cron-email-notifications.md', 'notify-task.js', 'exp', 'sets up'],
   ['cron-email-notifications.md', 'notify-email.js', 'exp', 'sets up'],
   ['cron-email-notifications.md', 'package.json', 'exp', 'sets up'],
-  // Phase 0 re-reads EVERY directive CLAUDE.md imports, so all five are drawn
-  // (Codex, #393: one was), each named in that instruction.
-  ...['global.md', 'git.md', 'design.md', 'test.md', 'data.md'].map(d =>
-    ['/refresh-repo', d, 'ret', 'Phase 0 re-reads it', 'a', 're-read every imported directive']),
+  // Phase 0 re-reads global.md always and any other directive the session has
+  // already read, so all five are drawn.
+  ['/refresh-repo', 'global.md', 'ret', 'Phase 0 re-reads it', 'a', "`directives/global.md`, the project's"],
+  ...['git.md', 'design.md', 'test.md', 'data.md'].map(d =>
+    ['/refresh-repo', d, 'ret', 'Phase 0 re-reads it when the session has read it', 'a', 'or home file this']),
 ];
 
 /* ----------------------------------------------------- derived connections */

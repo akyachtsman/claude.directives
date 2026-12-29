@@ -6,10 +6,10 @@ the keeper checks the shared files, and the models and prices once a week.
 ## 1. What a session loads
 
 - **Every session:** the project's entry file, [GLOBAL_INDEX.md](../.main/GLOBAL_INDEX.md),
-  [GUARDRAILS.md](../.main/GUARDRAILS.md), [REPO_RULES.md](../.main/REPO_RULES.md) and the
-  project's memory index.
+  [GUARDRAILS.md](../.main/GUARDRAILS.md), [REPO_RULES.md](../.main/REPO_RULES.md), the
+  project index, the files it names for every start, and the project's memory index.
 - **Every code session:** also [global.md](../directives/global.md).
-- **A thread:** also the files its project's entry file names for that work.
+- **A thread:** also the file the project index routes its work to.
 - **A recurring scheduled task:** the files its prompt names, every run.
 
 ## 2. Budgets (estimated tokens, bytes / 4)

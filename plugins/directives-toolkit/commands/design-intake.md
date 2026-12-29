@@ -4,7 +4,7 @@ phase: build
 benefits-from: [kickoff]
 ---
 
-In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
 Set up this project's **design contract**. Run at kickoff (`/kickoff` calls
 this) or when the user rules a re-theme. Per `design.md`: there is ONE house

@@ -4,8 +4,8 @@ How a thread is started, titled, kept waiting and closed, in every project.
 
 ## 1. Starting a thread
 
-- Whoever starts a thread names its level and type in the start line and passes the model for that
-  level ([TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md)).
+- Whoever starts a thread names its level, category and type in the start line and passes the model
+  for that level ([TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md)).
 - **Job:** one thing, in one run or one sitting. Start a fresh thread each time.
 - **Case:** work that goes quiet and is picked up again. Hold one thread; when it grows long,
   restart it from a notes file.
@@ -34,10 +34,10 @@ How a thread is started, titled, kept waiting and closed, in every project.
 - A thread that needs the user (a question, a decision, an approval, a step only the user can
   take) sends the coordinator what it needs and by when, and also asks in its own thread. It never
   relies on the user finding it.
-- The coordinator posts each such question in the project chat with the thread's link and a phone
-  notification ([USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md)), even when the user is active in
-  another thread. For a decision it gives the options and the thread's recommendation; for an
-  approval, the concrete action and its final details.
+- The coordinator posts each such question in the project chat with the thread's link, even when
+  the user is active in another thread, and adds a phone push only as
+  [USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md) allows. For a decision it gives the options and the
+  thread's recommendation; for an approval, the concrete action and its final details.
 - The coordinator passes the user's answer to each thread it covers with the user's message
   attached. A summary is never the user's approval. An answer approves only what the post showed,
   while that action is unchanged. Secrets never go through the project chat.

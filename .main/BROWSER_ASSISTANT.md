@@ -1,7 +1,7 @@
 # Browser Assistant
 
-The Browser Assistant (BA): the Claude browser on the user's Chromebook, reached by Remote Control,
-for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; its `git` threads change them.
+The Browser Assistant (BA), reached by Remote Control, for every project. Its scripts and their
+notes: chat.workspaces `.main/tools/`; its `git` threads change them.
 
 ## One task, one site, one tab
 
@@ -73,8 +73,8 @@ for every project. Its scripts and their notes: chat.workspaces `.main/tools/`; 
    (closes every tab, shuts Chrome down so its memory returns to the Browser Assistant). Then stop the Remote
    Control session (`stop_remote_control`) and say in your reply that the browser is free.
    - **Release before waiting on the user for anything** (a sign-in, a code, a click, an answer,
-     the user's word that the user is finished). Claim again after the user's word; the work
-     folder stays until the final release. A sign-in outlasts a release only as "Sign-ins" says;
+     the user's word that the user is finished), except the wait in "Sign-ins" step 2.
+     Claim again after the user's word; the work folder stays until the final release. A sign-in outlasts a release only as "Sign-ins" says;
      finish signed-in work first.
    - **Unsaved edits on screen are the one exception.** A release, an expired claim and any
      Chrome shutdown lose them. While edits wait for the user's click (a Save or Post the session
@@ -134,8 +134,9 @@ stay (chat.workspaces `.main/tools/README.md` 3.1). It cannot keep:
    the site under a claim and look.
 2. A site asks for a sign-in: stop, release, ask the user once in the thread, claim again on the
    user's word typed there. The okay for the work comes first ("The user's okay"), so the
-   sign-in is used at once. The user types the password and any code; a thread never does; no
-   password is saved in that Chrome.
+   sign-in is used at once. Under that claim, open the sign-in page and say so: the
+   user types the password and any code there; a thread never does; no password is saved in that
+   Chrome. Extend the claim while the user types. The user has left: release.
 3. Do one site's signed-in work in one claim, right after the user signs in.
 4. A sign-in lost between two claims minutes apart, on a site that did not ask before: run
    `grep -h "stop:" ~/browser-assistant/logs/up.log | tail -5` in a read-only session. A `stop:`

@@ -36,8 +36,8 @@ it did.
 **Groups.** Sort each thread into one group, in this order, and leave out a group with no
 threads. A thread's own last message decides when it differs from its state.
 
-1. **Needs you**: the thread waits on the user for an answer, an approval, a merge or a step the
-   user takes personally.
+1. **Needs you**: the thread waits on the user for an answer, an approval or a step the user
+   takes personally.
 2. **Still working**: the thread is working on its own and needs nothing from the user. A thread
    that ends `WAITING` goes here; its sentence names the wake time.
 3. **Done, can close**: the work is finished and nothing waits on anyone.
@@ -50,7 +50,7 @@ Here's every open thread. The ones that need you come first.
 **Needs you**
 
 1. [Short title](#cmsg_<thread id>): one plain sentence saying what it waits on the user for.
-2. [Short title](#cmsg_<thread id>): merge [PR <N>](<link to the pull request>).
+2. [Short title](#cmsg_<thread id>): approve the live database change of [PR <N>](<link to the pull request>).
 
 **Still working**
 

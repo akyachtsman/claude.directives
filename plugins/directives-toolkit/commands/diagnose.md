@@ -3,7 +3,7 @@ description: "Understand the problem before building: one question at a time, 2-
 phase: think
 ---
 Run the **Think** phase: understand the problem before any spec, plan, or code.
-This is the entry point of the dev-pipeline (see `docs/guides/dev-pipeline.md`); it
+This is the entry point of the dev-pipeline; it
 writes the `brief.md` that `/sdd-loop specify` reads. Browser-only — pure
 questions + a Markdown file, no CLI.
 

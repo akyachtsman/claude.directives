@@ -1,8 +1,8 @@
 # docs/ — index
 
 Reference material, split by audience. This is **supporting** documentation; the
-canonical exported directives live in `../directives/` (`global.md`, `git.md`,
-`design.md`, `test.md`, `data.md`).
+shared rules live in `../.main/` (index `GLOBAL_INDEX.md`), and the five code
+directives in `../directives/`.
 
 **Provenance is now the directory structure** (the split `EXPORTS.json` encodes):
 `standards/` and `guides/` are **exported** (downstream projects inherit or

@@ -18,8 +18,7 @@ Never overwrite an existing workflow, agent, or test file.
 
 Execute in order:
 
-1. **Pin one upstream SHA, then fetch and internalize all five directives at
-   it.** Resolve `main` ONCE for this run —
+1. **Pin one upstream SHA, then read the shared rules at it.** Resolve `main` ONCE for this run —
    `git ls-remote https://github.com/akyachtsman/claude.directives.git refs/heads/main | cut -f1`
    — and read every upstream file this bootstrap needs at that `<SHA>`, never
    at a moving `main`: a merge landing mid-run would otherwise install two
@@ -30,12 +29,12 @@ Execute in order:
    `d=$(mktemp -d) && git init -q --bare "$d" && git -C "$d" fetch -q --depth=1 https://github.com/akyachtsman/claude.directives.git <SHA>`,
    then read each file with `git -C "$d" show <SHA>:<path>`. Every
    `claude.directives/<path>` source in the steps below means `<path>` at this
-   SHA, read that way. Read each directive fully before proceeding:
+   SHA, read that way. Before proceeding, read fully:
+   - `.main/GLOBAL_INDEX.md`, `.main/GUARDRAILS.md` and `.main/REPO_RULES.md`
    - `directives/global.md`
-   - `directives/git.md`
-   - `directives/design.md`
-   - `directives/test.md`
-   - `directives/data.md`
+
+   Read `git.md` before the first commit, `test.md` before the Playwright kit, and `design.md` or
+   `data.md` only when a step needs it.
 
 2. **Verify the directives-toolkit plugin attached** (it carries this very
    command, all skills, the QA/data agents, and the guard hooks). If its
@@ -88,8 +87,7 @@ Execute in order:
      arrives (no build, no Pages deployment ever: the Publish job is skipped
      and `qa-live.yml` skips its suite)
    - **Not `cron-notify.yml`** (the scheduled job). It is installed only when
-     the project has a scheduled task (`global.md` → *Repo Structure
-     Standard*, user ruling 2026-10-10): a `schedule:` workflow starts
+     the project has a scheduled task (`.main/setup/TOOLKIT_AND_LAYOUT.md`): a `schedule:` workflow starts
      recurring work the moment it lands. Add it with the task, per
      `docs/standards/cicd-setup.md` Step 9f.
 
@@ -175,7 +173,7 @@ Execute in order:
    Also copy `claude.directives/templates/claude-settings.json` to
    `.claude/settings.json` (merge into any existing one, through the built-in
    `update-config` skill with the hand-merge fallback, exactly as
-   `refresh-repo.md` → *Settings writes* lays out): it registers the
+   `refresh-repo.md` → *Settings writes* lays out; read that section only): it registers the
    claude-directives marketplace, enables the directives-toolkit plugin
    for every session on this repo, and pre-approves the two classes
    `global.md` → *Scheduling Tools Never Prompt* admits: the six Claude Code
@@ -265,10 +263,11 @@ Execute in order:
     (the shared `.main/GLOBAL_INDEX.md` → *Replies*): the project now carries the standard,
     its CI checks every PR, and the bootstrap PR (link it) merges itself on green
     under `git.md` → *Conditional Auto-Merge on Green* — the human's approval is
-    not part of that gate. Then name exactly which placeholder sections in
-    `CLAUDE.md` the human fills in **after the merge**, as step 4 and the template
-    say (Project name, Stack, Application Architecture, security constraints,
-    coding standards); they never hold the merge. A list of created files is not
+    not part of that gate. Then name exactly which placeholders the user fills in
+    **after the merge**: in `.main/PROJECT.md` (project name, thread label, stack,
+    database, architecture, level-2 list, security constraints, coding standards),
+    `.main/TESTING.md` (the test scenarios) and `.main/GLOBAL_INDEX.md` (routes,
+    exceptions); they never hold the merge. A list of created files is not
     the summary — give it only on request. The project's **look** is set later via
     `/design-intake` (or `/kickoff`, which calls it). To start a spec-driven build
     from here, point the human at **`/kickoff`** (it gathers the brief, establishes

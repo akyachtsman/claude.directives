@@ -6,7 +6,7 @@ model: sonnet
 color: blue
 ---
 
-Read `CLAUDE.md` first; the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10). Every project-specific value — URLs, IDs, paths,
+Read `CLAUDE.md`, the project index and the files it names for every start first; "`CLAUDE.md`" below means those (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when the diff touches its subject. Every project-specific value — URLs, IDs, paths,
 workflow names — comes from there; hardcode none of them here. Secrets are the
 exception: they come from the environment, never from a file in the repo.
 

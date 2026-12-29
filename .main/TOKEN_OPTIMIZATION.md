@@ -5,11 +5,12 @@ Every token and model rule, for every project. The model for each level and its 
 
 ## 1. Thread cost rules
 
-- One job per thread. New work gets a new thread.
 - A scheduled run writes its record to a file that later runs read. It wakes a standing thread
-  only when it pushed something or needs the user.
-- A reviewer starts fresh for each review; never resume one. Resume a helper or thread only if
-  its last request was under an hour ago and its history is still needed. Otherwise start fresh.
+  only when it pushed something or needs the user. Recurring level-2 work is the one exception
+  ([MODEL_NAMES.md](../.claude/MODEL_NAMES.md)): keep it weekly or rarer.
+- A reviewer starts fresh for each review; never resume one. Resume a helper only if its
+  last request was under an hour ago and its history is still needed. Otherwise start fresh. Which
+  thread takes new work: [THREADS.md](THREADS.md).
 - Above about 250k tokens: batch steps, skip calls that add nothing, start a long new job in a
   fresh thread. Swap a standing thread only at a cold wake above about 250k tokens, with the user's
   yes; never on a schedule.
@@ -40,8 +41,7 @@ Every token and model rule, for every project. The model for each level and its 
 
 ## 3. Categories
 
-The thread title carries the category id ([THREADS.md](THREADS.md)), never the level. The start
-line quotes both.
+The thread title carries the category id ([THREADS.md](THREADS.md)), never the level.
 
 | Level | Id | Work |
 | --- | --- | --- |
@@ -62,8 +62,8 @@ line quotes both.
 - **A project's own list.** A project lists the other work that starts on level 2 in that project,
   with a category id for each: a code project in `.main/PROJECT.md`, chat.EA in its own
   `TOKEN_OPTIMIZATION.md`. Work on neither list starts on level 1.
-- First match wins: the user's word; `deep`; `investigate` or `design`; the project's own list;
-  then the matching level-1 category.
+- First match wins: the user's word; `deep`; `investigate`, `design` or `negotiate`; the project's
+  own list; then the matching level-1 category.
 - Unsure between `rules` and `design`: `design`. Unsure between level 1 and 2: costly and hard to
   undo is level 2. Unsure between 2 and 3: level 2.
 - **Mixed work:** the main job decides. A level-1 thread that meets one small level-2 question
@@ -85,9 +85,9 @@ line quotes both.
 
 ## 5. Repeated failure moves the work up a level
 
-- A level-1 thread that fails the same step twice stops retrying and does not push the step onto
-  the user. It asks its coordinator for a continuation thread on level 2, with a brief that
-  carries what was done, what failed, what was tried and the files and ids needed. The old thread
+- A level-1 thread that fails the same step twice stops retrying (the third attempt is the level-2
+  thread's) and does not push the step onto the user. It asks its coordinator for a continuation
+  thread on level 2, with a brief that carries what was done, what failed, what was tried and the files and ids needed. The old thread
   stops after the brief.
 - A level-2 thread that fails twice reports what was tried to its coordinator. Level 3 needs the
   user's word, except for a tool that worked and has stopped working.

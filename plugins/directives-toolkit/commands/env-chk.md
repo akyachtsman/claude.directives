@@ -3,7 +3,7 @@ description: "Session readiness — git health, CI status, validation gates, dir
 phase: cross-cutting
 ---
 
-In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
 Run a comprehensive environment readiness check and report a single pass/fail
 verdict. Read-only — do NOT modify files. Execute in order:
@@ -29,8 +29,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
    rule's `required_review_thread_resolution` in
    `gh api repos/{owner}/{repo}/rules/branches/<default branch>`), warn once with
    the exact settings path — don't block, don't re-nag this session. A setting
-   whose read is refused is reported as NOT READ, never as on or off. Also flag any open issues tagged @claude
-   with no linked PR yet. For every project (all deploy to Pages), confirm the
+   whose read is refused is reported as NOT READ, never as on or off. For every project (all deploy to Pages), confirm the
    live site is serving the latest commit: match the deploy run's `head_sha` to
    the head of the Pages source branch (`git rev-parse origin/main` — NOT the
    session's `HEAD`, which false-flags "stale" on a feature branch), and report
@@ -40,15 +39,15 @@ verdict. Read-only — do NOT modify files. Execute in order:
 4. Validation gates — Detect and run the repo's configured validation
    commands (from "Required Commands" in `.main/PROJECT.md`, or CLAUDE.md in a project not yet split: tests, lint,
    syntax/schema checks) and report results.
-5. Infra monitors — Confirm any monitoring workflows declared in the repo's
-   automation spec exist on the default branch.
-6. Directive freshness — Read CLAUDE.md and extract every imported directive
-   URL. For each: check reachability (404?: read it from the git copy instead,
-   per `global.md` → *Session Start* step 1, and report which copy was read), coverage (any upstream files not
-   imported?), and content drift (compare against .claude/directive-sync.json
-   snapshot — if no snapshot exists, do NOT create one; report "no baseline"
-   as a finding and suggest recording one as an explicit follow-up task, so
-   this check stays read-only). Flag cross-repo contradictions.
+5. Callers — Confirm `qa.yml` and `qa-live.yml` exist on the default branch;
+   report a missing one, and that it is added from `templates/workflows/`.
+6. Directive freshness — For each directive URL in CLAUDE.md, fetch it to a
+   scratch file, never into context: report reachable or 404 (then fetch the git
+   copy, per `global.md` → *Session Start* step 1, and say which copy was used),
+   any upstream directive not imported, and whether its sha256 differs from the
+   `.claude/directive-sync.json` snapshot. No snapshot: do NOT create one; report
+   "no baseline" and suggest recording one as a follow-up. Read a directive only
+   when the work routes to it.
    **Staleness alarm (multi-project critical):** compare the sync stamp
    `.upstream.sha` in .claude/directive-sync.json against the live HEAD of
    claude.directives `main`. Get that HEAD with
@@ -72,10 +71,11 @@ verdict. Read-only — do NOT modify files. Execute in order:
    Phase 2 states them (that is their single home, with the reasons). Anywhere
    else, or when the object is still missing, report the SHA delta
    **uncategorised and say classification was unavailable**, pointing at
-   `MAINTAIN-REPO-USER-INSTRUCTIONS.md` → *Propagation Matrix*. Never clone the
+   `MAINTAIN-REPO-USER-INSTRUCTIONS.md` → *Propagation Matrix* (name it to the
+   user; do not read it). Never clone the
    repo or walk the delta commit by commit to classify — the alarm is a
    diagnostic and must cost less than what it warns about.
-   - `directives/` → no action; rules are fetched live (re-read them now if mid-session)
+   - `.main/`, `directives/` → no action; rules are fetched live (mid-session, re-read the ones in use)
    - `templates/` → installed copies may be stale → run `/refresh-repo`, which
      runs only on the USER's own ask (`.main/COMMANDS.md` → *Commands only the user starts*),
      so this session does not start it on its own. Say so, and give the
@@ -100,7 +100,7 @@ verdict. Read-only — do NOT modify files. Execute in order:
      the hook (on the user's own ask, `cmd refresh repo`, as
      above), or force the env cache rebuild (see
      `NEW-REPO-USER-INSTRUCTIONS.md` → *Step 0 — One-time: turn the toolkit on (you may already be done)*,
-     "Force a toolkit update") or wait for the ~weekly expiry.
+     "Force a toolkit update"; name it, do not read it) or wait for the ~weekly expiry.
    - `docs/` only → informational
    Exception: if upstream.sha trails HEAD by exactly the commit(s) that recorded the
    stamp/baselines themselves, report current, not behind. Nothing else refreshes

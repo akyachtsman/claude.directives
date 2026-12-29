@@ -4,7 +4,7 @@ description: "Re-sync this project with claude.directives mid-session — re-rea
 phase: cross-cutting
 ---
 
-In this command, the project's `CLAUDE.md` means `CLAUDE.md` plus the `.main/` files its index names (`.main/REPO_RULES.md` section 10).
+In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
 Re-sync the project against `akyachtsman/claude.directives` **mid-session**.
 The toolkit (commands/skills/agents/hooks) ships via the `directives-toolkit`
@@ -46,9 +46,11 @@ scripts, untracked files that ride into the refresh PR.
 ## Phase 0 — Re-read the rules (context refresh)
 
 The session's working rules were loaded at session start and do NOT update
-themselves. Re-fetch and re-read every imported directive URL from
-CLAUDE.md (currently five: `global.md`, `git.md`, `design.md`, `test.md`,
-`data.md`), and CLAUDE.md itself. Note: plugin content and `.claude/settings.json`
+themselves. Re-read, on live `main`: `.main/GLOBAL_INDEX.md`, `.main/GUARDRAILS.md`,
+`.main/REPO_RULES.md`, `directives/global.md`, the project's `CLAUDE.md`, its index with the
+files it names for every start, and each directive (`git.md`, `design.md`, `test.md`, `data.md`) or home file this
+session already read. Nothing else.
+Note: plugin content and `.claude/settings.json`
 load at session start only — a mid-session upstream merge never reaches THIS
 session. With `.claude/hooks/session-start.sh` installed it reaches the next one;
 without it, only when the environment's cached setup script rebuilds (web: on a

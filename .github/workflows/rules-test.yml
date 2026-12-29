@@ -1,0 +1,86 @@
+# rules-test.yml — does Claude follow the shared rules? Started by hand only: it
+# spends API credit. Invented tasks, a simulated session and a grading call;
+# what it does and how to read it: docs/internal/rules-test.md.
+#
+# This repository is public, so the log and the results are too: the cases hold
+# no real person or account, and the key is a masked secret that only the run
+# step sees. A pull request from a fork can neither start this nor read the key.
+name: Shared Rules Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      set:
+        description: 'trial: the short list. full: every case.'
+        type: choice
+        options: [trial, full]
+        default: trial
+      only:
+        description: 'Only these case ids, comma-separated (overrides the set)'
+        type: string
+        default: ''
+      levels:
+        description: 'Session levels of .claude/MODEL_NAMES.md; null adds the empty answer that must fail'
+        type: string
+        default: '1,2'
+      reps:
+        description: 'Times each case runs'
+        type: string
+        default: '1'
+      effort:
+        description: 'Thinking effort of the session'
+        type: choice
+        options: [low, medium, high, xhigh]
+        default: medium
+      max-usd:
+        description: 'Stop starting new calls at this list-price cost, in dollars'
+        type: string
+        default: '10'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rules-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run the scenarios
+    runs-on: ubuntu-24.04   # pinned with qa.yml's jobs: see there
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install the pinned SDK
+        run: |
+          pip install --only-binary :all: anthropic==2.25.0
+      - name: Run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.RULES_TEST_API_KEY }}
+          SET: ${{ inputs.set }}
+          ONLY: ${{ inputs.only }}
+          LEVELS: ${{ inputs.levels }}
+          REPS: ${{ inputs.reps }}
+          EFFORT: ${{ inputs.effort }}
+          MAX_USD: ${{ inputs.max-usd }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::The repository secret RULES_TEST_API_KEY is not set."
+            exit 1
+          fi
+          python3 .github/rules-test/run.py --set "$SET" --only "$ONLY" --levels "$LEVELS" \
+            --reps "$REPS" --effort "$EFFORT" --max-usd "$MAX_USD" --out rules-test-results
+      - if: always()
+        run: cat rules-test-results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: rules-test-results
+          path: rules-test-results/
+          if-no-files-found: ignore
+          retention-days: 30

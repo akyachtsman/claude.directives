@@ -42,6 +42,7 @@
 | `.github/shared-qa-fixture/` | The fixtures `qa.yml`'s self-test jobs run the callable workflows against: a site and Playwright suite for `shared-qa.yml`, a task script for `shared-cron-notify.yml` |
 | `.github/house-fixture/` | The page `check-house-script.js` drives: one of each behaviour of `templates/styles/components.js`, loading the shipped house files unchanged |
 | `.github/scripts/` | Validation scripts run by `qa.yml` |
+| `.github/rules-test/` | The shared rules test: invented tasks (`cases.json`) and the program that has Claude answer and grade them (`run.py`), started by hand through `.github/workflows/rules-test.yml` because it spends API credit; `docs/internal/rules-test.md` |
 | `scripts/` | Hosted helper scripts fetched by environments (`install-toolkit.sh` — the one-line env setup-script install, see `NEW-REPO-USER-INSTRUCTIONS.md` Step 0) |
 
 

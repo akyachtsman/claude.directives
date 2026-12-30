@@ -34,6 +34,8 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
 
 - Never report done, passing or fixed without running the proving check fresh and reading its
   output.
+- Never say "moved", "done" or "live" about something that is only in a test version.
+- Search the product before saying it lacks a feature.
 - Say which evidence it is: a check made to fail for its own reason and restored, or one only
   watched passing. Name its data: the author's own sample or real data.
 - A command written into a rule, a skill or a brief is run or confirmed before it ships. Never
@@ -73,7 +75,10 @@ command ([TOOL_USE.md](TOOL_USE.md) section 5).
 
 ## 7. Before a push
 
-1. Run the repository's tests and its lint and type checks.
+1. Run the repository's tests and its lint and type checks, and on each changed HTML page (with a
+   build, the built page) `npm_config_legacy_peer_deps=true npx html-validate <page>`.
+   While fixing, run only the failing tests; run the full set once, at the end. Threads that test the
+   same site take turns.
 2. Read the state of the running checks. Wait for one in progress.
 3. Read `git status` and the diff: nothing unintended.
 4. Report the result. Fix a failure locally, not on the pull request.
@@ -88,9 +93,7 @@ The default branch is protected by a ruleset in GitHub. A local hook is not that
 
 ## 9. Named exceptions
 
-A project's entry file names each ([REPO_RULES.md](REPO_RULES.md) section 8). Today, RSO: screens
-drawn with `innerHTML`; its own style files; emoji as icons; scheduled work on its database's
-scheduler.
+Each stands in the project's own index ([REPO_RULES.md](REPO_RULES.md) section 8), never here.
 
 ## 10. Fixing a bug
 

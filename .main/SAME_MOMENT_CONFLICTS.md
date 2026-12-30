@@ -25,10 +25,10 @@ two tabs, two people, a change and its use.
 - Steps that must see one moment run in one transaction.
 - A row a check reads through cannot move: make the link unchangeable.
 - Name the lock's mode and check it against every other lock the row receives.
+- A save sends only the fields this person changed.
+- A save asks for the changed row back. No row back means it was not saved: say so.
 - Prove it with a real second session. Calls that run one after another prove nothing.
 
 ## 3. Named exceptions
 
-A project's entry file names its own answer where it has one ([REPO_RULES.md](REPO_RULES.md)
-section 8). Today: RSO answers a conflict between a change and its use with its maintenance
-lockdown.
+A project with its own answer names it in its own index ([REPO_RULES.md](REPO_RULES.md) section 8).

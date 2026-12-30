@@ -1,7 +1,8 @@
 # Supabase security audit
 
 Read this for every backend security audit, before any change that adds a secret column, before a new
-project's first migration, and before exposing a schema, enabling `pg_graphql` or using pg_net.
+project's first migration, after every new table, and before exposing a schema, enabling
+`pg_graphql` or using pg_net.
 
 ## Secret Columns
 
@@ -29,7 +30,8 @@ checks. No backend: N/A.
 ## Supabase Defaults
 
 Every Supabase security audit runs these, beside *Secret Columns*; a new project
-applies part 1 in its first migration.
+applies part 1 in its first migration, and every new table repeats its three checks.
+The two residuals below are accepted here, for every project: a project never records them.
 1. **Revoke the table privileges the browser never uses.** Defaults give `anon`
    and `authenticated` everything on new `public` tables, incl. `TRUNCATE`
    (bypasses RLS), `REFERENCES`, `TRIGGER`. Revoke all three, now and for future
@@ -66,8 +68,7 @@ applies part 1 in its first migration.
    ```
    - It reads only `postgres`'s defaults on purpose: `supabase_admin`'s own
      `public` defaults grant the browser roles everything and `postgres` cannot
-     revoke them. Accepted residual, recorded in the project CLAUDE.md beside the
-     pg_net entry; harmless while `supabase_admin` owns nothing in `public`.
+     revoke them. Accepted residual; harmless while `supabase_admin` owns nothing in `public`.
    - Check 3 (that ownership), no rows:
    ```sql
    SELECT c.oid::regclass AS object, c.relkind
@@ -78,11 +79,10 @@ applies part 1 in its first migration.
    ```
    - A row in check 3 is a finding for the user, not a migration (`postgres`
      cannot revoke it).
-2. **Record pg_net's queue as an accepted risk, with the rules that keep it
-   safe.** `net.http_request_queue` holds queued request headers (cron secrets
+2. **pg_net's queue: an accepted residual, with the rules that keep it safe.** `net.http_request_queue` holds queued request headers (cron secrets
    from Vault) under a `PUBLIC` grant `postgres` cannot revoke; safe only while
-   `net` is not an exposed API schema. A project with pg_net lists it in its
-   CLAUDE.md security constraints with these rules, and the audit confirms each:
+   `net` is not an exposed API schema. A project says only whether it uses pg_net
+   (`.main/PROJECT.md`); with it, the audit confirms each rule:
    - never expose `net`, `extensions`, `cron` or `vault` through the Data API;
    - never enable `pg_graphql` without re-running this audit first;
    - never write a function in an exposed schema that reads `net.*`.

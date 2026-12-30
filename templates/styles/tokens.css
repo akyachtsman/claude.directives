@@ -58,7 +58,7 @@
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
 
   /* target sizes — design.md -> Cross-platform & responsive (touch AND pointer) */
-  --size-target-min: 44px;  /* min tap/click target */
+  --size-target-min: 44px;  /* min tap target; with a mouse, see the end of this file */
   --size-check-min:  24px;  /* min checkbox */
   --size-input-min:  48px;  /* min input height */
   --font-input-min:  16px;  /* never below 16px: prevents iOS zoom on focus */
@@ -75,4 +75,10 @@
 
   /* layers — design.md §10: one shared scale decides stacking */
   --z-popover: 100; --z-dialog: 200; --z-toast: 300;
+}
+
+/* With a mouse or trackpad, buttons and fields are 30px and text in a field is
+   14px. A finger keeps the sizes above. */
+@media (hover: hover) and (pointer: fine) {
+  :root { --size-target-min: 30px; --size-input-min: 30px; --font-input-min: 14px; }
 }

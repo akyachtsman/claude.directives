@@ -140,5 +140,8 @@ Execute in order:
     - the placeholders to fill in **after the merge** (they never hold it): `.main/PROJECT.md` (project
       name, thread label, stack, database, architecture, level-2 list, security constraints, coding
       standards), `.main/TESTING.md` (test scenarios), `.main/GLOBAL_INDEX.md` (routes, exceptions);
+    - the project's instructions, as numbered steps: open the Claude project's settings, and paste this
+      line into its instructions, so the project chat reads the shared rules too:
+      > Every chat and thread, the project chat included, starts by reading https://raw.githubusercontent.com/akyachtsman/claude.directives/main/.main/GLOBAL_INDEX.md and the guardrails it names, and follows them.
     - the next step: **`/kickoff`** (brief, look via `/design-intake`, `/sdd-loop`).
     - A list of created files only on request.

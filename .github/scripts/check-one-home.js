@@ -11,8 +11,8 @@
 //   3. Every .main/ file is routed: the shared index or directives/global.md
 //      names it, so no rule sits in a file nothing sends a session to.
 //   4. No directive calls the user "the owner" (.main/GLOBAL_INDEX.md → Words).
-//   5. The guardrails .main/GUARDRAILS.md repeats from their home files are word
-//      for word the same in both (.main/RULE_WRITING.md section 2, "The repeats").
+//   5. A capital-letter guardrail of .main/GUARDRAILS.md stands in no other
+//      .main/ file or directive (.main/RULE_WRITING.md section 2, "The repeats").
 import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
@@ -163,20 +163,19 @@ for (const file of directives) {
   });
 }
 
-// 5. The repeated guardrails. The capital lines are compared; a plain bullet under
-// them in the home file is that file's own detail.
-const REPEATS = {
-  '3. **EMAIL GUARDRAILS**': '.main/EMAIL_DRAFTING.md',
-  '4. **DRIVE GUARDRAILS**': '.main/DRIVE_RULES.md',
-};
-for (const [heading, home] of Object.entries(REPEATS)) {
-  const capitals = (file, h) => (sectionBody(readFileSync(file, 'utf8'), h) || [])
-    .map((l) => l.trim()).filter((l) => /^(\d+\. )?\*\*/.test(l));
-  const here = capitals('.main/GUARDRAILS.md', heading);
-  const there = capitals(home, '2. **GUARDRAILS**');
-  if (!here.length || !there.length) { fail(`guardrails "${heading}": none found in .main/GUARDRAILS.md or ${home}`); continue; }
-  for (const l of here.filter((x) => !there.includes(x))) fail(`${home} lacks or rewords a guardrail of .main/GUARDRAILS.md: "${l.slice(0, 90)}"`);
-  for (const l of there.filter((x) => !here.includes(x))) fail(`.main/GUARDRAILS.md lacks or rewords a guardrail of ${home}: "${l.slice(0, 90)}"`);
+// 5. Guardrails stand once. Each bold capital run of .main/GUARDRAILS.md long
+// enough to be a rule is searched for in every other rule file.
+const GUARDRAILS = '.main/GUARDRAILS.md';
+const capitals = [...stripFences(readFileSync(GUARDRAILS, 'utf8')).matchAll(/\*\*([^*]+)\*\*/g)]
+  .map((m) => m[1]).filter((t) => t === t.toUpperCase() || /^[^a-z]{30}/.test(t))
+  .flatMap((t) => t.split(/(?<=\.)\s+/)).filter((t) => t.length >= 30);
+if (capitals.length < 10) fail(`${GUARDRAILS}: only ${capitals.length} guardrails found; the check reads the wrong thing`);
+const others = [...mainText.filter(({ p }) => p !== GUARDRAILS),
+  ...directives.map((p) => ({ p, t: norm(stripFences(readFileSync(p, 'utf8'))) }))];
+for (const c of capitals) {
+  for (const { p } of others.filter(({ t }) => t.includes(norm(c)))) {
+    fail(`${p} repeats a guardrail of ${GUARDRAILS}; point to it instead: "${c.slice(0, 90)}"`);
+  }
 }
 
 if (failed) {
@@ -185,4 +184,4 @@ if (failed) {
 }
 console.log(`OK: ${Object.values(POINTERS).reduce((n, s) => n + Object.keys(s).length, 0)} pointer sections, ` +
   `${Object.values(MOVED).flat().length} moved sections, every .main/ file routed, ` +
-  `no directive sentence restates a .main/ file, no "owner" for the user, repeated guardrails identical.`);
+  `no directive sentence restates a .main/ file, no "owner" for the user, every guardrail in one file.`);

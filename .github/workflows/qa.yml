@@ -78,6 +78,10 @@ jobs:
       - name: Check each rule has one home
         run: node .github/scripts/check-one-home.js
 
+      # A shared rule is the action alone: no example in a rule file.
+      - name: Check no shared rule holds an example
+        run: node .github/scripts/check-rule-examples.js
+
       - name: Check plugin + marketplace structure
         run: node .github/scripts/check-plugin.js
 

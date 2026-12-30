@@ -57,13 +57,14 @@ The thread title carries the category id ([THREADS.md](THREADS.md)), never the l
 | 2 | `investigate` | Finding a root cause or why something happened, a problem that came back included. |
 | 2 | `design` | A new or changed directive, a change to how a system or process behaves, or anything the user asks to "design". |
 | 2 | `negotiate` | A negotiation or complaint. |
+| 2 | `security` | Security, sign-in, permissions and database access. |
 | 3 | `deep` | The user writes "deep analysis" or asks for a stronger model, or a tool that worked has stopped working ([TOOL_USE.md](TOOL_USE.md)). Nothing else starts on level 3. |
 
 - **A project's own list.** A project lists the other work that starts on level 2 in that project,
   with a category id for each: a code project in `.main/PROJECT.md`, chat.EA in its own
   `TOKEN_OPTIMIZATION.md`. Work on neither list starts on level 1.
-- First match wins: the user's word; `deep`; `investigate`, `design` or `negotiate`; the project's
-  own list; then the matching level-1 category.
+- First match wins: the user's word; `deep`; `investigate`, `design`, `negotiate` or
+  `security`; the project's own list; then the matching level-1 category.
 - Unsure between `rules` and `design`: `design`. Unsure between level 1 and 2: costly and hard to
   undo is level 2. Unsure between 2 and 3: level 2.
 - **Mixed work:** the main job decides. A level-1 thread that meets one small level-2 question

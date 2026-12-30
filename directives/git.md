@@ -168,11 +168,15 @@ Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to rec
 Then squash-merge WITHOUT asking, every diff class (Supabase record files and workflow
 config included), and follow update-pages: watch the Pages build for the merged SHA to
 terminal and confirm the live site serves it. Asking permission to merge is a violation.
-Always report the merge result.
+Always report the merge result; when a screen changed, once it is live, tell the user to refresh
+the page.
+
+The subscription ends at the merge: read the PR's reviews and comments once more after it, and
+fix a late finding in a new PR.
 
 **Server-side thread rule** (*Require conversation resolution before merging*,
 `MAINTAIN-REPO-USER-INSTRUCTIONS.md` → *Branch Protection*): a backstop, never a delegation.
-- Don't assume it is on until you have seen it refuse a merge in THIS repo.
+- It is on in every repository of the user.
 - CI, the Codex verdict and the file list stay agent-checked.
 - Blocked merge with everything else green = this rule: resolve the threads; don't retry.
 - Thread read/resolve through the MCP is GraphQL; in a web session use the REST stand-ins
@@ -210,7 +214,7 @@ blocking work, never repeated.
   `.../ccr/review_threads`, `.../ccr/comments/<id>/resolve` (and `/unresolve`),
   `.../ccr/auto_merge` (PUT/DELETE).
 - **Un-draft as soon as CI goes green**; draft-on-first-push stands (no concern via the
-  REST stand-in).
+  REST stand-in). Going back to draft turns auto-merge off: turn it on again after.
 - **Never poll** CI, deploy or PR status: webhook wakes (`global.md` → *Async Operations*).
   - **Polling is asking for something that would have arrived anyway.** A check-in for an
     outcome that COULD end with no wake is not polling. Ask "could this run end in a way

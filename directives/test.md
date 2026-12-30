@@ -102,6 +102,7 @@ A rendered-UI change is not done until Playwright rendered the changed surface a
 asserted the *visible outcome*: a scenario asserting that **specific** change (new value,
 now-visible control). Never a proxy: `node --check`, html-validate, boot-smoke, a DB/SQL
 check, reading the diff, "static checks are green", "it will run in CI".
+- **Show the user** the screen before and after the change.
 - **Unauthenticated surfaces:** run it **locally before pushing**.
 - **Auth-gated surfaces:** the check is **`qa-live`**; not verified until its live step
   **passed for it**. Until then report *pending visual verification*.

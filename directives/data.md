@@ -19,6 +19,10 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
 - **CLI / desktop:** `.mcp.json` at the repo root (`.claude/mcp.json` is never read).
 - `.mcp.json` is **gitignored** (it can hold an access token): add it to `.gitignore` at
   bootstrap. Local session setup, not project state.
+- **Before the first database call of a session,** measure what the login reaches: run
+  `select current_user, session_user, (select rolsuper from pg_roles where rolname = session_user), (select rolbypassrls from pg_roles where rolname = session_user), (select application_name from pg_stat_activity where pid = pg_backend_pid());`
+  and `list_projects`. Expected: `postgres | postgres | false | true | mgmt-api`, and only the
+  user's own projects. Report anything wider (`.main/GUARDRAILS.md` section 5).
 - **Destructive SQL from a Claude project thread.** The hosted Supabase MCP
   pauses `execute_sql` and `apply_migration` with a form when its detector fires:
   a statement starting `DROP`, `DELETE` or `TRUNCATE`; `ALTER TABLE ... DROP
@@ -30,7 +34,7 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
     the call times out at 60 s.
   - **The form stays:** never `skip_elicitations`; nothing answers the form for the user.
   - The thread finishes the rest first (committed file in the PR, header, inverse,
-    scratch-database proof where kept), then asks for the migration (below),
+    scratch-database proof), then asks for the migration (below),
     saying to keep this thread open on a computer and answer the form within 60
     seconds. On the user's yes, the thread itself calls `apply_migration`, never
     a spawned agent.
@@ -60,6 +64,15 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
 - **RLS is always enabled** on every table.
 - Explicit policies per access pattern; default-deny baseline.
 - No policies = no rows, by design; never disable RLS to work around it.
+- One customer never reaches another's data, by any table, view, function or file.
+- Plan and feature limits are enforced in the database, never only on the screen.
+- A person's role never comes from data that person can edit (`user_metadata`).
+- Save what people type in; recompute the results from it.
+
+## Edge Functions
+- `verify_jwt` lets the public key through, so it does not prove a sign-in: the function
+  itself checks who is signed in.
+- Deploy from the checked-out files, never from retyped code.
 
 ## Keys
 - **Service-role key:** bypasses RLS. **Server-side only**: `DB_SERVICE_KEY`
@@ -72,7 +85,7 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
 ## Client Auth Pattern (static app + anon key)
 The hardening recipe for the standard stack: static Pages app, anon key, no
 Supabase Auth. Never ship `USING (true)` write policies instead.
-- **Login** via a `SECURITY DEFINER` function (e.g. `login_with_pin(text)`): pin
+- **Login** via a `SECURITY DEFINER` function (here `login_with_pin(text)`): pin
   `search_path`, return only the columns the app uses, `anon` the only caller:
   `REVOKE EXECUTE ON FUNCTION login_with_pin(text) FROM PUBLIC, authenticated;`
   then `GRANT EXECUTE ON FUNCTION login_with_pin(text) TO anon;`. Revoking from
@@ -80,23 +93,23 @@ Supabase Auth. Never ship `USING (true)` write policies instead.
 - **The credential column is never anon-readable:** revoke table SELECT, re-grant
   column SELECT on all but the credential. Login is the function, never a client `.eq()`.
 - **Writes:** `INSERT` constrained by `WITH CHECK` (active actor, bounded values);
-  `UPDATE`/`DELETE` limited to the editable window (e.g. same-day rows);
+  `UPDATE`/`DELETE` limited to the editable window;
   column-level UPDATE grants for edited fields only.
 - **Rollout order:** additive pieces (function, new policies), deploy the app, verify the
   **live served HTML** uses the new path past the CDN window (~10 min), only then revoke the old path. Each migration separate and reversible.
 - **Verify after every step:** security advisors, and the live QA suite against
   production before and after the revoke.
-- **Record accepted residuals** in the project CLAUDE.md security-constraints
-  section (e.g. editable-window rows anon-mutable, login brute-forceable, public
-  objects reachable by exact URL). RLS cannot rate-limit; say so.
+- **Record accepted residuals** in the project's security constraints (`.main/PROJECT.md`):
+  rows anyone may edit, a login open to guessing (RLS cannot rate-limit), public objects
+  reachable by exact URL.
 
 ## Secret Columns
 Read `.main/SUPABASE_AUDIT.md` before any change that adds a secret column (a password, key, token, PIN
 or account number), and for every backend security audit.
 
 ## Supabase Defaults
-Read `.main/SUPABASE_AUDIT.md` before a new project's first migration, before exposing a schema, enabling
-`pg_graphql` or using pg_net, and for every Supabase security audit.
+Read `.main/SUPABASE_AUDIT.md` before a new project's first migration, after every new table, before
+exposing a schema, enabling `pg_graphql` or using pg_net, and for every Supabase security audit.
 
 ## Reversible-by-Design Backend Changes
 Every Supabase change is undoable by a later session with no memory of this one:
@@ -106,7 +119,8 @@ Every Supabase change is undoable by a later session with no memory of this one:
    carries its versioned source in the diff.
 3. **State the inverse at change time** in each migration's header ("revert: DROP
    FUNCTION x; restore y from migration desk_004").
-4. **Additive over destructive:** deprecate (rename, null, ignore) over
+4. **Scratch copy first:** run every migration on a scratch copy of the database, then live.
+5. **Additive over destructive:** deprecate (rename, null, ignore) over
    DROP/DELETE. Destroying data needs the user's approval before it hits the live
    database, per migration, result reported at once (*MCP Configuration*). It
    governs the operation, never the merge (`git.md` → *Conditional Auto-Merge on

@@ -7,8 +7,8 @@ Everything ships in the `directives-toolkit` plugin (`plugins/directives-toolkit
 there). Commands are written `cmd <name>`; the one list is `.main/COMMANDS.md`; auto-skills (`update-pages`, `scope-chk`, `doc-comp`) fire on description match;
 agents are namespaced `directives-toolkit:*`.
 
-**Auto-skills are the only surface nothing else proves.** Those three and the model-invocable `/learn` stop firing
-silently when a description drifts. The owner-only `/refresh-repo` and `/kickoff` (`.main/COMMANDS.md` → *Commands only the user starts*) ride on their descriptions the same way: they must fire on the owner's `cmd <name>` and stay silent on another Claude's request (the one exception: that section). `claude plugin eval` runs the cases in `plugins/directives-toolkit/evals/`;
+**Auto-skills are the only surface nothing else proves.** Those three and the model-invocable `cmd learn` stop firing
+silently when a description drifts. The owner-only `cmd refresh repo` and `cmd kickoff` (`.main/COMMANDS.md` → *Commands only the user starts*) ride on their descriptions the same way: they must fire on the owner's `cmd <name>` and stay silent on another Claude's request (the one exception: that section). `claude plugin eval` runs the cases in `plugins/directives-toolkit/evals/`;
 run it when a description changes, from the plugin directory:
 `claude plugin eval --no-publish .`
 and re-run the negatives whenever a description is widened. It costs real tokens and is NOT in CI. Details and baseline:
@@ -30,7 +30,7 @@ To add a command, skill, or agent:
 
 ## Mid-session change semantics
 - `CLAUDE.md` and `directives/` — **stale until re-read**. The plugin's PostToolUse hook reminds on CLAUDE.md edits;
-  `/refresh-repo` Phase 0 re-reads CLAUDE.md + directives.
+  `cmd refresh repo` Phase 0 re-reads CLAUDE.md + directives.
 - `plugins/directives-toolkit/` — the running session keeps its installed copy; a merged change applies in the session
   AFTER the one whose `SessionStart` hook fetched it.
 - `.claude/settings.json` — **loaded at session start only**.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# refresh-hook-install.sh — /refresh-repo Phase 1.5 *Absent-hook install*:
+# refresh-hook-install.sh — cmd refresh repo Phase 1.5 *Absent-hook install*:
 # install .claude/hooks/session-start.sh when settings exist and the hook does
 # not. Run from the project root:
 #   bash "${CLAUDE_PLUGIN_ROOT}/scripts/refresh-hook-install.sh"

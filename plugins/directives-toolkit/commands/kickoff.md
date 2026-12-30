@@ -5,7 +5,7 @@ phase: plan
 benefits-from: [new-repo]
 ---
 Start a spec-driven build of a **new app**, end to end. This command **orchestrates existing pieces**:
-scaffolding is `/new-repo`, the build is `/sdd-loop`, the directives are the constitution. It gathers only the
+scaffolding is `cmd new repo`, the build is `cmd sdd loop`, the directives are the constitution. It gathers only the
 project's brief, interactively. Run it once the toolkit is installed (`NEW-REPO-USER-INSTRUCTIONS.md` Step 0).
 
 **User's ask only** (`.main/COMMANDS.md` → *Commands only the user starts*). Before anything else, check what
@@ -41,7 +41,7 @@ Execute in order:
    repo, [run discovery,] start the spec. I pause for you at the spec's clarification questions and at plan
    approval; merges happen automatically on green per `git.md`."
 
-3. **Bootstrap if needed.** `CLAUDE.md` absent: run **`/new-repo`** and let it finish. Present: skip.
+3. **Bootstrap if needed.** `CLAUDE.md` absent: run **`cmd new repo`** and let it finish. Present: skip.
 
 4. **Optional — competitive discovery fan-out** (only if the user opted in at step 1). Spawn parallel worker
    agents **in one batch** (Agent tool `general-purpose` with web access and the level-1 model, per
@@ -55,12 +55,12 @@ Execute in order:
    - **Guardrails:** needs a network policy that allows those sites; fetch **public pages only**; respect
      ToS/robots; **synthesize patterns — don't clone** copy, branding, or designs.
 
-5. **Establish the look.** Run **`/design-intake`** (`directives/design.md`: one house style, never an invented
+5. **Establish the look.** Run **`cmd design intake`** (`directives/design.md`: one house style, never an invented
    one). Research from step 4 raises content and flows, not a new look. Get the user's sign-off on the reference
    page before building out.
 
-6. **Drive the loop.** Hand the brief (and `research.md` if produced) to **`/sdd-loop specify`**, then proceed
-   phase by phase (`specify → plan → implement`). Honor the Pre-Push gate (`/commit-chk`) and PR lifecycle.
+6. **Drive the loop.** Hand the brief (and `research.md` if produced) to **`cmd sdd loop specify`**, then proceed
+   phase by phase (`specify → plan → implement`). Honor the Pre-Push gate (`cmd commit chk`) and PR lifecycle.
 
 Keep it **stepwise — never one-shot.** The human supplies the brief, answers the spec's clarification questions,
 provides backend secrets, and approves the plan; merges happen automatically on green per `git.md`.

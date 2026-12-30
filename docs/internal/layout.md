@@ -9,7 +9,7 @@
 | `.main/` | The shared rules, one subject per file, each naming at its top when to read it. `GUARDRAILS.md` and `REPO_RULES.md` are read at every start, the rest only when their work comes up |
 | `.main/design/`, `.main/testing/`, `.main/setup/` | Parts of the design, test and setup rules that only some work needs, split off so other threads do not load them |
 | `.claude/MODEL_NAMES.md`, `.claude/TOKEN_CHECKUP.md` | The model and price for each level; the size budgets of startup files and the weekly model check |
-| `templates/project/` | The `.main/` scaffold `/new-repo` copies: `GLOBAL_INDEX.md`, `PROJECT.md`, `TESTING.md` |
+| `templates/project/` | The `.main/` scaffold `cmd new repo` copies: `GLOBAL_INDEX.md`, `PROJECT.md`, `TESTING.md` |
 | `directives/global.md` | Exported global directive: a code session's start, and its table of which file holds the rules for each kind of code work |
 | `directives/design.md` | Exported design **standard**: one house style for every project, carried by the `templates/styles/` tokens + components |
 | `directives/git.md` | Exported git/GitHub directive — PR lifecycle, conditional auto-merge, repo-settings preflight |
@@ -18,25 +18,25 @@
 | `CLAUDE.md` | The entry — internal repo-ops, not imported; routes to `docs/internal/` |
 | `README.md` | The repo's front page on GitHub |
 | `EXPORTS.json` | Machine-readable export boundary: every downstream-consumed path by delivery mode (`categories`), plus **one record per exported path** under `paths` (domain, compartment, durability class, optional `swap`); enforced by `check-exports.js` in `qa.yml` |
-| `learnings.jsonl` | Project memory: `/learn` appends typed, confidence-scored entries (latest-key-wins); searched, never read whole |
+| `learnings.jsonl` | Project memory: `cmd learn` appends typed, confidence-scored entries (latest-key-wins); searched, never read whole |
 | `NEW-REPO-USER-INSTRUCTIONS.md` | Bootstrap guide for spinning up a new project repo |
 | `MAINTAIN-REPO-USER-INSTRUCTIONS.md` | Owner's post-bootstrap runbook: propagation matrix, releases, branch protection, downstream-finding loop, environment maintenance, domain boundaries |
-| `TIME-SENSITIVE.md` | The register of facts the directives rely on about something OUTSIDE this repo: where each is stated, when last verified, how to re-check it. Walked by every `/audit-repo` run |
+| `TIME-SENSITIVE.md` | The register of facts the directives rely on about something OUTSIDE this repo: where each is stated, when last verified, how to re-check it. Walked by every `cmd audit repo` run |
 | `index.html` | The repo's only GitHub Pages landing page. The site is published **verbatim**: a tracked `.nojekyll` turns Jekyll off, and `check-paths.js` refuses to run without it |
 | `docs/site/commands.html` | The commands reference. **Generated** by `.github/scripts/build-commands-page.js` from `.main/COMMANDS.md`; never hand-edit it |
 | `docs/site/logical-map.html` | The repo map. **Generated** by `.github/scripts/build-logical-map.js` from `EXPORTS.json` and the files themselves; never hand-edit it. Its behaviour is hand-written in `docs/site/logical-map.js` |
 | `.gitignore` | Keeps local-only files out of git: `node_modules/`, the project MCP file `.mcp.json` and its legacy path (`data.md` → *MCP Configuration*), plugin-eval results, Python bytecode |
 | `.claude-plugin/marketplace.json` | This repo doubles as a plugin marketplace (`claude-directives`) |
-| `plugins/directives-toolkit/` | **The canonical toolkit**: the full command set, 3 auto-skills plus the model-invocable `/learn`, 4 agents, guard hooks incl. the push-gate. Edit plugin files directly. Generic code and security review comes from Anthropic-official sources, not here. An environment's setup script performs the FIRST install (`NEW-REPO-USER-INSTRUCTIONS.md` Step 0); the `SessionStart` hook then keeps it current |
+| `plugins/directives-toolkit/` | **The canonical toolkit**: the full command set, 3 auto-skills plus the model-invocable `cmd learn`, 4 agents, guard hooks incl. the push-gate. Edit plugin files directly. Generic code and security review comes from Anthropic-official sources, not here. An environment's setup script performs the FIRST install (`NEW-REPO-USER-INSTRUCTIONS.md` Step 0); the `SessionStart` hook then keeps it current |
 | `.claude/settings.json` | Plugin enablement (`extraKnownMarketplaces` + `enabledPlugins`) plus the `SessionStart` hook registration; the guard hooks themselves ship inside the plugin |
 | `.claude/hooks/session-start.sh` | SessionStart hook: runs `scripts/install-toolkit.sh` on every **web** session. Best-effort: always exits 0. Byte-identical to `templates/claude-hooks/session-start.sh` |
-| `templates/claude-hooks/` | The downstream copy of the `SessionStart` hook (`session-start.sh`) that `/new-repo` installs into projects; byte-identical to `.claude/hooks/session-start.sh` (`check-pairs.py`) |
-| `.claude/directive-sync.json` | Upstream-sync baseline (`.upstream.sha` + snapshots) that `/env-chk` and `/refresh-repo` read to detect directive drift |
+| `templates/claude-hooks/` | The downstream copy of the `SessionStart` hook (`session-start.sh`) that `cmd new repo` installs into projects; byte-identical to `.claude/hooks/session-start.sh` (`check-pairs.py`) |
+| `.claude/directive-sync.json` | Upstream-sync baseline (`.upstream.sha` + snapshots) that `cmd env chk` and `cmd refresh repo` read to detect directive drift |
 | `templates/workflows/` | The callers projects copy into `.github/workflows/`: one thin workflow per callable `shared-*.yml`, pinned `@v1`. A refresh never installs or compares a workflow |
 | `templates/actions/` | Composite actions (`secret-scan`, `web-guards`, `ui-suite`) the shared workflows read from this repo at the called commit |
 | `templates/ui-tests/` | Playwright test kit projects copy into `.github/scripts/ui-tests/` |
 | `templates/scripts/` | Scripts (guards, notifiers, the browser ladder, the commonjs `package.json`) the shared workflows read from this repo at the called commit; a project copies into `.github/scripts/` only those a directive names, derived by `derive-scripts.sh`. `qa.yml` runs the guards straight from this path |
-| `templates/claude-settings.json` | Project `.claude/settings.json` template (marketplace + plugin enablement) that `/new-repo` installs into new projects |
+| `templates/claude-settings.json` | Project `.claude/settings.json` template (marketplace + plugin enablement) that `cmd new repo` installs into new projects |
 | `templates/styles/` | The house design contract (`tokens.css` + `components.css`, and `components.js`, the shared page script every page loads) projects copy per `design.md` |
 | `templates/` (top-level md files) | Fill-in artifacts: `templates/CLAUDE-template.md`, `templates/pr-checklist.md`, `templates/project-test-plan-template.md`, `templates/implementation-summary-template.md` |
 | `docs/` | Split by audience: `docs/standards/` and `docs/guides/` (exported), `docs/site/` (Pages assets), `docs/internal/` (this repo only), plus legacy-URL redirect stubs; index: `docs/README.md` |

@@ -30,7 +30,7 @@ in CLAUDE.md or a directive. It is the **one** exception to append-only:
 - superseded lines stay recoverable in git history.
 
 **Consulting (done by other phases):** before recommending, grep `learnings.jsonl` for entries relevant to the
-files or topic and weigh them by `confidence`. `/diagnose` does this first; high-confidence
+files or topic and weigh them by `confidence`. `cmd diagnose` does this first; high-confidence
 `pitfall`/`preference` entries steer the work.
 
-`/handoff-session` writes the one-shot snapshot; `/learn` is the durable layer. Keep both.
+`cmd handoff session` writes the one-shot snapshot; `cmd learn` is the durable layer. Keep both.

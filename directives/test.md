@@ -31,7 +31,7 @@ sources, enabled in each project's `.claude/settings.json`:
 - Quick CI status: `mcp__github__actions_list`; a failed PR run arrives as a PR wake
 
 ### templates/ — fill-in artifacts
-- `templates/CLAUDE-template.md` and `templates/project/` — project entry and `.main/` scaffold (`/new-repo`)
+- `templates/CLAUDE-template.md` and `templates/project/` — project entry and `.main/` scaffold (`cmd new repo`)
 - `templates/implementation-summary-template.md` — required before invoking reviewers
 - `templates/pr-checklist.md` — PR readiness checklist
 - `templates/project-test-plan-template.md` — test plan structure
@@ -50,7 +50,7 @@ number. Every report goes under `.agent-reports/`.
 1. **`test-verifier`** — tests, lint, syntax, secrets. Wait for it.
 2. **`ui-tester`, at most 3 rounds.** Pass `round: <N> of 3` and, from round 2, the
    previous `.agent-reports/ui-test-report.md`. A fail with a targeted fix: apply it
-   yourself (`.main/CODE_RULES.md` section 10), run `/commit-chk`, commit, push, confirm
+   yourself (`.main/CODE_RULES.md` section 10), run `cmd commit chk`, commit, push, confirm
    the deploy serves that commit, then the next round. After 3 rounds without a pass, or on
    an escalation: stop the loop, tell the user, still do step 3 so the picture is complete.
    A report with an empty *Occlusion & Transition Evidence* section did not run that phase: a skipped
@@ -69,7 +69,7 @@ write findings to `.agent-reports/`.
 
 ## Agent workflow, reports and safety
 - Workflow: `claude/<name>` branch, draft PR on first push (`git.md` → *PR Lifecycle*);
-  a non-trivial feature runs `/sdd-loop` (`specify` → `plan` → `implement`) first;
+  a non-trivial feature runs `cmd sdd loop` (`specify` → `plan` → `implement`) first;
   the project's required commands (`.main/PROJECT.md`) all pass; QA agents per
   *QA before merge*; ready once CI is green; merge per `git.md` → *Conditional Auto-Merge on Green*.
 - Reports go to `.agent-reports/`: `implementation-summary.md`, `test-report.md`,
@@ -89,7 +89,7 @@ write findings to `.agent-reports/`.
    `.main/TESTING.md`; `CLAUDE.md` before the split).
 2. Read the last run's status ONCE via `mcp__github__actions_list`; never a poll
    loop (`git.md` → *GitHub API Quota Economy*).
-3. `qa.yml` or `qa-live.yml` missing (`/env-chk` reports it): add it from `templates/workflows/`.
+3. `qa.yml` or `qa-live.yml` missing (`cmd env chk` reports it): add it from `templates/workflows/`.
 
 ## Playwright
 Read `.main/testing/UI_TESTS.md` before adding a screen, a control, a pop-up, navigation or a page (each

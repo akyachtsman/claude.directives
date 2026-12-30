@@ -3,11 +3,11 @@ description: "Understand the problem before building: one question at a time, 2-
 phase: think
 ---
 Run the **Think** phase: understand the problem before any spec, plan, or code. It writes the `brief.md` that
-`/sdd-loop specify` reads. Browser-only.
+`cmd sdd loop specify` reads. Browser-only.
 
 1. **Do not plan or code yet.** The user jumped to a solution: step back to the problem. **No "too simple"
    exemption**; scale the depth to the task.
-2. **Consult memory first.** Grep `learnings.jsonl`, if it exists, for relevant entries and weigh them (`/learn`).
+2. **Consult memory first.** Grep `learnings.jsonl`, if it exists, for relevant entries and weigh them (`cmd learn`).
 3. **Ask one question at a time**, waiting for each answer; use `AskUserQuestion` when options sharpen the
    choice. In order:
    - What are you trying to do, in one sentence? (the job, not the feature)
@@ -20,7 +20,7 @@ Run the **Think** phase: understand the problem before any spec, plan, or code. 
 5. **On agreement**, write `specs/<slug>/brief.md` (`<slug>` = kebab problem name): problem (one sentence) ·
    users & current alternative · definition of done (smallest useful) · risks · constraints/non-negotiables ·
    out-of-scope · chosen approach + why · alternatives considered.
-6. **Hand off, don't auto-advance:** end with "Next: `/sdd-loop specify` — it reads `brief.md`." The user starts
+6. **Hand off, don't auto-advance:** end with "Next: `cmd sdd loop specify` — it reads `brief.md`." The user starts
    the next phase.
 
 The message still ends with the status line (the shared `.main/GLOBAL_INDEX.md` → *Replies*).

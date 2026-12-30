@@ -4,7 +4,7 @@
 # repeats possible). Every caller runs this file:
 #   - Phase 2's install derivation (commands/refresh-repo.md → *Deriving the
 #     referenced-script set*), over the fetched upstream callers;
-#   - /new-repo's step 5, the same derivation over the callers a bootstrap
+#   - cmd new repo's step 5, the same derivation over the callers a bootstrap
 #     installs (commands/new-repo.md carries its own block, because the plugin
 #     root is substituted only in the command being loaded);
 #   - Phase 3's applied-check (scripts/refresh-stamp.sh, scan()).

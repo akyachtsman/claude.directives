@@ -19,9 +19,9 @@
    - Say which copy you read. Never start work on directives you could not read.
 2. Read `.main/TOKEN_OPTIMIZATION.md` before starting a thread or calling a helper.
 3. Verify the `directives-toolkit` plugin attached (→ *Skill Bootstrap*). Run
-   `/env-chk`'s scope verification before promising anything cross-repo.
+   `cmd env chk`'s scope verification before promising anything cross-repo.
 4. Before writing code, confirm the branch is not `main` (`git branch --show-current`).
-   Run `/env-chk`; report its status.
+   Run `cmd env chk`; report its status.
 5. Review the repo's open PRs before new work.
 6. Do not subscribe to PR activity at start: opening a PR subscribes the session.
    `subscribe_pr_activity` is for a PR this session did not open; calling it on
@@ -88,7 +88,7 @@ Not blocking and reporting unasked: `.main/GLOBAL_INDEX.md` → *Replies* (long 
      end the turn, act on the event. A cancelled run emits no wake and deliveries get
      lost (`git.md` → *PR Lifecycle*; `docs/standards/session-mechanics.md` → *Wake coverage*),
      so arm the check-in alongside the event wake, never instead of it, and drop it when THAT outcome is terminal.
-  2. **`send_later`** (or `ScheduleWakeup`; verify per `/env-chk`): a check-in
+  2. **`send_later`** (or `ScheduleWakeup`; verify per `cmd env chk`): a check-in
      sized to the operation, re-armed until terminal.
      - Ask "could this run end with no wake?" over every outcome still possible;
        for in-flight CI, yes (`docs/standards/session-mechanics.md` → *The in-flight test*).
@@ -125,9 +125,9 @@ Who writes where: the top of `.main/GUARDRAILS.md`. Code sessions add:
 - **READ scope:** any public repo, over
   `https://raw.githubusercontent.com/<owner>/<repo>/<ref>/<path>` or git
   transport (`git ls-remote`, a blob-less shallow clone into scratch). Not
-  `api.github.com` or codeload: refused outside the session's repos. `/do-repo`
+  `api.github.com` or codeload: refused outside the session's repos. `cmd do repo`
   packages this. Never claim a public repo "can't be seen"; fetch it.
-- `scope-chk` fires before any cross-repo offer; `/env-chk` verifies at start.
+- `scope-chk` fires before any cross-repo offer; `cmd env chk` verifies at start.
 
 ## One Session, One Repo
 The top of `.main/GUARDRAILS.md`; messages: `.main/PROJECT_MESSAGES.md`. Code sessions add:
@@ -182,8 +182,8 @@ Their names stay valid in older references. The rule lives only in the file name
 
 | Home | Sections | A code session adds |
 | --- | --- | --- |
-| `.main/GLOBAL_INDEX.md` → *Replies* | Plain Language First; Say It in Verbs; Pasteable Messages Go in Chat, Quoted; Progress Visibility; Status Line on Every Stop; User Actions Come as Numbered Steps; Handoffs Carry Only What Dies With the Session; "Proceed" — the Standing Directive | PR titles and bodies lead in plain language; commits, comments and test names are the precise record. The line above the status word names what runs (`Waiting for CI (PR #845), 12m elapsed`). "Proceed" through merge = the merge gates of `git.md`; the verified result = the deploy and `qa-live` where deploy-backed, and a migration applied or an edge function redeployed (`data.md`). The handoff rule applies to `/handoff-session`; a durable lesson goes to `learnings.jsonl` (`/learn`) |
-| `.main/CODE_RULES.md` | Behavior Rules; Reuse Before Rewrite; Standing Authorization; Automations; Pre-Push Verification (Local Gate); Escalation Rules (with `.main/GUARDRAILS.md`) | `/diagnose` finds a cause; `/sdd-loop` builds a feature that is not small. `/commit-chk` backs up the local gate. The ruleset on the default branch is required in every repo installing the toolkit (`MAINTAIN-REPO-USER-INSTRUCTIONS.md`) |
+| `.main/GLOBAL_INDEX.md` → *Replies* | Plain Language First; Say It in Verbs; Pasteable Messages Go in Chat, Quoted; Progress Visibility; Status Line on Every Stop; User Actions Come as Numbered Steps; Handoffs Carry Only What Dies With the Session; "Proceed" — the Standing Directive | PR titles and bodies lead in plain language; commits, comments and test names are the precise record. The line above the status word names what runs (`Waiting for CI (PR #845), 12m elapsed`). "Proceed" through merge = the merge gates of `git.md`; the verified result = the deploy and `qa-live` where deploy-backed, and a migration applied or an edge function redeployed (`data.md`). The handoff rule applies to `cmd handoff session`; a durable lesson goes to `learnings.jsonl` (`cmd learn`) |
+| `.main/CODE_RULES.md` | Behavior Rules; Reuse Before Rewrite; Standing Authorization; Automations; Pre-Push Verification (Local Gate); Escalation Rules (with `.main/GUARDRAILS.md`) | `cmd diagnose` finds a cause; `cmd sdd loop` builds a feature that is not small. `cmd commit chk` backs up the local gate. The ruleset on the default branch is required in every repo installing the toolkit (`MAINTAIN-REPO-USER-INSTRUCTIONS.md`) |
 | `.main/COMMANDS.md` | User-Only Commands | A command whose frontmatter sets `owner-request-only: true` (`cmd refresh repo`, `cmd kickoff`) is one |
 | `.main/REPO_RULES.md` | A Knowing Deviation Is an Escalation | |
 | `.main/TOKEN_OPTIMIZATION.md` | Subagent Model Selection; Token Cost and Session Models | Models, prices and the Agent tool's model mechanics: `.claude/MODEL_NAMES.md`. The project's own level-2 list: `.main/PROJECT.md`. QA agents: `test.md` |

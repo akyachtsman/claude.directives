@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# kit-defects.sh — /refresh-repo *Kit defects*, steps 1-2: fetch the upstream
+# kit-defects.sh — cmd refresh repo *Kit defects*, steps 1-2: fetch the upstream
 # list, pull each entry's **Check** block out of it, and run it from every kit
 # directory. Run from the project root:
 #   bash "${CLAUDE_PLUGIN_ROOT}/scripts/kit-defects.sh" [list file]

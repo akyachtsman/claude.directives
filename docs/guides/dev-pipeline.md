@@ -1,7 +1,7 @@
 # Development Pipeline — the toolkit as one ordered procedure
 
 How `directives-toolkit` commands, skills, and agents compose into a single, ordered project-development
-procedure: a *chain*, not a menu. Sources: `/sdd-loop` + the inherited directives (the spine), `obra/superpowers`
+procedure: a *chain*, not a menu. Sources: `cmd sdd loop` + the inherited directives (the spine), `obra/superpowers`
 (MIT) and `garrytan/gstack` (MIT) for methods only.
 
 > **Constraint:** the user is browser-only, with no terminal, so nothing may depend on the user running a command
@@ -13,17 +13,17 @@ procedure: a *chain*, not a menu. Sources: `/sdd-loop` + the inherited directive
 
 | # | Phase | Command / skill / agent | Status | Hand-off artifact |
 |---|-------|-------------------------|--------|-------------------|
-| 0 | **Think** | `/diagnose` | exists | `brief.md` |
-| 1–2 | **Plan** | `/sdd-loop specify` → `/sdd-loop plan` (`/kickoff`) | exists — gated | `spec.md → plan.md` |
-| — | **Plan-gate** | folded into `/sdd-loop plan` (consistency check + self-review) | exists | `plan.md` → `## Consistency` |
-| 5 | **Build** | `/design-intake` (look-gate) · `/sdd-loop` implement | exists — gated | `design.md` + built pages |
-| 6 | **Review** | `pr-review-toolkit`, `/code-review`, `/security-review`, Codex; `/audit-repo` (drift) | **delegated** | `.agent-reports/` review reports |
-| 7 | **Test** | `test-verifier`, `ui-tester`, `/commit-chk` (`test.md` → *QA before merge*) | exists — gated | `.agent-reports/` test reports |
+| 0 | **Think** | `cmd diagnose` | exists | `brief.md` |
+| 1–2 | **Plan** | `cmd sdd loop specify` → `cmd sdd loop plan` (`cmd kickoff`) | exists — gated | `spec.md → plan.md` |
+| — | **Plan-gate** | folded into `cmd sdd loop plan` (consistency check + self-review) | exists | `plan.md` → `## Consistency` |
+| 5 | **Build** | `cmd design intake` (look-gate) · `cmd sdd loop` implement | exists — gated | `design.md` + built pages |
+| 6 | **Review** | `pr-review-toolkit`, `/code-review`, `/security-review`, Codex; `cmd audit repo` (drift) | **delegated** | `.agent-reports/` review reports |
+| 7 | **Test** | `test-verifier`, `ui-tester`, `cmd commit chk` (`test.md` → *QA before merge*) | exists — gated | `.agent-reports/` test reports |
 | 8 | **Ship** | `push-gate` hook, `update-pages`, `qa-live.yml` (live check) | exists — gated | none — the PR and the reported live check |
-| 9 | **Reflect** | `/learn` (alongside `/handoff-session`) | exists | `learnings.jsonl` |
-| — | **Cross-cutting** | `/env-chk`, `scope-chk` (preflight); `/refresh-repo` (re-sync); `/do-repo`, `doc-comp` (utilities) | exists | — |
+| 9 | **Reflect** | `cmd learn` (alongside `cmd handoff session`) | exists | `learnings.jsonl` |
+| — | **Cross-cutting** | `cmd env chk`, `scope-chk` (preflight); `cmd refresh repo` (re-sync); `cmd do repo`, `doc-comp` (utilities) | exists | — |
 
-Numbers **3 and 4 are retired**: folded into `/sdd-loop plan` as `## Tasks` and `## Consistency`.
+Numbers **3 and 4 are retired**: folded into `cmd sdd loop plan` as `## Tasks` and `## Consistency`.
 
 ## The artifact chain
 
@@ -31,12 +31,12 @@ Each phase **reads the prior artifact and writes its own**; context flows throug
 
 ```
 specs/<slug>/
-  brief.md       ← 0 Think    (/diagnose)
+  brief.md       ← 0 Think    (cmd diagnose)
   spec.md        ← 1 specify+clarify (WHAT/WHY)
   plan.md        ← 2 plan + one adaptive plan-review (HOW)
                  (plan.md also carries `## Tasks`, 2–5 min each, and the
                   `## Consistency` gate — formerly tasks.md and analysis.md)
-  design.md      ← 5 Build (/design-intake look-gate → tokens.css + components.css)
+  design.md      ← 5 Build (cmd design intake look-gate → tokens.css + components.css)
 .agent-reports/  ← 6 Review + 7 Test (repo-root, written by the agents:
                    code-review-report.md, security-review-report.md,
                    test-report.md, ui-test-report.md — see test.md)
@@ -49,27 +49,27 @@ learnings.jsonl  ← 9 Reflect (repo-root, append-only + compaction, auto-consul
 
 ## Per-phase detail
 
-### 0 · Think — `/diagnose`
+### 0 · Think — `cmd diagnose`
 Understand the problem before any code: one question per message, alternatives mandatory, no "too simple" exemption.
 Writes `brief.md`; gates entry to `specify`.
 
-### 1–2 · Plan — `/sdd-loop specify|plan` *(exists — gated)*
+### 1–2 · Plan — `cmd sdd loop specify|plan` *(exists — gated)*
 WHAT/HOW split, constitution binding; **one adaptive review** (a fresh subagent scores `plan.md` 0–10, revise under
 ~8, data-flow/failure-mode note); **2–5 min tasks**; no placeholders.
 
-### Plan-gate — folded into `/sdd-loop plan` *(exists)*
+### Plan-gate — folded into `cmd sdd loop plan` *(exists)*
 Cross-artifact consistency: every finding quotes the motivating code or is suppressed; split **AUTO-FIX vs ASK**.
 
-### 5 · Build — `/design-intake` + `/sdd-loop` implement *(exists — gated)*
-- `/design-intake` (`design.md`) copies the house `styles/tokens.css` + `styles/components.css` unchanged, builds an
+### 5 · Build — `cmd design intake` + `cmd sdd loop` implement *(exists — gated)*
+- `cmd design intake` (`design.md`) copies the house `styles/tokens.css` + `styles/components.css` unchanged, builds an
   approved reference page (the **look-gate**), and writes `specs/<slug>/design.md`. A palette is imported into the
   tokens' values only by owner ruling.
-- `/sdd-loop` implements the remaining tasks against that contract: plain semantic HTML/CSS, no framework, no build
+- `cmd sdd loop` implements the remaining tasks against that contract: plain semantic HTML/CSS, no framework, no build
   unless the project's `CLAUDE.md` records an approved CI build opt-in (`global.md` → *Hosting & Deployment*).
 - Non-UI work goes straight to implement.
 
 ### 6 · Review — official plugins + Codex *(delegated — do not rebuild)*
-`pr-review-toolkit`, the built-in `/code-review` and `/security-review`, and Codex's review. `/audit-repo` covers
+`pr-review-toolkit`, the built-in `/code-review` and `/security-review`, and Codex's review. `cmd audit repo` covers
 directive↔code drift only. Handling a review: no sycophancy; restate the requirement, push back with technical
 reasoning.
 
@@ -82,7 +82,7 @@ reasoning.
 `pr-readiness-reviewer` marks the PR Not Ready unless the `.agent-reports/` reports and the CI results cover the
 current HEAD.
 
-### 9 · Reflect — `/learn` *(alongside `/handoff-session`)*
+### 9 · Reflect — `cmd learn` *(alongside `cmd handoff session`)*
 `learnings.jsonl`: append-only, compacted on budget, **typed**, **confidence 1–10**, latest-key-wins; consulted
 before recommendations.
 
@@ -121,10 +121,10 @@ in `plugin.json`), `allowed-tools`, `triggers`.
 
 ## Complete standard scaffold (Phase 4)
 
-**No opt-in modules: every new project gets the complete standard set automatically.** `/new-repo` scaffolds in
+**No opt-in modules: every new project gets the complete standard set automatically.** `cmd new repo` scaffolds in
 **every** project:
 - `CLAUDE.md` (from `CLAUDE-template.md`), with the five directive URLs, `.main/` (from `templates/project/`), and
-  `styles/` (`tokens.css` + `components.css`, set by `/design-intake`); not `index.html`, which the first build writes
+  `styles/` (`tokens.css` + `components.css`, set by `cmd design intake`); not `index.html`, which the first build writes
 - the `directives-toolkit` plugin
 - the standard workflows: `qa.yml` and `qa-live.yml` **unconditionally**; `cron-notify.yml` only with a scheduled
   task; never `keepalive.yml` (`cicd-setup.md` Step 9f)

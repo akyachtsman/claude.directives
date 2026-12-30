@@ -30,7 +30,7 @@ A connection is drawn only if the files say so.
 - **Derived, never declared** (declaring one fails the build): a workflow's `uses: ./.github/actions/<x>`; a
   `workflow_run` watcher and what it watches; every shipped script a workflow or composite runs; every shipped
   `package.json` a step installs; the scripts the plugin's hooks run; everything the plugin installs; everything
-  `/refresh-repo` re-syncs (its Phase 2 path table); every vendor socket in `EXPORTS.json` → `externals`.
+  `cmd refresh repo` re-syncs (its Phase 2 path table); every vendor socket in `EXPORTS.json` → `externals`.
 - The manifest and the map files are never evidence.
 
 ## Start to finish

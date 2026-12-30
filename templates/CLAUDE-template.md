@@ -1,6 +1,6 @@
 # CLAUDE.md — [Project Name]
 
-<!-- Canonical project entry file. `/new-repo` copies it to the repo root as
+<!-- Canonical project entry file. `cmd new repo` copies it to the repo root as
      CLAUDE.md and copies `templates/project/` to `.main/`. Keep this file to the
      entry; everything else lives in `.main/` (`.main/REPO_RULES.md` section 10
      of claude.directives). -->

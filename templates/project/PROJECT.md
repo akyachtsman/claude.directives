@@ -25,11 +25,11 @@
 
 ## Design
 This project uses the house style (`directives/design.md`), adopted at kickoff
-via `/design-intake`; a palette or fonts of its own only by user ruling,
+via `cmd design intake`; a palette or fonts of its own only by user ruling,
 recorded here with its date. It lives in:
 - `styles/tokens.css` — brand primitives (color, type, spacing, radius, shadow)
 - `styles/components.css` — the house components
-- **Reference page:** `[set at /design-intake]`
+- **Reference page:** `[set at cmd design intake]`
 
 ## Application Architecture
 - [main source file/folder] — [brief description]

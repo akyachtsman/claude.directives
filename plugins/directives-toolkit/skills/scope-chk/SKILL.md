@@ -20,12 +20,12 @@ Execute in order:
 
 3. **READ scope is never restricted for public repos.** Raw URLs (`raw.githubusercontent.com`) for files, git
    transport (`git ls-remote`, a blob-less shallow clone into a scratch directory) for refs and listings;
-   `/do-repo` packages this. The GitHub API, codeload tarballs and the GitHub MCP do NOT reach other repos
+   `cmd do repo` packages this. The GitHub API, codeload tarballs and the GitHub MCP do NOT reach other repos
    (`global.md` → *Repository Scope*). Never report a public repo as inaccessible: fetch it and answer from data.
 
 4. **Report** a compact verdict:
    - **In scope (can ACT on):** `<owner/repo …>`
-   - **Readable regardless:** any public repo, via raw URLs and git (`/do-repo`)
+   - **Readable regardless:** any public repo, via raw URLs and git (`cmd do repo`)
    - **Add-repo tools:** present | absent — either way attaching is off-policy
      (`global.md` → *One Session, One Repo*)
    - **Rule:** never offer to add, reach, or act on any repo not listed in

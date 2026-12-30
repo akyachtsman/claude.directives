@@ -104,7 +104,7 @@ soft "" "" claude plugin install frontend-design@claude-code-plugins   # optiona
 # — a project whose .claude/settings.json still enables hookify (the template did
 # before #222) blocks the uninstall, and hookify stays loaded. The CLI's own
 # message names the per-user `disable --scope local`; the lasting fix is dropping
-# hookify from that file's enabledPlugins, which /refresh-repo does.
+# hookify from that file's enabledPlugins, which cmd refresh repo does.
 soft "not_installed" "not found in installed plugins" claude plugin uninstall hookify@claude-code-plugins
 soft "not_installed" "not found in installed plugins" claude plugin uninstall hookify@claude-code-plugins --scope project
 # plugin-dev: the authoring authority for this toolkit's own commands, agents and

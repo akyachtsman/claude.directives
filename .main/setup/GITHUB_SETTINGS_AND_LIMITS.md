@@ -1,12 +1,12 @@
 # GitHub settings and API limits
 
-Read section 1 at `/env-chk` or the first pull request of a session, and section 2 when a GitHub call
+Read section 1 at `cmd env chk` or the first pull request of a session, and section 2 when a GitHub call
 is throttled or refused.
 
 ## 1. Repository settings to check
 
 Agents cannot change these. Deliverable: ONE warning per session with the settings path;
-never block work; never re-nag. Check at `/env-chk` or the first PR.
+never block work; never re-nag. Check at `cmd env chk` or the first PR.
 1. **Allow auto-merge** (`Settings → General → Pull Requests → Allow auto-merge`). Off: the
    agent squash-merges itself once green. Detect: `GET /repos/{owner}/{repo}` →
    `allow_auto_merge`, or `enable_pr_auto_merge` rejected with "Auto-merge is not enabled

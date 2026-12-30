@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# allowlist-check.sh — /env-chk's "Permission allowlist present?" probe. Run
+# allowlist-check.sh — cmd env chk's "Permission allowlist present?" probe. Run
 # from the project root:  bash "${CLAUDE_PLUGIN_ROOT}/scripts/allowlist-check.sh"
 #
 # Compares the project's .claude/settings.json against EVERY permissions.allow
@@ -8,7 +8,7 @@
 # "pre-approved" (audit 2026-10-11, I-28). An entry is pre-approved only when the
 # project lists it under allow and under neither ask nor deny: Claude Code reads
 # deny over ask over allow, so an ask entry still prompts and a deny entry is
-# refused (Codex, #439). That is a legitimate local choice, and /refresh-repo
+# refused (Codex, #439). That is a legitimate local choice, and cmd refresh repo
 # Phase 3 accepts it as one (refresh-stamp.sh) — but it is not pre-approval,
 # which is the one thing this probe reports, so it is named, never counted.
 #

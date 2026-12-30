@@ -7,7 +7,7 @@
 ### Step 0 — One-time: turn the toolkit on (you may already be done)
 **First, just check — you probably have nothing to do:**
 1. Open a session on the repo, type `/`, and look for the `directives-toolkit`
-   commands (e.g. `/kickoff`).
+   commands (e.g. `cmd kickoff`).
 2. **They show up** → you're done. Skip to Step 1.
 3. **They don't** → do the one-time setup below, then reload.
 
@@ -23,9 +23,9 @@ If claude.directives is ever made **private**, add the repo to the project first
 claude plugin marketplace add akyachtsman/claude.directives && bash ~/.claude/plugins/marketplaces/claude-directives/scripts/install-toolkit.sh
 ```
 Set **Network access** to **Custom** (keep the default package‑registry list checked) and add:
-- `*.github.io` — your **live Pages site** (`update-pages`, the `/env-chk` deploy check)
+- `*.github.io` — your **live Pages site** (`update-pages`, the `cmd env chk` deploy check)
 - `cdn.playwright.dev` — **Playwright UI tests + screenshots in‑session**
-- any sites a session must reach (e.g. `/kickoff`'s optional research)
+- any sites a session must reach (e.g. `cmd kickoff`'s optional research)
 
 Or set network to **Full**. *(Optional: add `npx playwright install chromium` to the setup script.)* Reload:
 **every repo you open in this environment** has the commands from then on.
@@ -33,7 +33,7 @@ Or set network to **Full**. *(Optional: add `npx playwright install chromium` to
 **Pre-approval is template-only.** A project bootstrapped before the current `templates/claude-settings.json`, or
 with no `.claude/settings.json` at all, needs that file's whole `permissions` block (`allow` + `ask`, both
 connector spellings on the remote entries) PR'd into its `.claude/settings.json`: one small PR per repo, on request
-to a session scoped to it. `/env-chk` reports the gap.
+to a session scoped to it. `cmd env chk` reports the gap.
 - Settings load at session start: running sessions keep prompting until restarted.
 - Still prompting by design: deployment tools reaching a live backend (`mcp__Supabase__deploy_edge_function`) and
   remote tools that widen a session's reach (`add_repo`, `create_session`, `archive_session`). Batch the work,
@@ -41,7 +41,7 @@ to a session scoped to it. `/env-chk` reports the gap.
 
 **Force a toolkit update (skip the ~weekly wait).** Only for a project without `.claude/hooks/session-start.sh`:
 1. Open the environment's settings, make a real edit to the Setup script (a `#` comment line is enough), save.
-2. Start a **new** session and run `/env-chk` to check what actually attached
+2. Start a **new** session and run `cmd env chk` to check what actually attached
    (`MAINTAIN-REPO-USER-INSTRUCTIONS.md` → Environment Maintenance).
 
 With the hook, each session fetches the update and the **next** session runs it.
@@ -91,28 +91,28 @@ once locally — it persists.
 Open a Claude Code session scoped to the new repo and type:
 
 ```
-/kickoff
+cmd kickoff
 ```
 
-`/kickoff` scaffolds the repo (running `/new-repo` for you), asks you for the product brief, offers an optional
-competitive-discovery pass, then drives the `/sdd-loop` build.
+`cmd kickoff` scaffolds the repo (running `cmd new repo` for you), asks you for the product brief, offers an optional
+competitive-discovery pass, then drives the `cmd sdd loop` build.
 
-*Just want a bare scaffold, no build yet? Run `/new-repo` instead: `CLAUDE.md`, CI, and the test kit.*
+*Just want a bare scaffold, no build yet? Run `cmd new repo` instead: `CLAUDE.md`, CI, and the test kit.*
 
 #### When does the UI design happen?
-**Inside `/kickoff`, after the repo is scaffolded.** Design nothing up front:
+**Inside `cmd kickoff`, after the repo is scaffolded.** Design nothing up front:
 
-1. `/kickoff` asks for the brief, including **how elaborate, and which 1–2 apps to match in polish**.
+1. `cmd kickoff` asks for the brief, including **how elaborate, and which 1–2 apps to match in polish**.
 2. It scaffolds the repo with the **house style** (`styles/tokens.css` + `components.css`; `directives/design.md`).
-3. **`/design-intake`** builds one **reference page**, and you **sign off on it (the look-gate)**. Only if you rule
+3. **`cmd design intake`** builds one **reference page**, and you **sign off on it (the look-gate)**. Only if you rule
    this project gets its own palette or fonts does it import one: **attach an image**, or wire Stitch's remote MCP
    (`docs/guides/design-tooling.md`).
-4. `/sdd-loop` builds the rest against that contract. Re-run `/design-intake` when you rule a re-theme.
+4. `cmd sdd loop` builds the rest against that contract. Re-run `cmd design intake` when you rule a re-theme.
 
 ---
 
 ### Scheduled email notifications (only with a scheduled task)
-`/new-repo` does not install the email kit; it is added with the project's scheduled task
+`cmd new repo` does not install the email kit; it is added with the project's scheduled task
 (`docs/standards/cicd-setup.md` Step 9f). To turn it on, set the SMTP secrets and variables (until then the job emits
 a notice and skips), then replace the body of `.github/scripts/notify-task.js`. Settings, provider setup and
 scheduling: `docs/guides/cron-email-notifications.md`.

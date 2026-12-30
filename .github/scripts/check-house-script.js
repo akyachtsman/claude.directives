@@ -113,6 +113,71 @@ const page = await open({ width: 1280, height: 800 });
   check(b.t === 'Saving…' && b.d && a.t === 'Save' && !a.d, 'busy() disables with the busy label, then restores', JSON.stringify([b, a]));
 }
 
+/* ------------------------------- every press answers at once (design.md §4) */
+{
+  // Held down, before any handler has run: the look must already have changed.
+  const look = sel => page.evaluate(s => {
+    const el = document.querySelector(s), c = getComputedStyle(el), a = getComputedStyle(el, '::after');
+    return [c.transform, c.boxShadow, a.boxShadow].join(' | ');
+  }, sel);
+  const releaseOff = async () => { await page.mouse.move(1, 1); await page.mouse.up(); };
+  const held = async (sel, on = sel) => {
+    const el = page.locator(on).first();
+    await el.scrollIntoViewIfNeeded();
+    const r = await el.boundingBox();
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    const before = await look(sel);
+    await page.mouse.down();
+    const down = await look(sel);
+    await releaseOff();
+    return { before, down };
+  };
+  await page.evaluate(() => {
+    const d = document.createElement('div');
+    d.id = 'press';
+    d.innerHTML = '<button type="button" class="btn" id="p-btn">Press</button>'
+      + '<button type="button" class="btn" id="p-off" disabled>Off</button>'
+      + '<button type="button" class="link-action" id="p-link">Clear filters</button>'
+      + '<button type="button" class="row-open" id="p-row">Open</button>'
+      + '<button type="button" class="menu-item" id="p-menu">Edit</button>'
+      + '<button type="button" class="card" id="p-card">Card</button>'
+      + '<div class="card"><button type="button" class="card-open" id="p-open">Open card</button></div>'
+      + '<div class="segmented"><button type="button" role="tab" id="p-tab" aria-selected="false">Tab</button></div>'
+      + '<button type="button" class="btn btn-icon" id="p-icon" aria-label="Archive fridge"><span data-icon="archive"></span></button>';
+    document.body.prepend(d);
+    House.init(d);
+    document.getElementById('p-btn').addEventListener('click', () => { window.pressed = (window.pressed || 0) + 1; });
+  });
+  for (const id of ['p-btn', 'p-link', 'p-row', 'p-menu', 'p-card', 'p-open', 'p-tab', 'p-icon']) {
+    const h = await held('#' + id);
+    check(h.before !== h.down, `#${id} shows its pressed look while held`, JSON.stringify(h));
+  }
+  const off = await held('#p-off');
+  check(off.before === off.down, 'a disabled button shows no pressed look', JSON.stringify(off));
+
+  // The button shrinks under the pointer: a press on its outer pixel still counts.
+  const r = await page.locator('#p-btn').boundingBox();
+  const edges = [[r.x + 0.5, r.y + r.height / 2], [r.x + r.width - 0.5, r.y + r.height / 2],
+    [r.x + r.width / 2, r.y + 0.5], [r.x + r.width / 2, r.y + r.height - 0.5]];
+  for (const [x, y] of edges) await page.mouse.click(x, y);
+  const presses = await page.evaluate(() => window.pressed);
+  check(presses === edges.length, 'a press on a button\'s outer edge still clicks it', `${presses} of ${edges.length}`);
+
+  const icon = await page.evaluate(() => {
+    const b = document.getElementById('p-icon');
+    const read = () => ({ text: b.textContent.trim(), label: b.getAttribute('aria-label'), title: b.getAttribute('title'),
+      svg: !!b.querySelector('svg'), w: b.offsetWidth, sunk: getComputedStyle(b).transform !== 'none', opacity: getComputedStyle(b).opacity });
+    const was = read(), done = House.busy(b, 'Archiving…'), during = read();
+    done();
+    return { was, during, after: read() };
+  });
+  check(icon.during.text === '…' && icon.during.label === 'Archiving…' && icon.during.title === 'Archiving…'
+    && icon.during.w === icon.was.w && icon.during.sunk && icon.during.opacity === '1',
+  'busy() on an icon-only button keeps its size, stays pressed in and names the act', JSON.stringify(icon));
+  check(JSON.stringify(icon.after) === JSON.stringify(icon.was), 'busy() gives an icon-only button its icon and names back', JSON.stringify(icon));
+  await page.evaluate(() => document.getElementById('press').remove());
+}
+
 /* ------------------------------------------------- confirmation dialog */
 {
   await clearLog(page);

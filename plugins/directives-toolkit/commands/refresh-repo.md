@@ -135,6 +135,9 @@ re-run `bash -n` on it.
 2. **Anything else:** show the full diff and ask.
 3. **Still unclear:** keep local and report it. Never silently preserve.
 
+A file an earlier refresh also listed: compare it with the whole template, never only with what changed
+since that refresh.
+
 ### Settings writes
 
 Every write to `.claude/settings.json` lands here: the missing `SessionStart` row, a Phase 2 settings

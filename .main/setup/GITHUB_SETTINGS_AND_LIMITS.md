@@ -5,8 +5,12 @@ is throttled or refused.
 
 ## 1. Repository settings to check
 
-Agents cannot change these. Deliverable: ONE warning per session with the settings path;
-never block work; never re-nag. Check at `cmd env chk` or the first PR.
+- **Every change to a repository's GitHub settings goes through `code.DIR`:** branch rules, access and
+  security options. Message it what should change and why. Commits, pull requests and merges are not
+  settings.
+- Agents cannot change the three below. Deliverable: ONE warning per session, sent to `code.DIR` with the
+  settings path; never block work; never re-nag. Check at `cmd env chk` or the first PR.
+
 1. **Allow auto-merge** (`Settings → General → Pull Requests → Allow auto-merge`). Off: the
    agent squash-merges itself once green. Detect: `GET /repos/{owner}/{repo}` →
    `allow_auto_merge`, or `enable_pr_auto_merge` rejected with "Auto-merge is not enabled

@@ -61,7 +61,10 @@ user's go-ahead.
   - Fallback: the Dashboard SQL Editor with the SQL unchanged; the committed file
     stays the record (`list_migrations` misses editor runs).
   - Either way, verify afterwards with a read-only query through the connector.
-  - `execute_sql` is never the route for destructive SQL.
+  - `execute_sql` is never the route for destructive SQL. The one exception is a committed test
+    script that rolls back everything it does, and only when all of these hold: it passed on a
+    scratch copy first; the user said yes to that one run; the thread itself runs it unchanged; the
+    user answers the form. A timeout is reported, never retried unasked.
   - **Never reword SQL to slip past the detector**: a knowing deviation
     (`.main/REPO_RULES.md` section 4).
 - **Every destructive migration is asked for one at a time, and its result is
@@ -81,7 +84,7 @@ user's go-ahead.
 - No policies = no rows, by design; never disable RLS to work around it.
 - One customer never reaches another's data, by any table, view, function or file.
 - Plan and feature limits are enforced in the database, never only on the screen.
-- A person's role never comes from data that person can edit (`user_metadata`).
+- A person's role or name never comes from data that person can edit (`user_metadata`).
 - Save what people type in; recompute the results from it.
 
 ## Edge Functions

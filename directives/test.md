@@ -185,6 +185,7 @@ A scenario or a browser that cannot run here: read `.main/testing/SANDBOX_RUNS.m
   opt-out while a known UI failure is mid-fix; flip it back once fixed. `qa-live.yml`
   remains the authoritative live gate for auth/backend-dependent flows.
 - `qa-live.yml` failures against the live app are fixed before work is done.
+- A failure seen only in a local run says nothing about the suite until CI has run the same commit.
 - **Quarantine, don't blanket-disable:** a single flaky UI spec is skipped alone with a
   tracking note; never `continue-on-error` on the whole UI job.
 - Workflow YAML is validated on every CI run: keep it parseable.

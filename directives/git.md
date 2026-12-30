@@ -40,6 +40,8 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 - **Auto-merge on green:** squash-merge once the gates hold (*Conditional Auto-Merge on
   Green*). A failed gate: pause and surface it. Always report the merge result; reporting
   is not asking.
+- **Several PRs ready:** merge them one at a time, in a set order. One that fails lets the next go ahead.
+- **A merge call that returns an error (502) may have merged:** read `.merged` before retrying.
 
 ### Codex review
 - **Codex is the required PR reviewer.** Replacing it is the user's decision. What counts
@@ -215,6 +217,7 @@ blocking work, never repeated.
   `.../ccr/auto_merge` (PUT/DELETE).
 - **Un-draft as soon as CI goes green**; draft-on-first-push stands (no concern via the
   REST stand-in). Going back to draft turns auto-merge off: turn it on again after.
+- **Batch commits and push rarely:** one push per finished piece, after the local checks.
 - **Never poll** CI, deploy or PR status: webhook wakes (`global.md` → *Async Operations*).
   - **Polling is asking for something that would have arrived anyway.** A check-in for an
     outcome that COULD end with no wake is not polling. Ask "could this run end in a way

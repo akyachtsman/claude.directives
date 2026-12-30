@@ -15,10 +15,10 @@ words, icons, buttons, colours, messages, phones, accessibility).
   corner**, left to right **Edit**, then **Archive**. Three or more: one ⋮ menu there
   instead. Never actions above the card, never hover-only (they must show on a phone).
 - **The ⋮ menu** (`.menu-btn`, `.menu-pop`, `.menu-item`) is a disclosure, not an ARIA
-  menu: a native `<button aria-label="More actions">` with `aria-expanded` and
+  menu: a native `<button aria-label="More actions">` with
   `aria-controls` opens a pop-over of native buttons, one per action, same order (Edit,
   Archive, then the rest). Opening focuses the first action; Tab moves through them; Esc
-  or a press outside closes it; Esc returns focus to ⋮. It stays inside the window by the
+  returns focus to ⋮. It stays inside the window by the
   same shared fit as Archived (N) (section 7).
 - **The Add card**, where a grid offers adding, is the LAST card: dashed border, `+` and
   **Add** *thing*.
@@ -59,8 +59,8 @@ Every screen, for anything a person can put away and get back:
    every Archived (N); a screen never builds its own markup.
    **The pop-over always stays inside the visible window:** never under a sidebar, never
    past a card's edge. It moves sideways and opens upward where the room is; a long list
-   scrolls inside it. Esc or a press outside closes it; Esc returns focus to the Archived
-   (N) button, which carries `aria-expanded`. One shared fit does this for every Archived
+   scrolls inside it. Esc returns focus to the Archived
+   (N) button. One shared fit does this for every Archived
    (N) on every page.
 5. **Each archived row:** the item's full name, wrapped, never cut (with when and by whom
    it was archived, if useful) on the left; a secondary **Restore** button on the right.

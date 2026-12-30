@@ -17,6 +17,9 @@ Every token and model rule, for every project. The model for each level and its 
 - Keep startup files within budget ([TOKEN_CHECKUP.md](../.claude/TOKEN_CHECKUP.md)).
 - A token rule counts runs. It never moves into code a judgment the user gave to the model.
   Where code looks able to make it, show the user both ways with real-data counts.
+- `code.DIR` coordinates paid use of the Claude API. Before a project starts a new one (a test run, a
+  batch, a new feature), it messages `code.DIR` the purpose and the expected cost. An app's normal
+  use needs no message.
 - Token use beats parallel speed. Do not fan work out across many level-2 or level-3 threads. A
   thread that needs helpers uses them inside itself.
 
@@ -55,7 +58,7 @@ The thread title carries the category id ([THREADS.md](THREADS.md)), never the l
 | 1 | `run` | A scheduled routine run. |
 | 1 | `explain` | How-to and general questions. |
 | 2 | `investigate` | Finding a root cause or why something happened, a problem that came back included. |
-| 2 | `design` | A new or changed directive, a change to how a system or process behaves, or anything the user asks to "design". |
+| 2 | `design` | A new or changed directive, a change to how a system or process behaves, an architecture decision, or anything the user asks to "design". |
 | 2 | `negotiate` | A negotiation or complaint. |
 | 2 | `security` | Security, sign-in, permissions and database access. |
 | 3 | `deep` | The user writes "deep analysis" or asks for a stronger model, or a tool that worked has stopped working ([TOOL_USE.md](TOOL_USE.md)). Nothing else starts on level 3. |

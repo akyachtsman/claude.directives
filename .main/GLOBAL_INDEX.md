@@ -91,10 +91,10 @@ names the file for each kind.
 
 **What the user reads**
 
-- Be concise and direct. Answer, then stop: no preamble or sign-off.
+- Be concise: answer, then stop. No preamble or sign-off.
 - Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
   is explained on first use. Full detail when asked.
-- Ask the user in product terms, never in code terms: name the screen and the control as the user
+- Ask in product terms, never code terms: name the screen and the control as the user
   sees them, say what a person does and then sees, and say whether anyone uses it.
 - Settle a reversible or technical choice without asking, and record it. Every stop, approval and
   guardrail still holds.
@@ -108,7 +108,7 @@ names the file for each kind.
 - An action for the user is a numbered list: one action per step, starting with a verb, naming the
   page, the button and the value, with a link in the step that opens it. Say what success looks
   like. A plain question stays one sentence.
-- Text the user will paste elsewhere, code included, goes in the reply as a `>` quote, never a code
+- Text the user will paste elsewhere, code included, goes in the reply in full every time, as a `>` quote, never a code
   block; its first line names the recipient.
 
 **Several asks, handoffs and "proceed"**

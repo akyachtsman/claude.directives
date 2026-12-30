@@ -52,6 +52,7 @@ sharing while copying.
 
 - Never delete, move or overwrite a file this task did not save, except the backup move and the
   trashing of old backups in section 3.
+- A file made for the user stays in the project. It goes to `___TODO` only when it is needed in Drive.
 - Every archive folder a session creates is named exactly `zArchive`.
 - Before saying a file can go, confirm its project holds its own copy with the same checksum.
 - Read a file's owner before filing or moving it. Another account's file is copied, never moved

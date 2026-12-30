@@ -9,6 +9,7 @@ What must be proven before a merge: `directives/test.md`.
 - Normalize `APP_URL` to end with `/` in `playwright.config.js`.
 - Import `test` from the kit's `tests/lib/fixtures.js`: on a live `github.io` run it loads each
   site file once, so GitHub Pages does not answer 429.
+- Never pass `--reporter=line`: it replaces the config's reporters, so the JSON report is not written.
 - `API status: no call` is expected for a local run that cannot reach the backend. The
   auth-gated scenarios self-skip when no credential is available from EITHER source: the
   env var, or a login form shipping a working one in a visible, editable password field.
@@ -52,6 +53,8 @@ What must be proven before a merge: `directives/test.md`.
   images, fonts) gets at least ONE harness block running the REAL library on the REAL
   content: pin it as a devDependency and route its CDN URL to the node_modules copy. Stub
   blocks stay for flow, error paths and speed.
+- **A stubbed sign-in** registers its catch-all route first and the specific routes last: Playwright
+  asks the last one first.
 - A stub that assumes what the library accepts encodes a claim: prove it on the real dependency.
 
 ## Layered UI: rendered is not reachable

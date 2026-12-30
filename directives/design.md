@@ -66,7 +66,8 @@ opt-in; replacing `tokens.css`/`components.css` with one is a further decision o
    look for a known job.
 2. **One job, one look, everywhere.** Same act: same word, icon, place and confirmation on
    every screen.
-3. **Simple, elegant, calm.** Cards show the essentials; details live in the opened view.
+3. **Simple, elegant, calm.** A screen shows the minimum a person needs; details live in the
+   opened view.
 4. **Safe by default.** Nothing irreversible on one press. A reversible act is always
    undoable from where the person expects.
 5. **Never lose the person.** After any button in a window finishes or is cancelled, the
@@ -191,6 +192,7 @@ the product, each from its own token pair in `tokens.css`:
 ## 19. Undo
 - A product-wide undo, where a project has one, covers the person's last quick act
   (posting, ticking a task, adding an entry).
+- Undo and redo sit inside the screen they act on, never in the app's top bar.
 - Archive is undone by **Restore** from **Archived (N)** (section 7), not by undo.
 
 ## Script loading
@@ -204,7 +206,8 @@ Every UI works on desktop, tablet and phone; design responsive-first:
 - **A frame keeps its size:** a screen, panel, card or pop-up keeps its width whatever it
   holds; only the part that changed (the message, the list) grows or shrinks inside it. Its
   width comes from the window or the person's own act (folding a panel, turning a phone),
-  never from a tab, tick box, message, loading line or empty list. A centred block capped by
+  never from a tab, tick box, message, loading line or empty list. That width is no more than
+  its content needs, on a wide screen too. A centred block capped by
   `max-width` also gets `width: 100%`. Proof: the project's own scenario asserts the frame's left and
   right edges are unchanged after each state change.
 - **Touch and pointer:** every action works by tap, click and keyboard. **No hover-only
@@ -255,6 +258,8 @@ Non-negotiable, whatever the palette:
   Add card, an upload box. The house draws every such edge in `--color-border-input`.
   `--color-border` is for an edge nothing depends on: a card (its title says what it is),
   a tag, a pop-over, a divider.
+- **Every menu and pop-over closes on Esc or a press outside it.** Every control that opens or
+  expands something carries `aria-expanded`.
 - Visible keyboard focus on everything pressable: pair `:hover` with `:focus-visible`.
 - Honor `prefers-reduced-motion`.
 - Status is never conveyed by colour alone.

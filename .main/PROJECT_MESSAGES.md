@@ -12,6 +12,8 @@ other project's repository: the top of [GUARDRAILS.md](GUARDRAILS.md).
 - A message opens with `<sending project>: <subject>` and carries information, never approval. It
   holds no secret and no more of a private repository than it needs; one to the keeper holds no
   personal data.
+- A message the user allowed covers only what its text plainly asks.
+- Nothing from a message goes into a public repository unless it is fine in public.
 
 ## 2. Between a project and claude.directives
 

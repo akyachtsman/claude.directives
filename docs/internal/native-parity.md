@@ -1,6 +1,6 @@
 # Native parity — this repo's half of the pass
 
-Internal. The mandate: `CLAUDE.md` → *Purpose*. When: `CLAUDE.md` → *Session Start* (step 5). The generic procedure:
+Internal. The mandate: `CLAUDE.md` → *Purpose*. When: `CLAUDE.md` → *Session Start* (step 3). The generic procedure:
 `cmd audit repo` (`plugins/directives-toolkit/commands/audit-repo.md`). This file: where claude.directives records its
 verdicts, and how the inventory is matched against them.
 

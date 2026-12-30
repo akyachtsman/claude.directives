@@ -9,14 +9,12 @@ Fetch a doc only when working in its area; never bulk-read at start.
 - `docs/standards/code-review-standard.md` — blocking vs. non-blocking review criteria
 - `docs/guides/usage-guide.md` — agent installation, review boundaries, `.agent-reports/` layout
 - `docs/standards/ci-triage.md` — expected vs. real CI failures, workflow trigger rules
-- `docs/standards/pr-mechanics.md` — mechanics behind `git.md` → *PR Lifecycle* (missing wakes, verdict-gate exits, reaction ladder, review metering)
-- `docs/standards/session-mechanics.md` — mechanics behind `global.md`'s session rules
-- `docs/standards/hosting-mechanics.md` — mechanics behind `global.md` → *Hosting & Deployment*
-- `docs/standards/viewport-classes-history.md` — mechanics behind the viewport-classes gate (`.main/testing/UI_TESTS.md`)
+- Mechanics: `docs/standards/pr-mechanics.md` (`git.md` → *PR Lifecycle*), `docs/standards/session-mechanics.md`
+  (`global.md`), `docs/standards/hosting-mechanics.md` (`global.md` → *Hosting & Deployment*),
+  `docs/standards/viewport-classes-history.md` (the viewport-classes gate, `.main/testing/UI_TESTS.md`)
 
 ### QA/data agents — ship in the directives-toolkit plugin
-From the `directives-toolkit` plugin (`global.md` → *Skill Bootstrap*), namespaced
-`directives-toolkit:*`; source `claude.directives/plugins/directives-toolkit/agents/`.
+Namespaced `directives-toolkit:*`; source `claude.directives/plugins/directives-toolkit/agents/`.
 - `test-verifier` — independent QA verification (runs the suite, merge verdict)
 - `pr-readiness-reviewer` — final merge gate
 - `ui-tester` — Playwright browser testing
@@ -68,10 +66,9 @@ the agents read it; other work goes to an isolated worktree and lands after. Rev
 write findings to `.agent-reports/`.
 
 ## Agent workflow, reports and safety
-- Workflow: `claude/<name>` branch, draft PR on first push (`git.md` → *PR Lifecycle*);
-  a non-trivial feature runs `cmd sdd loop` (`specify` → `plan` → `implement`) first;
-  the project's required commands (`.main/PROJECT.md`) all pass; QA agents per
-  *QA before merge*; ready once CI is green; merge per `git.md` → *Conditional Auto-Merge on Green*.
+- Workflow: a non-trivial feature runs `cmd sdd loop` (`specify` → `plan` → `implement`) first; branch and
+  draft PR; the project's required commands (`.main/PROJECT.md`) all pass; *QA before merge*; ready and
+  merge per `git.md`.
 - Reports go to `.agent-reports/`: `implementation-summary.md`, `test-report.md`,
   `ui-test-report.md`, `playwright-results.json`, `screenshots/` (on failure, and
   before/during/after at 1440×900 for every new interaction, *Layered UI*),
@@ -126,11 +123,9 @@ Save, wrong on reopen, right after refresh):
 - **Report it as a grid** in the PR body: operations down, checkpoints across, PASS/FAIL per
   cell, screenshots of checkpoints 2 and 4 (where stale state shows). A missing cell is
   not a pass; until the grid is full the change is *pending verification*, never done.
-- **Auth-gated or backend-backed screens** are not exempt because a local run cannot reach
-  the backend: run the grid against the deployed app (`qa-live` or a session's own browser
-  on the deployed URL) after the merge deploys it, and post it on the merged PR. Before
-  merge the PR body lists the grid marked *pending live verification* (`git.md` →
-  *Before merging*); not done until the posted grid is full.
+- **Auth-gated or backend-backed screens** are not exempt: run the grid against the deployed app
+  (`qa-live` or a session's own browser on the deployed URL) after the merge deploys it, and post it on
+  the merged PR, as `git.md` → *Before merging* says.
 
 ## Assert the outcome, not the mechanism
 **Name the observable outcome first, then assert against it** ("the legend opens"), never

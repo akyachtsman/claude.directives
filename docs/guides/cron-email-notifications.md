@@ -2,7 +2,7 @@
 
 A scheduled **GitHub Actions** job that runs a Node script and emails a notification (any SMTP provider, DST-safe).
 
-A project gets this kit **when it has a scheduled task** (owner ruling, 2026-10-10); add it with the task
+A project gets this kit **when it has a scheduled task**; add it with the task
 (`docs/standards/cicd-setup.md` Step 9f). The SMTP secrets and variables are
 needed only if the project sends email (NEW-REPO-USER-INSTRUCTIONS Step 1). `notify-task.js`
 **emits a GitHub Actions notice and skips if a required secret/variable is missing**. Replace its body with your
@@ -85,7 +85,7 @@ admins first; re-enabling is one click). A keepalive workflow is **not part of t
 
 ## When the GitHub cron isn't enough
 Scheduled jobs run as GitHub Actions, data-heavy and timing-sensitive ones
-included (`.main/CODE_RULES.md` → *8. Scheduled and automatic work*; owner ruling 2026-10-12: a database
+included (`.main/CODE_RULES.md` → *8. Scheduled and automatic work*; a database
 scheduler such as Supabase `pg_cron` plus an Edge Function is not an
 alternative). GitHub's cron can start minutes late, so write each job to
 tolerate a late or skipped start rather than moving it off Actions.

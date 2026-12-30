@@ -130,7 +130,8 @@ to compare two documents too. Apply the project's checks for a final document wh
 
 ## Commands only the user starts
 
-`cmd refresh repo` and `cmd kickoff` write widely across a code project's repository.
+`cmd refresh repo` and `cmd kickoff` write widely across a code project's repository; their
+frontmatter sets `owner-request-only: true`.
 
 - Run one only on the user's own message in this session or thread: the typed command, `cmd <name>`,
   or plain words that name it. One ask, one run.

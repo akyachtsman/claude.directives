@@ -6,13 +6,12 @@ file only when the work needs it.
 ## Startup
 
 1. Read [GUARDRAILS.md](GUARDRAILS.md), then [REPO_RULES.md](REPO_RULES.md).
-2. Find the session's project under "Project routing". Read its entry file, then the project index
-   it names ([REPO_RULES.md](REPO_RULES.md) section 10).
+2. Read the entry file of the session's project ("Project routing"), then the project index it names
+   ([REPO_RULES.md](REPO_RULES.md) section 10).
 3. A `cmd` command goes through [COMMANDS.md](COMMANDS.md) first.
-4. Read the file "Read before the work" names for the work at hand. A code project, and any
-   session that changes a code project's repository, also reads "Code work". Never load another
-   project's rules.
-5. Confirm the objective, blockers and next action before continuing.
+4. Read the file "Read before the work" names for the work at hand, and "Code work" for any change to
+   a code project. Never load another project's rules.
+5. Confirm the objective, blockers and next action.
 
 ## Project routing
 
@@ -27,9 +26,8 @@ file only when the work needs it.
 | code.DIR | `claude.directives` | `CLAUDE.md` | These rules and the toolkit |
 
 - Every project but chat.EA is a code project, as is every repository `cmd new repo` bootstraps.
-- A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
-  its named exceptions.
-- When the project cannot be identified, use the shared rules and ask only if routing matters.
+- A project's own files hold only its scope, files, product rules and named exceptions.
+- Project unknown: use the shared rules; ask only if routing matters.
 
 ## Read before the work
 
@@ -80,22 +78,22 @@ names the file for each kind.
 - **The user** is the account owner. Every rule and file says "the user", never a first name, "the
   owner", or he, him or his. Dated records, quotes, document contents and file names keep their
   wording.
-- **The Browser Assistant (BA)** is the user's Chromebook and the Claude browser on it. Say Browser
-  Assistant or BA in every message and file, never Penguin or Chromebook; name the Chromebook only
-  in a step the user does by hand on it. Its technical names stay: Remote Control device
-  `penguin (browser-assistant)`, folder `~/browser-assistant`, and the `penguin-` script name.
-- These rules say project, coordinator, thread, project memory, scheduled task, spawned agent, and
-  default, strong and deep-analysis model.
+- **The Browser Assistant (BA)** is the user's Chromebook and the Claude browser on it. Never say
+  Penguin; say Chromebook only in a step the user does by hand on it. Its technical names stay:
+  Remote Control device `penguin (browser-assistant)`, folder `~/browser-assistant`, the `penguin-`
+  script name.
+- Say project, coordinator, thread, project memory, scheduled task, spawned agent, and default,
+  strong and deep-analysis model.
 
 ## Replies
 
 **What the user reads**
 
 - Be concise: answer, then stop. No preamble or sign-off.
-- Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
-  is explained on first use. Full detail when asked.
-- Ask in product terms, never code terms: name the screen and the control as the user
-  sees them, say what a person does and then sees, and say whether anyone uses it.
+- Open with what changes for the user, in plain language. Mechanism underneath, each name explained
+  on first use, full detail when asked.
+- Ask in product terms, never code terms: the screen and control as the user sees them, what a
+  person does and then sees, whether anyone uses it.
 - Settle a reversible or technical choice without asking, and record it. Every stop, approval and
   guardrail still holds.
 - Compare options in a table. Explain how something works with a table, then two sentences at most.
@@ -108,36 +106,34 @@ names the file for each kind.
 - An action for the user is a numbered list: one action per step, starting with a verb, naming the
   page, the button and the value, with a link in the step that opens it. Say what success looks
   like. A plain question stays one sentence.
-- Text the user will paste elsewhere, code included, goes in the reply in full every time, as a `>` quote, never a code
-  block; its first line names the recipient.
+- Text the user will paste elsewhere, code included: in the reply, in full every time, as a `>`
+  quote, never a code block; its first line names the recipient.
 
 **Several asks, handoffs and "proceed"**
 
-- Two or more asks in one message are each tracked and each answered. List the open asks only when
-  one changed.
+- Track and answer every ask in a message. List the open asks only when one changed.
 - A handoff carries only what would be lost when this session ends.
-- "Proceed" means finish the whole task without coming back between steps, through merge and the
-  verified result. Informational work is done when the finding is reported with its evidence.
-  Involve the user only for a decision not yet made. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
+- "Proceed": finish the whole task, through merge and the verified result, without coming back between
+  steps. Informational work ends with the finding and its evidence. Involve the user only for a
+  decision not yet made. It lifts no guardrail and no stop in [GUARDRAILS.md](GUARDRAILS.md). Never
   invent an answer to an open question: do everything that does not depend on it, then ask once.
 
 **Time and status**
 
 - Show every time in Pacific with `PT`.
-- **Time estimate.** Every ask expected to take over 2 minutes opens its first reply with
-  `Estimate: done by H:MM AM/PM PT`, or `Estimate: long` when the time cannot be told, even when it
-  asks a question. When all the work waits for the answer, the next reply does. Done means
-  delivered; for a pull request, merged. When the time will be missed, post
-  `New estimate: done by H:MM AM/PM PT` and the cause as the first line at once. The result reply
-  gives the estimate and the actual finish. Shorter work gets none.
-- **Long operations.** After starting CI, a deploy or another long run, never block or go silent:
-  let the event wake the session, set one check-in beside it, and report the result unasked. Say
-  what is running before ending the turn.
+- **Time estimate,** for every ask expected to take over 2 minutes:
+  - The first reply opens with `Estimate: done by H:MM AM/PM PT`, or `Estimate: long` when the time
+    cannot be told, even when it asks a question. When all the work waits for the answer, the next
+    reply does.
+  - Done means delivered; for a pull request, merged.
+  - Will be missed: at once, first line, `New estimate: done by H:MM AM/PM PT` and the cause.
+  - The result reply gives the estimate and the actual finish.
+- **Long operations** (CI, a deploy): never block or go silent. Say what is running, let the event
+  wake the session, set one check-in beside it, and report the result unasked.
 - **Status word.** End every reply to the user with one word, in capitals, on its last line:
   `QUESTION` (something waits on the user, or a blocker the session cannot clear), `WAITING` (the
   next step is a scheduled wake of this thread), `MERGED` (merged and verified, nothing waits on
   the user), `DONE` (finished, no merge, nothing waits on the user) or `WORKING` (continuing on its
   own now). Use the first that fits, in that order. The word grants no approval.
-- **Waiting on a date.** A thread whose next step is its own scheduled wake more than 10 minutes
-  away ends its reply with `WAITING until <Day Mon D, H:MM AM/PM PT>: <what it will do>` and stays
-  open until that step is done.
+- **Waiting on a date.** Next step is the thread's own scheduled wake more than 10 minutes away: end
+  with `WAITING until <Day Mon D, H:MM AM/PM PT>: <what it will do>` and stay open until it is done.

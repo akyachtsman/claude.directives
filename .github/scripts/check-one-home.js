@@ -3,8 +3,8 @@
 // drifts and the older copy wins. Five checks:
 //   1. A section listed in POINTERS stays a pointer: its body names its home
 //      file and holds at most MAX_POINTER_LINES non-blank lines. A section in
-//      MOVED has no heading left: its name stays in the "Sections that moved"
-//      table, in the row of its home.
+//      MOVED has no heading left: its name stays in the table of
+//      .main/setup/MOVED_SECTIONS.md, in the row of its home.
 //   2. No sentence of MIN_SENTENCE characters or more also appears in a .main/
 //      file or .claude/MODEL_NAMES.md (whitespace, case, emphasis, links and
 //      table pipes ignored).
@@ -45,8 +45,8 @@ const POINTERS = {
   },
 };
 
-// Sections of directives/global.md that left it whole: one row per home in its
-// "Sections that moved" table, so an older reference to the name still lands.
+// Sections of directives/global.md that left it whole: one row per home in
+// .main/setup/MOVED_SECTIONS.md, so an older reference to the name still lands.
 const MOVED = {
   '.main/GLOBAL_INDEX.md': ['Plain Language First', 'Say It in Verbs', 'Pasteable Messages Go in Chat, Quoted',
     'Progress Visibility', 'Status Line on Every Stop', 'User Actions Come as Numbered Steps',
@@ -116,13 +116,15 @@ for (const [file, sections] of Object.entries(POINTERS)) {
 {
   const file = 'directives/global.md';
   const text = stripFences(readFileSync(file, 'utf8'));
-  const rows = (sectionBody(text, 'Sections that moved') || []).filter((l) => l.startsWith('|'))
+  const table = '.main/setup/MOVED_SECTIONS.md';
+  if (!text.includes(table)) fail(`${file}: does not point to ${table}`);
+  const rows = (existsSync(table) ? readFileSync(table, 'utf8') : '').split('\n').filter((l) => l.startsWith('|'))
     .map((l) => l.split('|').map((c) => c.trim()));
   for (const [home, names] of Object.entries(MOVED)) {
-    if (!existsSync(home)) { fail(`${file} "Sections that moved": home ${home} does not exist`); continue; }
+    if (!existsSync(home)) { fail(`${table}: home ${home} does not exist`); continue; }
     const row = rows.find((c) => c[1].includes(`\`${home}\``));
     for (const name of names) {
-      if (!row || !row[2].includes(name)) fail(`${file} "Sections that moved": no row sends "${name}" to ${home}`);
+      if (!row || !row[2].includes(name)) fail(`${table}: no row sends "${name}" to ${home}`);
       if (sectionBody(text, name) !== null) fail(`${file}: "${name}" is a section again; its rule lives in ${home}`);
     }
   }

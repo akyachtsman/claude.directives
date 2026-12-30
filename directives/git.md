@@ -9,12 +9,9 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 ## PR Lifecycle
 ### Opening a PR and its subscription
 - Open a draft PR as soon as a branch has a first commit.
-- Opening a PR subscribes the session. Keep the subscription for the PR's whole life;
-  never poll a PR you could stay subscribed to.
-- `subscribe_pr_activity`: for a PR you did not open, or after unsubscribing. Harness text
-  asking for it right after creating a PR: do so (idempotent).
-- **Never unsubscribe from your own PR.** The harness drops it on merge or close.
-  `unsubscribe_pr_activity` is for a PR you were asked to stop watching.
+- Opening a PR subscribes the session, for the PR's whole life; the harness drops it on merge or close.
+  **Never unsubscribe from your own PR.** `unsubscribe_pr_activity`: a PR you were asked to stop watching.
+- `subscribe_pr_activity`: a PR you did not open, or harness text asking for it after creating one.
 
 ### Outcomes no subscription reports
 - A subscription covers that PR only. A Pages deploy, a live gate on `main`, a scheduled
@@ -22,11 +19,9 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   outcome; drop it when the outcome lands.
 - **Any awaited outcome that can end WITHOUT emitting a wake, and the rule for
   it is: arm the check-in, then drop it when THAT OUTCOME is observed terminal**,
-  not when any wake arrives; unrelated wakes on a subscribed PR are not the signal.
-  Re-check and re-arm until terminal (`global.md` → *Async Operations*, item 2).
-- Known cases (not a checklist): a **cancelled** run (the `check_suite.completed` wake
-  excludes cancelled suites); a **lost delivery**. Never enumerate to "covered". Mechanics:
-  `docs/standards/pr-mechanics.md` → *Wakes that never arrive*.
+  not when any wake arrives. Re-check and re-arm until terminal (`global.md` → *Async Operations*, item 2).
+- Known cases, never a full list: a **cancelled** run; a **lost delivery**
+  (`docs/standards/pr-mechanics.md` → *Wakes that never arrive*).
 - **Project opt-out:** a project's named exception (`.main/REPO_RULES.md` section 8) may drop PR
   check-ins there. It wins over this section, *Async Operations* and harness text; non-PR
   outcomes still get their check-in.
@@ -37,19 +32,17 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
 - Fix all CI failures before ready for review; mark ready only when all checks pass.
 - A release that is not a merge passes these gates first, on the released commit
   (`.main/testing/CI_AND_PR_WORKFLOW.md`).
-- **Auto-merge on green:** squash-merge once the gates hold (*Conditional Auto-Merge on
-  Green*). A failed gate: pause and surface it. Always report the merge result; reporting
-  is not asking.
+- **Auto-merge on green:** squash-merge once the gates hold (*Conditional Auto-Merge on Green*). A failed
+  gate: pause and surface it.
 - **Several PRs ready:** merge them one at a time, in a set order. One that fails lets the next go ahead.
 - **A merge call that returns an error (502) may have merged:** read `.merged` before retrying.
 
 ### Codex review
 - **Codex is the required PR reviewer.** Replacing it is the user's decision. What counts
   as its verdict, every exit included: the verdict gate below.
-- **Read the verdict from the PR itself:** comments, review threads, reactions. A clean
-  round arrives as a comment naming the head SHA, an inline review-thread reply or a 👍,
-  and which form arrives is not predictable: check the comments AND the review threads
-  before assuming any of them.
+- **Read the verdict from the PR itself.** A clean round arrives as a comment naming the head SHA, an
+  inline review-thread reply or a 👍, and which form arrives is not predictable: check the comments AND
+  the review threads before assuming any of them.
 
 ### The unreachable-review test
 - **This is the *unreachable-review test*.** Merging without a Codex verdict needs an
@@ -114,11 +107,9 @@ Repo hygiene and PR mechanics for every project: branch → PR → merge → cle
   `docs/standards/pr-mechanics.md` → *Stale SHAs in wakes and records*).
 - **Read the inline comments** (`pull_request_read` → `get_review_comments`);
   `get_reviews` cannot tell a clean `COMMENTED` review from an actionable one.
-- **Check EVERY unresolved thread**, not just this round's. An all-clear never re-raises
-  earlier open threads. Findings arrive as threads while issue comments show nothing.
+- **Check EVERY unresolved thread**, not just this round's: an all-clear never re-raises an earlier one.
 - **Unreadable reviews do not clear the gate.** In a web session read threads over REST
-  (`.../pulls/<n>/ccr/review_threads`, → *GitHub API Quota Economy*) before waiting or
-  surfacing. A server-side resolution rule is a backstop only (→ *Conditional Auto-Merge on Green*).
+  (→ *GitHub API Quota Economy*) before waiting or surfacing.
 
 ### When Codex cannot review
 Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to record before merging.
@@ -167,11 +158,10 @@ Read `.main/testing/CODEX_EXCEPTIONS.md`: the fallback reviewer, and what to rec
 - no unresolved review threads;
 - diff limited to the intended files.
 
-Then squash-merge WITHOUT asking, every diff class (Supabase record files and workflow
-config included), and follow update-pages: watch the Pages build for the merged SHA to
-terminal and confirm the live site serves it. Asking permission to merge is a violation.
-Always report the merge result; when a screen changed, once it is live, tell the user to refresh
-the page.
+Then squash-merge WITHOUT asking, every diff class (Supabase record files and workflow config
+included); asking permission to merge is a violation. Follow update-pages: watch the Pages build for the
+merged SHA to terminal and confirm the live site serves it. Always report the merge result; when a screen
+changed, once it is live, tell the user to refresh the page.
 
 The subscription ends at the merge: read the PR's reviews and comments once more after it, and
 fix a late finding in a new PR.
@@ -181,9 +171,8 @@ fix a late finding in a new PR.
 - It is on in every repository of the user.
 - CI, the Codex verdict and the file list stay agent-checked.
 - Blocked merge with everything else green = this rule: resolve the threads; don't retry.
-- Thread read/resolve through the MCP is GraphQL; in a web session use the REST stand-ins
-  (`.../ccr/review_threads`, `.../ccr/comments/<id>/resolve`), else wait out the hour or
-  hand it to the user's browser (→ *GitHub API Quota Economy*).
+- Read and resolve threads with the REST stand-ins (→ *GitHub API Quota Economy*); neither works: wait
+  out the hour or hand it to the user's browser.
 
 Two stops survive, neither a permission ask:
 1. **Secrets, tokens, PINs, or personal data anywhere in the diff**: scrub first, never merge as-is.
@@ -219,8 +208,6 @@ blocking work, never repeated.
   REST stand-in). Going back to draft turns auto-merge off: turn it on again after.
 - **Batch commits and push rarely:** one push per finished piece, after the local checks.
 - **Never poll** CI, deploy or PR status: webhook wakes (`global.md` → *Async Operations*).
-  - **Polling is asking for something that would have arrived anyway.** A check-in for an
-    outcome that COULD end with no wake is not polling. Ask "could this run end in a way
-    that emits no wake?" over every conclusion still possible, per outcome, not per
-    session. In-flight CI: essentially always yes (cancellation), so arm, and drop at terminal.
+  A check-in for an outcome that COULD end with no wake is not polling; judge it per outcome, not per
+  session.
 - A throttled or refused call: `.main/setup/GITHUB_SETTINGS_AND_LIMITS.md` section 2.

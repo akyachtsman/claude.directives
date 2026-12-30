@@ -49,7 +49,7 @@ lockfiles, build output) and check for:
   marketplace.
 
   Compare what survives with what the repo maintains. In claude.directives: `EXPORTS.json` → `externals` +
-  `considered`, under the matching rules in its `CLAUDE.md` → *Session Start*, step 5. Downstream: the
+  `considered`, under the matching rules in its `CLAUDE.md` → *Session Start*, step 3. Downstream: the
   project's OWN commands, skills, agents and hooks (`.claude/`, and scripts doing the same job); each one a
   native covers is a finding naming the native, unless the project's `CLAUDE.md` records why it was declined.
 - **Errors** — syntax errors, broken references, dead imports, invalid config, malformed data. Review the

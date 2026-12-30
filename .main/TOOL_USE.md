@@ -24,7 +24,8 @@ Reach a site or an account by these routes, in order, before asking the user for
 ## 2. A blocked host
 
 - A host the network refuses is a policy decision. Report it; never route around it.
-- Open the next reply with one bold line naming each blocked host and asking the user to add it:
+- Open the next reply with one bold line naming each blocked host and asking the user to add it
+  (second line when a time estimate opens the reply):
   **Project settings > Cloud environment > the gear beside the selected environment > Network
   access > Allowed domains**, as a star plus the bare domain and the bare domain.
 - Go on with the parts that do not need the host. Say which part of the answer depends on it and

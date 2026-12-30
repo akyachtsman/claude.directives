@@ -25,6 +25,13 @@ connector's limits. A project that names no folder saves only where the user poi
 Version history or an older backup does not count. A step that fails: stop before editing and
 report. Never widen sharing while copying.
 
+**A Google Sheet under the daily copy** ([GUARDRAILS.md](GUARDRAILS.md) section 4, line 2):
+
+- The live Sheet keeps its place and its file id. The copy goes into `Archive`, named as in step 3,
+  and is checked before the change.
+- One copy a day serves every thread, run and script. Look for that day's copy first.
+- No copy that day and none can be made: change no row, and report it.
+
 ## 4. Saving a file
 
 - Never delete, move or overwrite a file this task did not save, except the backup move of

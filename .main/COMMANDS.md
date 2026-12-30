@@ -31,12 +31,12 @@ Show the tables that apply to the project: the second only in a code project. Re
 | `cmd new repo` | Sets up an empty repository as a project. |
 | `cmd diagnose` | Asks questions until the problem is clear, then writes the options down. |
 | `cmd design intake` | Sets up or changes a project's look. |
-| `cmd sdd loop <feature>` | Plans, builds and tests a feature step by step. |
+| `cmd sdd loop <step> <feature>` | Runs one step of building a feature: `specify`, `plan` or `implement`. `status` shows where it stands. |
 | `cmd commit chk` | Runs the tests and checks before a push. |
 | `cmd env chk` | Checks that the session, the repository and the live site are ready for work. |
 | `cmd audit repo` | Looks for mistakes, repeats and outdated parts. Changes nothing. |
 | `cmd refresh repo` | Updates the project's shared files and settings by a pull request. Only you, or the weekly rules check, can start it. |
-| `cmd do repo <repo>` | Reads, compares or audits another public repository. Changes nothing. |
+| `cmd do repo <repo> <action>` | Looks at another public repository: `inspect`, `compare` or `audit`. Changes nothing. |
 | `cmd learn` | Saves a lesson for later sessions. |
 | `cmd handoff session` | Writes what a new session needs to know. |
 

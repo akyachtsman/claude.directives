@@ -17,9 +17,11 @@ entry file. Update it or point to it; never write it a second time.
 - More than one project: propose it, obtain the user's placement decision, then put it in the
   shared file that owns the work.
 - Never only in memory or in project instructions.
+- Never in a project when a shared file already says it.
 
 **Word it.** Write the action alone, short, in clear and unmistakable terms, in its one home. Add
-no example, history, reason, quote or date; those go in the commit. A rule that grows a startup
+no example, history, reason, quote or date; those go in the commit. `check-rule-examples.js` refuses
+an example in a shared rule file. A rule that grows a startup
 file shortens another line of it in the same pull request. Rulings a project recorded before this
 rule stay as written.
 
@@ -34,9 +36,11 @@ rule stay as written.
 - **The index routes.** [GLOBAL_INDEX.md](GLOBAL_INDEX.md) names the file to read for each kind of
   work. Read a file only when doing that work.
 - **A replaced file leaves** the repository in the same pull request as the file that replaces it.
-- **The repeats.** [GUARDRAILS.md](GUARDRAILS.md) repeats the email and Drive guardrails word for
-  word; their home is their own file, and a change there is copied in the same pull request. A
-  coordinator's memory is a word-for-word copy of its outline file. No other rule is kept twice.
+- **The repeats.** There are none: no rule is kept twice, a guardrail included.
+- **The weekly check.** Once a week `code.DIR` compares every project's rules, and the rules saved in
+  its notes, with the shared files, and confirms that every project's instructions still send each
+  chat and thread to [GLOBAL_INDEX.md](GLOBAL_INDEX.md). It proposes what moves, and what comes out, to
+  the user.
 
 ## 3. Fixing a conflict and improving the design
 

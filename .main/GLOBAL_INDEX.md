@@ -43,8 +43,8 @@ A file can name another: read that one only when its own condition is met.
 | Models, thread levels, token use and helpers | [TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md), [MODEL_NAMES.md](../.claude/MODEL_NAMES.md) |
 | Tools, connectors, reaching a site or an account | [TOOL_USE.md](TOOL_USE.md) |
 | A scheduled task | [SCHEDULED_TASKS.md](SCHEDULED_TASKS.md) |
-| Writing an email draft, and every other message to a person | [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) |
-| Reading or searching email | [EMAIL_READING.md](EMAIL_READING.md) |
+| An email draft, any message to a person | [EMAIL_DRAFTING.md](EMAIL_DRAFTING.md) |
+| Reading, sorting or deleting email | [EMAIL_READING.md](EMAIL_READING.md) |
 | Drive files and file names | [DRIVE_RULES.md](DRIVE_RULES.md) |
 | A phone push to the user | [USER_NOTIFICATIONS.md](USER_NOTIFICATIONS.md) |
 | The Browser Assistant | [BROWSER_ASSISTANT.md](BROWSER_ASSISTANT.md) |
@@ -91,16 +91,15 @@ names the file for each kind.
 
 **What the user reads**
 
-- Be concise and direct. Answer, then stop: no preamble, no sign-off, no account of
-  following the rules.
+- Be concise and direct. Answer, then stop: no preamble or sign-off.
 - Open with what changes for the user, in plain language. Mechanism goes underneath, and each name
   is explained on first use. Full detail when asked.
 - Ask the user in product terms, never in code terms: name the screen and the control as the user
   sees them, say what a person does and then sees, and say whether anyone uses it.
 - Settle a reversible or technical choice without asking, and record it. Every stop, approval and
   guardrail still holds.
-- Compare options in a table. Explain how something works with a simple table, then at most two
-  sentences.
+- Compare options in a table. Explain how something works with a table, then two sentences at most.
+- Attach a file in the chat; never only name its folder.
 - Tell the user before the work ships when an agreed scope shrinks.
 - A change to the look is one decisive change; a mock only when the user asks.
 

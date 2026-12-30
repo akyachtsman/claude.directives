@@ -7,6 +7,8 @@ What must be proven before a merge: `directives/test.md`.
 ## Playwright
 - `page.goto('./')`, never `page.goto('/')`.
 - Normalize `APP_URL` to end with `/` in `playwright.config.js`.
+- Import `test` from the kit's `tests/lib/fixtures.js`: on a live `github.io` run it loads each
+  site file once, so GitHub Pages does not answer 429.
 - `API status: no call` is expected for a local run that cannot reach the backend. The
   auth-gated scenarios self-skip when no credential is available from EITHER source: the
   env var, or a login form shipping a working one in a visible, editable password field.

@@ -49,11 +49,6 @@ check whether it applies to THIS repo too**, in the same PR. Two patterns:
 `global.md` → *GitHub Workflow* (a fresh branch per change) and `git.md` → *PR Lifecycle* apply here unchanged.
 The merge gate is `git.md` → *Conditional Auto-Merge on Green*; the file-list check is `git.md` → *Before merging*.
 
-Repo-specific delta:
-- `main` here enforces **Require conversation resolution before merging**
-  server-side (owner, 2026-08-26), so a blocked merge with every other gate green is that rule: resolve the
-  threads, do not retry the merge. The other gates are still the session's to check.
-
 ## Session Start
 1. Read `.main/GLOBAL_INDEX.md`, `.main/GUARDRAILS.md`, `.main/REPO_RULES.md` and
    `directives/global.md`; every other directive and `.main/` file only when the work needs it
@@ -75,8 +70,8 @@ Repo-specific delta:
    already queued.
 
 ## Level-2 list (owner ruling, 2026-11-16)
-`.main/TOKEN_OPTIMIZATION.md` applies here unchanged. Besides `investigate`, `design` and
-`negotiate`, these start on level 2:
+`.main/TOKEN_OPTIMIZATION.md` applies here unchanged. Besides the shared level-2
+categories, these start on level 2:
 - `ci`: CI and workflow redesign
 - `rules-rewrite`: a rule rewrite across repositories
 

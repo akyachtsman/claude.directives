@@ -64,6 +64,75 @@ const test = base.extend({
 });
 // <<< render-witness
 
+// ─────────────────────────────────────────────────────────────────────────────
+// SITE MEMORY — GitHub Pages answers "429 Rate limit exceeded" to a fast live run
+// ─────────────────────────────────────────────────────────────────────────────
+// Every test starts with an empty browser and loads every file of the app again,
+// so a many-file app passes the limit within a minute and each later test fails
+// on a site that is fine. Against a *.github.io site a Chromium worker therefore
+// asks once for each file and answers from memory after that; each file still
+// comes from the live site. WebKit is too slow to reach the limit and asks every
+// time. A local server, and any host that could answer with data, is never
+// remembered. A page.route() or context.route() in a test still wins.
+const REMEMBERED_HOST = /\.github\.io$/;
+const siteFiles = new Map();   // address -> { status, headers, body }, one worker
+let testIsOffline = false;     // test.use({ offline }) of the running test
+
+async function answerFromMemory(route, state) {
+  const request = route.request();
+  if (request.method() !== 'GET') return route.fallback();
+  // Memory must not hide what a person offline would miss.
+  if (state.offline) return route.abort('internetdisconnected');
+  const url = request.url().split('#')[0];
+  try {
+    if (!siteFiles.has(url)) {
+      const res = await route.fetch({ timeout: 30_000, maxRetries: 2, maxRedirects: 0 });
+      // The browser follows a redirect itself, so the page's address changes.
+      if (res.status() >= 300 && res.status() < 400) return await route.continue();
+      // The body is already unpacked, so the headers describing the packed one go.
+      const { 'content-encoding': _e, 'content-length': _l, ...headers } = res.headers();
+      const file = { status: res.status(), headers, body: await res.body() };
+      if (!res.ok()) return await route.fulfill(file);   // told as it is, never kept
+      siteFiles.set(url, file);
+    }
+    await route.fulfill(siteFiles.get(url));
+  } catch (error) {
+    if (!state.closing) console.log(`[site memory] ${url} did not load: ${error.message.split('\n')[0]}`);
+    await route.abort().catch(() => {});   // the page sees a file that did not load
+  }
+}
+
+const siteTest = test.extend({
+  offlineNoted: [async ({ offline }, use) => {
+    testIsOffline = Boolean(offline);
+    await use();
+    testIsOffline = false;
+  }, { auto: true }],
+  // Wraps newContext, so a context a test opens itself is covered too.
+  browser: [async ({ browser, browserName }, use, { project }) => {
+    let site = null;
+    try { site = new URL(project.use.baseURL); } catch { /* no address: nothing to remember */ }
+    if (browserName !== 'chromium' || !site || !REMEMBERED_HOST.test(site.hostname)) return use(browser);
+    const open = browser.newContext;
+    browser.newContext = async (options = {}) => {
+      const context = await open.call(browser, options);
+      const state = { offline: Boolean('offline' in options ? options.offline : testIsOffline), closing: false };
+      const setOffline = context.setOffline;
+      context.setOffline = (on) => { state.offline = on; return setOffline.call(context, on); };
+      await context.route((url) => url.href.startsWith(site.href), (route) => answerFromMemory(route, state));
+      const close = context.close;
+      context.close = async (...args) => {   // a file still on its way must not fail the next test
+        state.closing = true;
+        await context.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {});
+        return close.apply(context, args);
+      };
+      return context;
+    };
+    await use(browser);
+    browser.newContext = open;
+  }, { scope: 'worker' }],
+});
+
 // Every structured finding this suite records goes through here, so each one is
 // pretty-printed JSON under the same content type.
 function attachJson(name, data) {
@@ -499,7 +568,7 @@ function backControlAll(page) {
 
 // The names the spec and the other lib file import; nothing else is exported.
 export {
-  test,
+  siteTest as test,
   attachJson,
   IDLE_MS,
   LOAD_SETTLE_MS,

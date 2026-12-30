@@ -14,8 +14,8 @@ vendoring, rewriting or proxying instead.
 - Browser-side network failures: `global.md` → *Network Access Playbook*.
 
 ### Recording what your project cannot run here
-**Record the limit in the PROJECT's `CLAUDE.md`** (`.main/TESTING.md` after the split): the
-date, the causes, and what would make it wrong.
+What every sandbox shares is in `.main/CLOUD_FACTS.md` section 2. **Record only the project's own
+difference**, in its `.main/TESTING.md`: the date, the causes, and what would make it wrong.
 - **Grade on whether a thing WORKS, not a stand-in:** a binary present, an install exiting
   0 or a green aggregate run (skips count green) is not a launch or an executed scenario
   (`code-review-standard.md` → *Fail-Open Guards*).

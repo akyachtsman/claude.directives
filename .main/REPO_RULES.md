@@ -82,6 +82,11 @@ Read [RULE_WRITING.md](RULE_WRITING.md) before proposing, writing, changing, mov
 - The shared rule files have one keeper, the project `code.DIR`, whose repository this is.
 - Work, a finding or a request for another project, the keeper included, goes to that project as a
   direct message. Read [PROJECT_MESSAGES.md](PROJECT_MESSAGES.md) before sending or answering one.
+- **A shared rule was missed, broken or unclear,** or the user corrects the session on something the
+  shared rules already say: message `code.DIR` what happened and why the rule did not reach the
+  session; it sharpens the shared line. Write no rule of the project's own for it, in a repository, in
+  instructions or in memory.
+- One AI provider at a time writes to a repository. Reviewing is not writing.
 - Never commit directly to `main`, even when the user asks for it. What to do then, and who
   reviews: [CI_AND_PR_WORKFLOW.md](testing/CI_AND_PR_WORKFLOW.md).
 

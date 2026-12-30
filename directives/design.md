@@ -39,7 +39,7 @@ establishing or moving a look, or changing a token.
   message, toast, segmented control, section header, search box and toolbar (`.search`,
   `.toolbar`, `.toolbar-add`), page box (`.page`).
 - A screen never adds its own button, card, pill or dialog class; a size or layout need is
-  a modifier on the shared one, in the project's own stylesheet (e.g. `styles/project.css`)
+  a modifier on the shared one, in the project's own stylesheet
   loaded after it; page code in its own script.
 - **Never edit `styles/components.css` or `styles/components.js`:** house files, kept
   current by `cmd refresh repo`.
@@ -72,6 +72,7 @@ opt-in; replacing `tokens.css`/`components.css` with one is a further decision o
 5. **Never lose the person.** After any button in a window finishes or is cancelled, the
    person is back in that window. Back returns to where they were, scroll position included.
 6. **Never hide information the user relied on**; **never truncate a label**: wrap it.
+   Whatever expands shows a clear control that collapses it again.
 7. **Say what happened, in plain words** (section 18).
 
 ## 2. Words: one verb per act
@@ -138,7 +139,7 @@ The filled red **`.btn-delete`** is only the final button of a Delete permanentl
 Permanently archive confirmation.
 - Placement: end of the row the act applies to; right-aligned in toolbars, dialog footers
   and forms.
-- Size: at least 44×44 px (→ *Cross-platform & responsive*). Full-width only on a
+- Size: → *Cross-platform & responsive*. Full-width only on a
   phone-width sign-in form.
 - **While working:** natively `disabled`, showing its busy label until the answer
   arrives; on error, enabled again with its label.
@@ -184,6 +185,7 @@ the product, each from its own token pair in `tokens.css`:
 - **Warnings before an act:** in the confirmation dialog (section 9), never after it.
 - **Announcements and banners** (new version, maintenance, lockdown): full-width bars at
   the top of the content, in the flow, never floating over controls.
+- The product sends no automatic message to a person that nobody asked for.
 - One shared helper writes a message next to what it is about; a screen never writes its own.
 
 ## 19. Undo
@@ -207,17 +209,23 @@ Every UI works on desktop, tablet and phone; design responsive-first:
   right edges are unchanged after each state change.
 - **Touch and pointer:** every action works by tap, click and keyboard. **No hover-only
   states or controls**; pair every `:hover` with a tap or focus equivalent.
-- Targets: tap/click min **44×44px**; checkboxes min **24×24px**; min **8px** between
-  adjacent targets. A link inside a sentence is exempt; a standalone action link is
-  `.link-action`.
-- Inputs: min **48px** high; input font **never below 16px** (prevents iOS zoom on focus).
+- **By touch:** targets min **44×44px**, fields min **48px** high, field text **never below
+  16px** (prevents iOS zoom on focus).
+- **With a mouse** (`(hover: hover) and (pointer: fine)`), compact: buttons and fields
+  **30px** high, field text **14px**, a list row on one line where the width allows.
+- Both: checkboxes min **24×24px**; min **8px** between adjacent targets. A link inside a
+  sentence is exempt; a standalone action link is `.link-action`.
+- These sizes are tokens in `tokens.css`; a screen never sets its own. An existing screen
+  is tightened when it is next changed.
 
 ### iPhone and iPad
 Every design works on iPhone and iPad (WebKit, whatever the browser):
 - **Lists that pop up scroll by finger and fit the screen.** Every pop-over, ⋮ menu,
   type-ahead list and dialog fits the visible screen; a longer list scrolls inside itself.
-  House: pop-overs `position: fixed`, placed by the shared fit; lists and dialog body
+  House: pop-overs `position: fixed`, placed by the shared fit; they and the dialog body
   `overscroll-behavior: contain`.
+- **A scrolling box in the page's own flow never uses `overscroll-behavior: contain`**, only
+  `overscroll-behavior-x`: containing both directions stops the mouse wheel over the box.
 - **Picking from a fixed list is a native `<select>`**: on a phone it opens the phone's
   own picker, which always fits and scrolls. Choices filtered by typing use the house
   type-ahead list (`.list-pop`, section 16), never a list a screen builds itself.

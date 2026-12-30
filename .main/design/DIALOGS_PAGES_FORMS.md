@@ -73,6 +73,8 @@ words, icons, buttons, colours, messages, phones, accessibility).
 - **Locked fields** (the person may not change them): greyed, not focusable, a padlock
   after the label, and one sentence on the form saying who can change them.
 - **Read-only values** never editable are plain text, not greyed inputs; never both on one form.
+- **Leaving with unsaved typing** (Back, refresh, closing the tab, a link in the app): ask
+  "Leave without saving?" first.
 - **Saving:**
   - A **form or dialog**: explicit **Save** (primary) and **Cancel**; nothing stored until Save.
   - A **spreadsheet-style grid**: saves each cell as you type or leave it, like Google

@@ -9,6 +9,7 @@ Every project follows this file. Sections 1 and 2 are for code; section 3 is for
 - A new thing of a kind that already exists uses that kind's code path, wording, icon, place and
   confirmation.
 - A rule the code enforces has one definition. Change it there, never beside it.
+- Each label, and the format of dates and numbers, comes from one place in the code.
 - A count or a list is derived from its source. Never type it beside what it counts.
 - A second way to do what the product already does is not built.
 
@@ -30,11 +31,4 @@ Every project follows this file. Sections 1 and 2 are for code; section 3 is for
 ## 4. Named exceptions
 
 A copy is kept only where the project's entry file names it and why
-([REPO_RULES.md](REPO_RULES.md) section 8). Today:
-
-| Project | Copy kept |
-| --- | --- |
-| chat.EA | The guardrails repeated at the top of the files they govern |
-| chat.EA | The coordinator's memory, a word-for-word copy of its outline file |
-| Trading | Self-contained edge functions |
-| RSO | A private `esc()` in each shared module |
+([REPO_RULES.md](REPO_RULES.md) section 8). A copy of a shared rule is never such an exception.

@@ -7,6 +7,7 @@ source, flipping a repository's visibility, or when a deploy misbehaves.
 
 **No build by default; a CI build is a per-project opt-in.**
 - No build: what is committed is served.
+- Every address in the app is relative: a leading `/` leaves the project's folder on GitHub Pages.
 - A session never commits built output, except a generated file CI regenerates and
   checks with `--check` every run.
 - **Opt-in** for a concrete need: build in CI, deploy via Actions-source Pages (a build forces

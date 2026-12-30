@@ -34,6 +34,8 @@ Self-scheduling resumes work after CI; never schedule a wake for liveness alone
   (`mcp__Supabase__deploy_edge_function` above all) and
   `add_repo`, `create_session`, `archive_session`, `unarchive_session`,
   `interrupt_session`.
+- A session never edits its own live permission settings. The project's `.claude/settings.json`
+  changes only through a reviewed pull request.
 - Settings load at session start: a widened allowlist reaches the next session.
   No `.claude/settings.json` at all pre-approves nothing; check that first.
 - Accepted trade-offs: https://github.com/akyachtsman/claude.directives/blob/main/docs/internal/accepted-residuals.md.

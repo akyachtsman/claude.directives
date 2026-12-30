@@ -70,9 +70,8 @@ configuration. Never relax the data directive's security rules to make something
   `SECURITY DEFINER` functions), whether a named permission locks it, and whether each "tighten later" note
   is on the accepted-risks list.
 - Run `.main/SUPABASE_AUDIT.md` → *Supabase Defaults*: all three default-grants queries (existing tables,
-  `postgres`'s default privileges, objects `supabase_admin` owns) return no rows; pg_net's queue (if
-  installed) and `supabase_admin`'s own default privileges are on the accepted-risks list; pg_net's three
-  rules still hold; leaked-password protection is on (or, on the Free plan only, recorded).
+  `postgres`'s default privileges, objects `supabase_admin` owns) return no rows; pg_net's three
+  rules still hold (if installed); leaked-password protection is on (or, on the Free plan only, recorded).
 
 ### Run the project's scheduled data script manually
 - Its path is in `CLAUDE.md`. Run it with `Bash`, `DB_URL` and `DB_SERVICE_KEY` from the environment; never
@@ -117,7 +116,7 @@ configuration. Never relax the data directive's security rules to make something
 ## RLS Audit
 - Per table: RLS enabled? policies present? <table → enabled / policies / advisor findings>
 - Secret columns: <table.column → roles that can read it / lock (column grant + definer fn) / accepted-risk entry or FINDING>
-- Supabase defaults: <default grants: rows or none / pg_net: accepted-risk entry, N/A or FINDING / leaked-password protection: on, recorded, N/A or FINDING>
+- Supabase defaults: <default grants: rows or none / pg_net's three rules: hold, N/A or FINDING / leaked-password protection: on, recorded, N/A or FINDING>
 
 ## Configuration
 - DB_SERVICE_KEY (secret): Present / Missing — placement correct? Yes / No

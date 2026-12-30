@@ -55,6 +55,23 @@ const page = await open({ width: 1280, height: 800 });
   check(!missing.length, 'the icon set covers every act in design.md §3', missing.join(', '));
 }
 
+/* ------------------------------------------- wheel over a table box */
+{
+  // overscroll-behavior: contain on a box in the page's flow stops the mouse
+  // wheel moving the page, even when the box itself has nothing to scroll.
+  const at = await page.evaluate(() => {
+    document.body.style.minHeight = '4000px';
+    document.querySelector('.table-wrap').scrollIntoView({ block: 'center' });
+    const r = document.querySelector('.table-wrap').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, from: scrollY };
+  });
+  await page.mouse.move(at.x, at.y);
+  await page.mouse.wheel(0, 300);
+  const moved = await page.waitForFunction((from) => scrollY > from, at.from, { timeout: 2000 }).then(() => true, () => false);
+  check(moved, 'the mouse wheel over a table that fits still moves the page');
+  await page.evaluate(() => { document.body.style.minHeight = ''; scrollTo(0, 0); });
+}
+
 /* ------------------------------------------------- aria-disabled guard */
 {
   await clearLog(page);
@@ -680,6 +697,8 @@ async function archivedChecks(p, tag) {
   });
   check(roles.role === 'combobox' && roles.auto === 'list' && roles.controls === 'post-list' && roles.expanded === 'false' && roles.list === 'listbox' && roles.hidden,
     'type-ahead: the field is a combobox controlling a closed listbox', JSON.stringify(roles));
+  // With room under the field: without it the list rightly opens above.
+  await page.evaluate(() => document.getElementById('post-field').scrollIntoView({ block: 'start' }));
   await page.click('#post-field');
   await page.keyboard.type('Hi /');
   let s = await state();

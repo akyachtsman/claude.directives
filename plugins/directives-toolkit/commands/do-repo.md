@@ -3,7 +3,7 @@ description: "Inspect, compare, or audit any public GitHub repo over raw URLs an
 argument-hint: "<owner/repo> [inspect|compare <target>|audit]"
 phase: cross-cutting
 ---
-Generic cross-repo operator: `/do-repo <repo> <command>`, where `<repo>` is `owner/name` (or a bare name under
+Generic cross-repo operator: `cmd do repo <repo> <command>`, where `<repo>` is `owner/name` (or a bare name under
 `akyachtsman`) and `<command>` is one of the verbs below. **Read-only**: never write to, branch, or open PRs
 against the target repo, and never touch this session's working tree or `.git`.
 
@@ -14,7 +14,7 @@ directory, deleted after.
 Set `repo=` (and `path=` where named) at the top of each block; shell state does not carry between blocks.
 
 The verb list is **closed**: unknown verb → refuse and list the supported verbs. Current-repo lifecycle is
-`/new-repo`, `/refresh-repo`, `/audit-repo`.
+`cmd new repo`, `cmd refresh repo`, `cmd audit repo`.
 
 ## Commands
 
@@ -56,7 +56,7 @@ Diff the repo (or a path within it) against `<target>`: another `owner/name`, a 
 3. Summarize: only on the left, only on the right, what differs.
 
 ### audit
-Run `/audit-repo`'s checklist against the FETCHED tree: read-only, findings-only, same severity grouping. For
+Run `cmd audit repo`'s checklist against the FETCHED tree: read-only, findings-only, same severity grouping. For
 many files, clone without `--filter=blob:none` (still `--depth 1 --no-checkout`, into a scratch directory) and
 read each with `git -C "$objs" show HEAD:<path>`. With `audit <repo> expects:<a,b,c>`, also verify each listed
 path/section exists and report which are missing.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# refresh-drift.sh — /refresh-repo Phase 1.5: compare every installed verbatim
+# refresh-drift.sh — cmd refresh repo Phase 1.5: compare every installed verbatim
 # drop-in (the hook, the scripts a directive names, the house style -- see
 # WHICH FILES) with the upstream template, whatever the delta, and name every
 # workflow and every copy of a shared file it does not compare. Run from the project
@@ -397,7 +397,7 @@ done
 # only (refresh-lib.sh -> refresh_token_names): a palette the owner ruled keeps
 # its values, and a name the template added is what a refresh has to bring.
 # An unmarked project gets one line and nothing compared: its stylesheets are
-# its own until it moves (/design-intake), never at refresh time.
+# its own until it moves (cmd design intake), never at refresh time.
 if [ "$house" = yes ]; then
   [ -f styles/components.css ] \
     || echo "MISSING: styles/components.css -- this project is on the house style (.claude/directive-sync.json -> house_style), so it is required; install templates/styles/components.css"
@@ -420,7 +420,7 @@ if [ "$house" = yes ]; then
     fi
   fi
 else
-  echo "HOUSE-STYLE: not marked (.claude/directive-sync.json -> house_style is not true) -- styles/ not compared; an existing project moves with /design-intake, never at refresh time"
+  echo "HOUSE-STYLE: not marked (.claude/directive-sync.json -> house_style is not true) -- styles/ not compared; an existing project moves with cmd design intake, never at refresh time"
 fi
 rm -rf "$up"
 echo "SUMMARY: $n installed file(s) compared at $pin — $same match, $stale STALE, $custom CUSTOM, $drift DRIFT, $modes MODE$( [ "$callers" -gt 0 ] && printf ', %s CALLER' "$callers")$( [ "$own" -gt 0 ] && printf ', %s OWN' "$own")$( [ "$shared" -gt 0 ] && printf ', %s SHARED-COPY' "$shared")"

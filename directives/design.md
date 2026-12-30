@@ -42,10 +42,10 @@ establishing or moving a look, or changing a token.
   a modifier on the shared one, in the project's own stylesheet (e.g. `styles/project.css`)
   loaded after it; page code in its own script.
 - **Never edit `styles/components.css` or `styles/components.js`:** house files, kept
-  current by `/refresh-repo`.
+  current by `cmd refresh repo`.
 - **The marker:** `.claude/directive-sync.json` → `"house_style": true` = the components
   and script verbatim, `tokens.css` declaring every house token name with the project's
-  values. `/new-repo`, `/design-intake` and the move write it. Marked: `/refresh-repo`
+  values. `cmd new repo`, `cmd design intake` and the move write it. Marked: `cmd refresh repo`
   keeps them current (exact; tokens by name) and the contrast guardrail measures every
   house pair. Unmarked: nothing compares them.
 - **`styles/components.js`:** ONE shared script, plain JS, no build, loaded with

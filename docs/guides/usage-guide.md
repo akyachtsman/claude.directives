@@ -5,7 +5,7 @@ How agents and skills bootstrap into a project, and where their reports go. They
 
 ## Installation
 
-- **New project:** run `/new-repo` (see `NEW-REPO-USER-INSTRUCTIONS.md` — its
+- **New project:** run `cmd new repo` (see `NEW-REPO-USER-INSTRUCTIONS.md` — its
   Step 0 puts the plugin install in the reusable environment's setup script). It scaffolds
   `CLAUDE.md`, the CI workflows, the Playwright kit, and the plugin-enable
   settings.
@@ -31,11 +31,11 @@ The project's validation commands (e.g. HTML and workflow-YAML validation, plus
 lint/tests where applicable) are in its `.main/PROJECT.md` → Required Commands;
 agents run these as part of review.
 
-## Spec-Driven Development (`/sdd-loop`)
+## Spec-Driven Development (`cmd sdd loop`)
 
-For non-trivial features, `/sdd-loop` runs a stepwise spec → plan → implement loop
+For non-trivial features, `cmd sdd loop` runs a stepwise spec → plan → implement loop
 (the `github/spec-kit` method, ported) with the inherited directives as its constitution;
-`/kickoff` drives it for a whole new app. Authoritative spec: `plugins/directives-toolkit/commands/sdd-loop.md`.
+`cmd kickoff` drives it for a whole new app. Authoritative spec: `plugins/directives-toolkit/commands/sdd-loop.md`.
 
 ## Reports
 

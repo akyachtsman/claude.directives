@@ -24,7 +24,7 @@ GitHub, Codex, the test environment, and outside services. Internal to this repo
 A topic found missing is added by the pass that finds it.
 
 ## When to re-check
-- **Every `/audit-repo` run** walks the list (`CLAUDE.md` → *Session Start*, step
+- **Every `cmd audit repo` run** walks the list (`CLAUDE.md` → *Session Start*, step
   5): it runs every check that is not ⏳, and reports the age of the ⏳ rows.
 - **At once, for the rows it touches**, when Anthropic ships a model or a Claude
   Code release touching agents, plugins, skills, hooks, settings or cloud
@@ -34,7 +34,7 @@ A topic found missing is added by the pass that finds it.
 
 ## How to handle a row
 1. Run its check against what its Source says.
-2. **Still holds:** update *Last checked* here — from `/audit-repo`, as a proposed
+2. **Still holds:** update *Last checked* here — from `cmd audit repo`, as a proposed
    fix applied after approval like any other finding. Touch the source's own
    date only where the source carries a verification stamp for that fact, never
    an `(owner ruling, <date>)` stamp: that records a decision, not a check.
@@ -93,7 +93,7 @@ A topic found missing is added by the pass that finds it.
 | Built-in `dataviz` and `artifact-diagramming` | `design.md` → *Charts & data display*, `design.md` → *Diagrams & connectors* | 2026-10-11 | This session's skill list |
 | Built-in `anthropic-skills:docx` and `anthropic-skills:pdf` (text extraction, OCR for scanned PDFs) | `plugins/directives-toolkit/skills/doc-comp/SKILL.md` | 2026-10-11 | This session's skill list: both skills listed, and the `pdf` skill's own description still names OCR for scanned PDFs |
 | Built-in `update-config` skill in web sessions, and its merge procedure | `plugins/directives-toolkit/commands/refresh-repo.md` → *Settings writes* | 2026-10-11 | A web session's skill list shows `update-config`; invoking it (it only loads text) still says read first and merge arrays rather than replace them |
-| Native-parity verdicts | `EXPORTS.json` → `considered` | 2026-10-11 | The `/audit-repo` native-parity pass |
+| Native-parity verdicts | `EXPORTS.json` → `considered` | 2026-10-11 | The `cmd audit repo` native-parity pass |
 | The Anthropic-authored LSP plugin set (twelve names) | `EXPORTS.json` → `considered.lsp-plugins` | 2026-10-11 | the `claude-plugins-official` `marketplace.json` |
 | `discord`, `telegram`, `imessage`, `fakechat` are third-party plugins listed under the official marketplace's `external_plugins/`, not Anthropic-built | `EXPORTS.json` → `considered.messaging-channels` | 2026-10-11 | In the `claude-plugins-official` `marketplace.json`, each plugin's `source` path still starts `./external_plugins/`; if one moves under `./plugins/` or gains Anthropic authorship, re-judge the entry |
 | The built-in `anthropic-plugin-directory` marketplace keeps its inventory in `~/.claude/plugins/plugin-directory-cache-v2.json` (no clone), with the fields the parity pass's ownership filter reads | `plugins/directives-toolkit/commands/audit-repo.md`, the native-parity bullet | 2026-10-11 | `ls ~/.claude/plugins/`, then read the file's top-level keys and one entry of `listings` (`name`, `source.repository`, `checks.review.by`) |
@@ -147,8 +147,8 @@ A topic found missing is added by the pass that finds it.
 | shfmt v3.12.0 is the newest mvdan/sh release that publishes `sha256sums.txt` (v3.11.0 and v3.12.0 do; v3.13.0 through v3.14.1 do not) | `.github/workflows/qa.yml`, the `Install shfmt` step | 2026-10-11 | For each newer release: `curl -sSfL https://github.com/mvdan/sh/releases/download/<tag>/sha256sums.txt`; if one now publishes it, move the pin and its checksum, then re-run `check-run-quoting-cases.py` |
 | parse5 8.1.1 (2026-11-07) is the newest stable release, and its whole dependency graph is parse5 plus entities, pinned at entities 9.0.0 (2026-10-29, no dependencies of its own) | `.github/workflows/qa.yml`, the `Install parse5` step | 2026-12-22 | `npm view parse5 dist-tags.latest` and `npm view parse5@<v> dependencies`; move both pins together and re-run the link-check cases |
 | html-validate 10.17.0 is the pinned version of the map's HTML validator, kept from when the job ran Node 20; the job now runs Node 22, so 11.x (^22.22.0 or >=24.8.0) is open as its own change | `.github/workflows/qa.yml`, the `Validate map HTML` step; `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)* | 2026-10-11 | `npm view html-validate@<v> engines.node` against the job's `node-version` (an 11.x pin failed CI on Node 20, #424), then its changelog for default-rule changes; move the pin in both places together, and the job to Node 22 first to take 11.x |
-| `npx html-validate` needs `npm_config_legacy_peer_deps=true`: from vitest 5.0.5 (published 2026-10-15) npm 10's peer-set resolution crashes on html-validate's optional peers ("Cannot read properties of null (reading 'edgesOut')") | `.github/workflows/qa.yml`, the `Validate map HTML` step; `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)*; `templates/project/PROJECT.md` → *Required Commands*; `/new-repo` step 8; the `update-pages` skill | 2026-10-15 | With an empty cache, `npm_config_cache=$(mktemp -d) npx --yes html-validate@10.17.0 docs/site/logical-map.html` WITHOUT the env var: once it passes (a fixed npm or vitest), drop the env var from every place listed |
-| Web-session git fetch cost | `plugins/directives-toolkit/commands/refresh-repo.md` | 2026-09-23 | ⏳ The next `/refresh-repo` run |
+| `npx html-validate` needs `npm_config_legacy_peer_deps=true`: from vitest 5.0.5 (published 2026-10-15) npm 10's peer-set resolution crashes on html-validate's optional peers ("Cannot read properties of null (reading 'edgesOut')") | `.github/workflows/qa.yml`, the `Validate map HTML` step; `docs/internal/local-gate.md` → *Local gate — CI scripts (this repo)*; `templates/project/PROJECT.md` → *Required Commands*; `cmd new repo` step 8; the `update-pages` skill | 2026-10-15 | With an empty cache, `npm_config_cache=$(mktemp -d) npx --yes html-validate@10.17.0 docs/site/logical-map.html` WITHOUT the env var: once it passes (a fixed npm or vitest), drop the env var from every place listed |
+| Web-session git fetch cost | `plugins/directives-toolkit/commands/refresh-repo.md` | 2026-09-23 | ⏳ The next `cmd refresh repo` run |
 | `/opt/pw-browsers/chromium` symlink target (build 1194, Chromium 141 on 2026-10-08) | `.main/CLOUD_FACTS.md` section 1 | 2026-10-11 | `ls -la /opt/pw-browsers` |
 
 ## Outside services & standards

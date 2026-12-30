@@ -8,18 +8,18 @@ Run a Spec-Driven Development (SDD) loop: refine a feature through ordered phase
 artifact that feeds the next. **Separate WHAT from HOW, and refine in phases — never one-shot.** (Method from
 `github/spec-kit`, MIT; not its CLI.)
 
-Invoked as `/sdd-loop <phase> [feature-slug]`. Run ONE phase per invocation; never auto-run all phases. With no
+Invoked as `cmd sdd loop <phase> [feature-slug]`. Run ONE phase per invocation; never auto-run all phases. With no
 phase, print `status` (below).
 
 ## Where artifacts live
 One directory per feature, committed in the project repo:
 ```
 specs/<feature-slug>/
-  brief.md      ← written by /diagnose (Think), when run — `specify` reads it first
+  brief.md      ← written by cmd diagnose (Think), when run — `specify` reads it first
   spec.md       ← specify (WHAT & WHY, plus the clarifications it resolved)
   plan.md       ← plan (HOW: stack, architecture, task list, consistency check)
-  research.md   ← written by /kickoff (competitive discovery), when run
-  design.md     ← written by /design-intake (house style, or the palette ruling), when run
+  research.md   ← written by cmd kickoff (competitive discovery), when run
+  design.md     ← written by cmd design intake (house style, or the palette ruling), when run
 ```
 Derive `<feature-slug>` (kebab-case) from the feature name if omitted. Each phase first **reads the prior
 artifact** and refuses if it's missing: specify → plan → implement.
@@ -28,14 +28,14 @@ artifact** and refuses if it's missing: specify → plan → implement.
 ones the indexes route this phase's work to, cite the rule a decision rests on, flag any violation. Generate no
 principles file.
 
-## Phase 1 — specify  (`/sdd-loop specify <feature>`)
-- Read `specs/<slug>/brief.md` first if it exists (written by `/diagnose`).
+## Phase 1 — specify  (`cmd sdd loop specify <feature>`)
+- Read `specs/<slug>/brief.md` first if it exists (written by `cmd diagnose`).
 - Write `specs/<slug>/spec.md`: WHAT and WHY only — user stories, functional requirements, success criteria,
   explicit non-goals. **No tech stack, no "how".** Each requirement maps to something verifiable.
 - **Resolve the unknowns in the same pass.** Mark each open assumption, gap, ambiguity and contradiction, ask
   the user, and append the answers under `## Clarifications`. Planning may not start while one is unresolved.
 
-## Phase 2 — plan  (`/sdd-loop plan <feature>`)
+## Phase 2 — plan  (`cmd sdd loop plan <feature>`)
 - Write `specs/<slug>/plan.md`: tech stack, architecture, data shapes, key decisions and their trade-offs.
 - Stack: plain HTML + JS, no framework, no build (`global.md` → *Hosting & Deployment*). A build is allowed only
   when the `Build:` bullet under *Project Overview* (`.main/PROJECT.md`, or `CLAUDE.md` before the split)
@@ -45,7 +45,7 @@ principles file.
   `.main/REPO_RULES.md` → *4. Which rule wins*: quote the spec and the ruling, ask which stands, record the answer.
 - Reference the spec's requirements; introduce no scope it didn't ask for.
 - **Build to the brief's ambition bar.** Honor its **Ambition & references** and the project's look
-  (`styles/tokens.css` + `styles/components.css` from `/design-intake`). Phasing/MVP-slicing is the user's
+  (`styles/tokens.css` + `styles/components.css` from `cmd design intake`). Phasing/MVP-slicing is the user's
   deliberate choice, not the default.
 - **End the plan with the task list**, under `## Tasks`: ordered, numbered, **every task with an explicit
   `depends:` line** (task IDs or `none`; `global.md` → *Parallel Tasking via Subagents*), parallel-safe tasks
@@ -61,8 +61,8 @@ principles file.
 - **Never gate on an unseen artifact.** At every approval point, **present the artifact in the chat**: a tight
   summary of the key decisions + trade-offs, plus the file path.
 
-## Phase 3 — implement  (`/sdd-loop implement <feature>`)
-**Look gate.** The look comes from **`/design-intake`** (tokens, components, an approved reference page); if it
+## Phase 3 — implement  (`cmd sdd loop implement <feature>`)
+**Look gate.** The look comes from **`cmd design intake`** (tokens, components, an approved reference page); if it
 hasn't run for an ambitious build, run it first. For an elaborate brief, **deploy 1–2 key screens to Pages (or
 attach a screenshot) and get the user's sign-off on the *look*** before the rest.
 
@@ -75,14 +75,14 @@ Subagents*): implement a task, launch its verification, and start the next task 
   worktree** and land after the reports are collected.
 - A failure is the priority: its downstream tasks pause, the rest keep going. Loop until every task is done AND
   every verification round is green.
-- Honor the Pre-Push gate (`/commit-chk`) and PR lifecycle. Check tasks off in `plan.md` as they land.
+- Honor the Pre-Push gate (`cmd commit chk`) and PR lifecycle. Check tasks off in `plan.md` as they land.
 
 **Polish pass before "done" (elaborate builds).** Hold the feature to `design.md`'s house standard (sections 1
 to 19): consistent `styles/tokens.css`/`components.css`, strong visual hierarchy, considered
 empty/loading/success states, accessibility (WCAG AA, `:focus-visible`), tasteful motion
 (`prefers-reduced-motion` honored), judged against the brief's named references.
 
-## status  (`/sdd-loop` with no phase)
+## status  (`cmd sdd loop` with no phase)
 List each `specs/*/` feature, which artifacts exist, and its next phase.
 
 ## Notes

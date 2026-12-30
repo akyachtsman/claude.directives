@@ -6,10 +6,10 @@ text and background pair, or drawing a chart or a diagram. The rules every scree
 
 ## Establishing a project's look
 
-- New project: `/new-repo` copies `templates/styles/` (`tokens.css`, `components.css`,
-  `components.js`) into `styles/`; `/design-intake` (`/kickoff` calls it) builds one
+- New project: `cmd new repo` copies `templates/styles/` (`tokens.css`, `components.css`,
+  `components.js`) into `styles/`; `cmd design intake` (`cmd kickoff` calls it) builds one
   approved **reference page**; every other page matches it.
-- **An existing project** moves once, by the user's ruling, with `/design-intake` step 1c,
+- **An existing project** moves once, by the user's ruling, with `cmd design intake` step 1c,
   *Move an existing project*, never at refresh. Three changes:
   1. **Make room, no visible change:** rename every own class under a house name
      (`.btn`, `.card`, `.input`, …) to `legacy-<name>` in CSS, HTML and JS; add the house
@@ -22,7 +22,7 @@ text and background pair, or drawing a chart or a diagram. The rules every scree
      `legacy-` classes dropped, `DESIGN-GAPS.md` lines deleted.
   3. **Finish:** no `legacy-` class left: delete the legacy stylesheet and the empty
      `DESIGN-GAPS.md`.
-- **Palette or fonts** (tokens only) change only by the user's ruling. `/design-intake`
+- **Palette or fonts** (tokens only) change only by the user's ruling. `cmd design intake`
   imports the look from an image or screenshot (default, `frontend-design` skill), Stitch
   HTML via Stitch's remote MCP, or Figma variables via a Figma MCP. Components, words,
   icons and patterns never change with the palette. Several themes: each theme's tokens
@@ -32,7 +32,7 @@ text and background pair, or drawing a chart or a diagram. The rules every scree
 
 The contrast guardrail (`templates/scripts/check-contrast.js`, installed as
 `.github/scripts/check-contrast.js` with `.github/scripts/package.json` for local runs such
-as `/design-intake`'s, run in CI against `styles/tokens.css`) is **a floor, not a coverage
+as `cmd design intake`'s, run in CI against `styles/tokens.css`) is **a floor, not a coverage
 report**: it measures a fixed pair list, so a token in another role passes while rendering
 wrong. Every other text pair the house draws is checked by hand at 4.5:1 whenever one of
 its tokens changes:

@@ -11,7 +11,7 @@ Projects call this repo's workflows instead of carrying copies of them. The plan
 | `.github/workflows/shared-pages-deploy.yml` | `templates/workflows/pages-deploy.yml` |
 | `.github/workflows/shared-cron-notify.yml` | `templates/workflows/cron-notify.yml` |
 
-Each template is the caller, pinned `@v1`; its header says what to set. Retired: `qa-response` (`/refresh-repo`
+Each template is the caller, pinned `@v1`; its header says what to set. Retired: `qa-response` (`cmd refresh repo`
 reports an installed caller as `RETIRED`), and the full copies (the last are in release `v1.0.5`). A refresh installs
 no workflow (`refresh-repo.md` → *Callers*).
 

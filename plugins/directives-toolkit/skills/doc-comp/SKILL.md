@@ -5,6 +5,7 @@ phase: cross-cutting
 ---
 Produce a self-contained HTML file with a line-by-line side-by-side comparison, delivered by the first path that
 fits:
+- **A project thread:** attach the HTML file to the reply.
 - **Publish it with the `Artifact` tool** (default) and hand the user the returned URL. Load the
   `artifact-design` skill first, and `artifact-capabilities` if the page needs runtime behaviour. Promise no
   "downloadable file" or local path in a web/remote session.
@@ -13,6 +14,8 @@ fits:
 - **No `Artifact` tool in this session**: write the HTML file locally, give its path, and say it opens in any browser.
 
 Reading the inputs:
+- Compare only the two documents supplied or clearly identified in the request. One missing or ambiguous: ask
+  first. Never substitute or invent source text.
 - `.docx` or `.pdf`: the session's `anthropic-skills:docx` / `anthropic-skills:pdf` skill where listed, for text
   extraction only (OCR for a scanned PDF). Never write a tracked-changes `.docx` with them.
 - No such skill: extract with what is available and say so under *Uncertainty handling* below.
@@ -37,3 +40,5 @@ Uncertainty handling:
 Default assumption (override only when context clearly indicates otherwise):
 - First document provided = original / baseline
 - Second document provided = revised / new
+
+This prepares the comparison only: never sign, and never publish it outside the user's account.

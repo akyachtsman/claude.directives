@@ -43,7 +43,7 @@ check whether it applies to THIS repo too**, in the same PR. Two patterns:
 - **Adapted with documented divergence** where roles differ (`qa.yml` here is
   directive validation, not app CI — so the app-shaped pieces like the ui-tests
   kit and `styles/` contract don't apply).
-`/audit-repo` treats a shipped-downstream-but-applicable-here miss as drift.
+`cmd audit repo` treats a shipped-downstream-but-applicable-here miss as drift.
 
 ## Branch policy
 `global.md` → *GitHub Workflow* (a fresh branch per change) and `git.md` → *PR Lifecycle* apply here unchanged.
@@ -61,9 +61,9 @@ Repo-specific delta:
    URLs
 2. Verify the directives-toolkit plugin attached (commands/agents resolve) per `global.md` → *Skill Bootstrap*
 3. Confirm active branch: `git branch --show-current`
-4. Run `/env-chk` and report status — this includes the `scope-chk` repo-scope
+4. Run `cmd env chk` and report status — this includes the `scope-chk` repo-scope
    verification (global.md's Session Start step 2), so it need not be run separately here
-5. **Periodically** run `/audit-repo` — a structural/efficiency sweep for
+5. **Periodically** run `cmd audit repo` — a structural/efficiency sweep for
    directive↔code drift, redundancy, and simplification opportunities, including a
    **native-parity pass** per the standing upkeep mandate above, and a walk of
    `TIME-SENSITIVE.md` that re-checks each fact it lists. The command carries the

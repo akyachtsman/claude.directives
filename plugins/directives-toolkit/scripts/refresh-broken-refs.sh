@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# refresh-broken-refs.sh — /refresh-repo Phase 1: every claude.directives path
+# refresh-broken-refs.sh — cmd refresh repo Phase 1: every claude.directives path
 # this project references, checked against the upstream tree. Run from the
 # project root:  bash "${CLAUDE_PLUGIN_ROOT}/scripts/refresh-broken-refs.sh"
 # Prints `BROKEN: <path>` per missing path, then ONE summary line -- `OK: N

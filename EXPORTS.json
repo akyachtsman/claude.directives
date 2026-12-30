@@ -150,7 +150,6 @@
     "plugins/directives-toolkit/commands/audit-repo.md": { "domain": "meta", "compartment": "session", "class": "behavioral" },
     "plugins/directives-toolkit/commands/handoff-session.md": { "domain": "meta", "compartment": "session", "class": "behavioral" },
     "plugins/directives-toolkit/commands/do-repo.md": { "domain": "meta", "compartment": "session", "class": "behavioral" },
-    "plugins/directives-toolkit/commands/my-list.md": { "domain": "meta", "compartment": "session", "class": "behavioral" },
     "plugins/directives-toolkit/skills/scope-chk/": { "domain": "meta", "compartment": "session", "class": "behavioral" },
     "plugins/directives-toolkit/skills/doc-comp/": { "domain": "meta", "compartment": "session", "class": "behavioral" },
     "plugins/directives-toolkit/hooks/": { "domain": "meta", "compartment": "guards", "class": "mechanical" },

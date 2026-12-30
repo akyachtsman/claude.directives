@@ -40,8 +40,8 @@ Execute in order:
      sections for the human to complete after the merge.
    - `.main/PROJECT.md`: `Stack:` **GitHub Pages**, `Build:` none (`global.md` → *Hosting & Deployment*).
      Never ask about a build at bootstrap.
-   - The **look is the house style** (`directives/design.md`), set up later by `/design-intake`.
-   - Do NOT write `index.html`; the build does (`/kickoff` → `/sdd-loop`).
+   - The **look is the house style** (`directives/design.md`), set up later by `cmd design intake`.
+   - Do NOT write `index.html`; the build does (`cmd kickoff` → `cmd sdd loop`).
 
 5. **Install CI/CD workflows.** Check the project's Pages source, then copy these files from
    `claude.directives/templates/workflows/` into `.github/workflows/`: **two on branch-source, three on
@@ -62,7 +62,7 @@ Execute in order:
 
    **Scripts a directive names by path — DERIVE the set, never hand-list it.** The callers are the five
    `directives/*.md` at step 1's SHA (today `test.md` names `browser-ladder.js` and `.github/scripts/package.json`,
-   `design.md` names `check-contrast.js`). Run this block here; it is the same derivation `/refresh-repo` runs:
+   `design.md` names `check-contrast.js`). Run this block here; it is the same derivation `cmd refresh repo` runs:
 
    ```bash
    sha="…step 1's SHA…"   # NOT main — that ref moves under you
@@ -87,7 +87,7 @@ Execute in order:
 
    **Design starter.** Copy `claude.directives/templates/styles/` (`tokens.css`, `components.css`,
    `components.js`) into `styles/`. Mark the project as on the house style: `"house_style": true` in
-   `.claude/directive-sync.json`, with the `jq` line in step 1 of `/design-intake`, creating the file as
+   `.claude/directive-sync.json`, with the `jq` line in step 1 of `cmd design intake`, creating the file as
    `{}` if absent.
 
 6. **Gitignore, settings and hook.**
@@ -140,5 +140,5 @@ Execute in order:
     - the placeholders to fill in **after the merge** (they never hold it): `.main/PROJECT.md` (project
       name, thread label, stack, database, architecture, level-2 list, security constraints, coding
       standards), `.main/TESTING.md` (test scenarios), `.main/GLOBAL_INDEX.md` (routes, exceptions);
-    - the next step: **`/kickoff`** (brief, look via `/design-intake`, `/sdd-loop`).
+    - the next step: **`cmd kickoff`** (brief, look via `cmd design intake`, `cmd sdd loop`).
     - A list of created files only on request.

@@ -6,13 +6,13 @@ benefits-from: [kickoff]
 
 In this command, the project's `CLAUDE.md` means `CLAUDE.md`, the project index and the files it names for every start (`.main/REPO_RULES.md` section 10). Read another `.main/` file only when a step names it.
 
-Set up this project's **design contract**, at kickoff (`/kickoff` calls this) or when the user rules a
+Set up this project's **design contract**, at kickoff (`cmd kickoff` calls this) or when the user rules a
 re-theme. There is ONE house style for every project (`design.md`): adopt it, never invent a look.
 Browser-only throughout.
 
 ## 1. Adopt the house style (default)
 Copy `templates/styles/tokens.css`, `templates/styles/components.css` and `templates/styles/components.js`
-from claude.directives into `styles/` unchanged, if `/new-repo` has not already, and mark the project as on
+from claude.directives into `styles/` unchanged, if `cmd new repo` has not already, and mark the project as on
 the house style (`design.md` → *Tokens & components*), creating the file as `{}` first if absent:
 
 ```bash
@@ -20,7 +20,7 @@ jq '.house_style = true' .claude/directive-sync.json > .claude/directive-sync.tm
   && mv .claude/directive-sync.tmp .claude/directive-sync.json
 ```
 
-- `/refresh-repo` then keeps the three files current.
+- `cmd refresh repo` then keeps the three files current.
 - A project that already has its own stylesheets starts at 1c instead.
 - A palette the user ruled keeps its values (1b).
 - The words, icons, components and patterns in `design.md` (sections 1 to 19) apply as they are.
@@ -38,7 +38,7 @@ Every status token (`--color-success`, `--color-warning`, …) keeps meaning its
 
 ## 1c. Move an existing project (#470)
 For a project with its own screens and stylesheets. It moves once, by user ruling, in three steps that are
-each their own PR, never from `/refresh-repo`. First the user's palette decision: keep the project's own
+each their own PR, never from `cmd refresh repo`. First the user's palette decision: keep the project's own
 colours and fonts (a palette ruling in its `CLAUDE.md`, so 1b applies) or take the house's. Use a ruling
 `CLAUDE.md` already records; otherwise ask once.
 
@@ -112,7 +112,7 @@ Honor `design.md`'s universal rules: 44px targets, 48px inputs at 16px, WCAG AA 
 
 ## 4. Hand off
 Record the look decisions (house style, or the ruling behind an imported palette) + the reference-page path in
-`specs/<slug>/design.md`, then: "Next: `/sdd-loop` — it builds the remaining pages against
+`specs/<slug>/design.md`, then: "Next: `cmd sdd loop` — it builds the remaining pages against
 `styles/tokens.css` + `styles/components.css`, so every page matches this one."
 
 Writes: `styles/tokens.css`, `styles/components.css`, `styles/components.js`, the `house_style` marker

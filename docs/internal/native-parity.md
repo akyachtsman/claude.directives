@@ -1,7 +1,7 @@
 # Native parity — this repo's half of the pass
 
 Internal. The mandate: `CLAUDE.md` → *Purpose*. When: `CLAUDE.md` → *Session Start* (step 5). The generic procedure:
-`/audit-repo` (`plugins/directives-toolkit/commands/audit-repo.md`). This file: where claude.directives records its
+`cmd audit repo` (`plugins/directives-toolkit/commands/audit-repo.md`). This file: where claude.directives records its
 verdicts, and how the inventory is matched against them.
 
 ## Where the verdicts live
@@ -16,7 +16,7 @@ verdicts, and how the inventory is matched against them.
 ## Matching the inventory against them
 - Exclude this repo's own `claude-directives` marketplace.
 - Strip a `-builtin` suffix from a manifest key before comparing it to an inventory name.
-- Otherwise as `/audit-repo`: lowercased directory-cache names with hyphens, a skill under its parent plugin.
+- Otherwise as `cmd audit repo`: lowercased directory-cache names with hyphens, a skill under its parent plugin.
 
 ## What is a finding
 - An Anthropic-owned native in neither `externals` nor `considered`.

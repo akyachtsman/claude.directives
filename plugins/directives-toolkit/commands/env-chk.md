@@ -36,14 +36,14 @@ outside every checkout. Execute in order:
    commits that recorded the stamp itself is current.
    - Classify the delta only in a session scoped to claude.directives: `git fetch origin main`, then
      `git diff --name-only <stamp-sha>..<live-sha> | cut -d/ -f1 | sort -u` against the SHA `ls-remote`
-     returned, guarded as `/refresh-repo` Phase 2 says. Elsewhere, or with the object missing, report it
+     returned, guarded as `cmd refresh repo` Phase 2 says. Elsewhere, or with the object missing, report it
      **uncategorised** and point at `MAINTAIN-REPO-USER-INSTRUCTIONS.md` → *Propagation Matrix* (name it,
      do not read it). Never clone the repo to classify.
    - `.main/`, `directives/`: fetched live; mid-session, re-read the ones in use.
-   - `templates/`: installed copies may be stale → run `/refresh-repo`, only on the USER's own ask
+   - `templates/`: installed copies may be stale → run `cmd refresh repo`, only on the USER's own ask
      (`.main/COMMANDS.md` → *Commands only the user starts*). Give the step: send `cmd refresh repo` in
      this session or thread.
-   - `plugins/`: the installed toolkit is behind; `/refresh-repo` can't fix it. Report whether it updates itself:
+   - `plugins/`: the installed toolkit is behind; `cmd refresh repo` can't fix it. Report whether it updates itself:
      ```bash
      [ "${CLAUDE_CODE_REMOTE:-}" = true ] \
        && [ -x .claude/hooks/session-start.sh ] \

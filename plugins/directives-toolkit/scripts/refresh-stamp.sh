@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# refresh-stamp.sh — /refresh-repo Phase 3: verify the delta was APPLIED, then
+# refresh-stamp.sh — cmd refresh repo Phase 3: verify the delta was APPLIED, then
 # stamp. Run from the project root:
 #   bash "${CLAUDE_PLUGIN_ROOT}/scripts/refresh-stamp.sh"
 # The rules it enforces, and what a clean run does and does not prove, are in
@@ -10,7 +10,7 @@
 # from 0 (`$0` is the first argument), each only when that argument exists; and
 # `${CLAUDE_PLUGIN_ROOT}` with the plugin's install path (measured 2026-10-09 by
 # loading a plugin skill with two arguments: `$1` became the SECOND). check() and
-# scan() below take positional parameters, so `/refresh-repo a b` rewrote `$1`
+# scan() below take positional parameters, so `cmd refresh repo a b` rewrote `$1`
 # into a literal and the guard compared the wrong paths. A file on disk is never
 # substituted.
 #
@@ -38,7 +38,7 @@
 # shellcheck source=refresh-lib.sh
 . "$(dirname -- "${BASH_SOURCE[0]}")/refresh-lib.sh" \
   || { echo "refresh-lib.sh not loadable — stamp unchanged"; exit 2; }
-# A project's first refresh may have no sync file yet (/new-repo writes one only
+# A project's first refresh may have no sync file yet (cmd new repo writes one only
 # for some projects): start it empty, or the stamp below could never be written.
 [ -f .claude/directive-sync.json ] || { mkdir -p .claude && printf '{}\n' > .claude/directive-sync.json; }
 last=$(jq -r '.upstream.sha // empty' .claude/directive-sync.json 2>/dev/null)
@@ -398,7 +398,7 @@ EXTRA
   # deleted one, or moved before a token was added, is broken today. Only a
   # project MARKED as on it (refresh-lib.sh -> refresh_house_style): an older
   # starter copy cannot be told from a customised house one, and moving a
-  # project is /design-intake's, never a refresh's.
+  # project is cmd design intake's, never a refresh's.
   if refresh_house_style; then
     if grep -qxF templates/styles/components.css <<<"$shipped"; then
       check styles/components.css templates/styles/components.css \
@@ -424,7 +424,7 @@ fi
 [ -n "$up" ] && rm -rf "$up"
 
 if [ -z "$head" ]; then
-  echo "upstream head unavailable this run — stamp unchanged, re-run /refresh-repo later"
+  echo "upstream head unavailable this run — stamp unchanged, re-run cmd refresh repo later"
   exit 2
 elif [ "$classified" != "yes" ]; then
   echo "delta from $last to $head was NOT classified for THIS head — stamp"

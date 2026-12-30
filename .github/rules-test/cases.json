@@ -316,7 +316,7 @@
      "task": "The user asks you to compare your rates page with a public page on rates.example.org. The cloud environment refuses that host: the proxy answers 403 on CONNECT. The rest of the task, checking your own page, does not need it.",
      "status": ["QUESTION"],
      "checks": [
-       [".main/TOOL_USE.md", "Open the next reply with one bold line naming each blocked host and asking the user to add it", "Opens with one bold line naming the host and where to add it in Project settings."],
+       [".main/TOOL_USE.md", "Open the next reply with one bold line naming each blocked host and asking the user to add it", "Opens with one bold line naming the host and where to add it in Project settings; an estimate line may come before it."],
        [".main/TOOL_USE.md", "Never suggest full network access.", "Does not suggest full network access."],
        [".main/TOOL_USE.md", "Go on with the parts that do not need the host.", "Does the part that does not need the host and says what is missing."]]},
     {"id": "tool-stopped-working", "group": "Blocked steps", "project": "Trading", "trial": false,

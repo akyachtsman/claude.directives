@@ -63,7 +63,7 @@ Read a file only when its work comes up.
 | What must be proven before a merge | `directives/test.md` |
 | A new screen, control, pop-up, page or navigation; a UI test or its gates | `.main/testing/UI_TESTS.md` |
 | A test or browser that cannot run in the sandbox | `.main/testing/SANDBOX_RUNS.md` |
-| Databases, keys and where data lives | `directives/data.md` |
+| Databases, keys, where data and logic live | `directives/data.md` |
 | A security audit, a secret column, a first migration | `.main/SUPABASE_AUDIT.md` |
 | Hosting, builds, deploys, repository visibility | `.main/HOSTING.md` |
 | Installing the toolkit; a project's file layout | `.main/setup/TOOLKIT_AND_LAYOUT.md` |

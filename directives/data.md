@@ -14,6 +14,21 @@ storage. A project `CLAUDE.md` may add to these security rules, never relax them
 - No other managed backend (Firebase, custom Express servers, etc.) without
   explicit project-level approval.
 
+## App Logic
+Applies to code being written or changed. Moving logic an app already has is its own change, on the
+user's go-ahead.
+- **Calculations, formulas, business rules and checks run in the database**, in a function or a
+  view; in an edge function when they need a secret or an outside service.
+- **The page only shows and asks:** layout, formatting, sorting and filtering rows it already
+  holds, calls to the database, and typing hints the database checks again.
+- A function returns only what the screen needs, never the formula or its settings.
+- It runs as its caller (`SECURITY INVOKER`). `SECURITY DEFINER` only when it must read past a row
+  policy: pin `search_path`, and check inside it who is calling and what they may see.
+- Revoke `EXECUTE` from `PUBLIC`, `anon` and `authenticated`, then grant it only to the role that
+  calls it. A helper the page never calls sits in a schema the Data API does not expose.
+- SQL committed to a public repository is public. Before putting logic there that must stay
+  private, tell the user.
+
 ## MCP Configuration
 - **Web sessions:** the Supabase connector; no project file.
 - **CLI / desktop:** `.mcp.json` at the repo root (`.claude/mcp.json` is never read).

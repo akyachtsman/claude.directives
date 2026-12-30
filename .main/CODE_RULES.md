@@ -10,6 +10,8 @@ Every code project follows this file. Reuse and dead code: [CODE_REUSE.md](CODE_
 - A small difference is a parameter, never a new file.
 - The pull request names what it reused, or why nothing fit.
 - Prefer the change that leaves the codebase the same size or smaller.
+- In a project with a database, read [data.md](../directives/data.md) before choosing where new logic
+  runs.
 - A feature that is not small: write what it must do before choosing how.
 
 ## 2. The stack

@@ -130,8 +130,9 @@ jobs:
       - name: Check the logical map is regenerated
         run: node .github/scripts/build-logical-map.js --check
 
-      # docs/site/commands.html is generated from the commands' frontmatter, so
-      # a description or phase changed without regenerating it fails here.
+      # docs/site/commands.html is generated from the one command list in
+      # .main/COMMANDS.md. Also fails when that list and the toolkit's command
+      # files differ.
       - name: Check the commands page is regenerated
         run: node .github/scripts/build-commands-page.js --check
 

@@ -23,7 +23,7 @@
 - **Standing approvals:** [only the project's own, with the user's decision]
 
 ## Design
-- **Reference page:** `[set at /design-intake]`
+- **Reference page:** `[set at cmd design intake]`
 - **Own palette or fonts:** [only by the user's ruling, with its date]
 
 ## Application Architecture

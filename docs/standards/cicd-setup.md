@@ -27,7 +27,7 @@ The pin is the part after `@` in `uses: akyachtsman/claude.directives/.github/wo
 - **`@vX.Y.Z`** stays on that release.
 - **A commit SHA** stays on that commit. Use it when nobody but the project's owner may change what its CI runs: whoever can move `v1` can run code that receives the caller's secrets.
 
-The user cuts a release in `claude.directives` (Actions → Release → Run workflow). A breaking change starts `v2`. `/refresh-repo` prints a `PIN:` line under each caller.
+The user cuts a release in `claude.directives` (Actions → Release → Run workflow). A breaking change starts `v2`. `cmd refresh repo` prints a `PIN:` line under each caller.
 
 **What the project keeps:**
 - The callers in `.github/workflows/`: triggers, permissions, concurrency, inputs.
@@ -72,7 +72,7 @@ fi
 ```
 
 - The manifest makes EVERY `.js` in `.github/scripts/` CommonJS. Rename your own ES-module files to `.mjs`, then run `node --check` on each script once.
-- Copy each script a directive names (`/new-repo` step 5 derives the set) from `templates/scripts/`.
+- Copy each script a directive names (`cmd new repo` step 5 derives the set) from `templates/scripts/`.
 - Own contrast pairs (`design.md` → *Accessibility*): add them to `.github/scripts/check-contrast.js` and name it in the `qa` caller's `contrast-script`.
 - Actions cache: by default a `workflow_run`, `pull_request_target` or `issue_comment` job reads the default branch's caches and cannot save. A job declaring a write-capable `cache-mode` can: review it as writing. No warming step.
 - A live run on demand: `qa-live.yml`'s manual dispatch (its `app_url` input overrides `APP_URL`). `qa-response.yml` is retired.

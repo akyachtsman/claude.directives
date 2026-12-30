@@ -26,7 +26,7 @@ file only when the work needs it.
 | Property | `claude.prop` | `CLAUDE.md` | A web app |
 | code.DIR | `claude.directives` | `CLAUDE.md` | These rules and the toolkit |
 
-- Every project but chat.EA is a code project, as is every repository `/new-repo` bootstraps.
+- Every project but chat.EA is a code project, as is every repository `cmd new repo` bootstraps.
 - A project's entry file and the files its index names hold only what is its own: its scope, its files, its product rules and
   its named exceptions.
 - When the project cannot be identified, use the shared rules and ask only if routing matters.

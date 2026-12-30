@@ -1,4 +1,4 @@
-# refresh-lib.sh -- what the /refresh-repo scripts share: the upstream they
+# refresh-lib.sh -- what the cmd refresh repo scripts share: the upstream they
 # read, the ONE revision every phase reads it at, and the scratch fetch.
 # SOURCED, never run: each refresh-*.sh (and kit-defects.sh) loads it from its
 # own directory, so it ships wherever they do.
@@ -23,7 +23,7 @@ refresh_is_sha() { grep -qE '^[0-9a-f]{40}$' <<<"${1:-}"; }
 # refresh_head: upstream main's SHA now, or nothing.
 refresh_head() { git ls-remote "$REFRESH_SRC" refs/heads/main 2>/dev/null | cut -f1; }
 
-# refresh_marker <name>: the path of a /refresh-repo marker in THIS project's
+# refresh_marker <name>: the path of a cmd refresh repo marker in THIS project's
 # git dir. `--git-path`, because in a linked worktree .git is a file.
 refresh_marker() { git rev-parse --git-path "refresh-repo-$1"; }
 
@@ -96,7 +96,7 @@ refresh_caller_of() {
 # marker means styles/components.css and styles/components.js (the shared page
 # script, #471) are the house files, verbatim, and
 # styles/tokens.css declares every house token name with the project's values.
-# /new-repo, /design-intake and the existing-project move write it. Anything
+# cmd new repo, cmd design intake and the existing-project move write it. Anything
 # else (no file, no key, false, "true") is a project not yet moved: its
 # stylesheets are its own, and no refresh compares them, because an older
 # starter tokens.css/components.css looks just like a customised house one.

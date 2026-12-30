@@ -133,12 +133,12 @@ const PLACE = {
     'templates/workflows/pages-deploy.yml', '.github/workflows/shared-pages-deploy.yml',
     'docs/standards/automations.md', 'docs/standards/inboxes.md'],
   // scripts/ sits here, not under pr: besides the guard scripts the hooks run
-  // from session start, it carries /refresh-repo's Phase 3 (refresh-stamp.sh)
+  // from session start, it carries cmd refresh repo's Phase 3 (refresh-stamp.sh)
   // and the script derivation both phases run (derive-scripts.sh),
   // and an arrow may not run backwards from upkeep (Codex, #423).
   upkeep: [`${P}/commands/refresh-repo.md`, `${P}/scripts/`, `${P}/commands/audit-repo.md`,
     `${P}/commands/learn.md`, `${P}/commands/handoff-session.md`, `${P}/commands/do-repo.md`,
-    `${P}/commands/my-list.md`, 'MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'docs/standards/kit-defects.md',
+    'MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'docs/standards/kit-defects.md',
     'templates/workflows/cron-notify.yml', '.github/workflows/shared-cron-notify.yml',
     'templates/scripts/notify-email.js', 'templates/scripts/notify-task.js',
     'templates/scripts/package.json', 'docs/guides/cron-email-notifications.md'],
@@ -191,10 +191,10 @@ const ALIASES = {
   'templates/styles/': ['templates/styles', 'tokens.css', 'components.css', 'components.js'],
   'templates/ui-tests/': ['templates/ui-tests', '.github/scripts/ui-tests'],
   // A bare `package.json` is ambiguous (the kit ships one too), so only the
-  // installed path names this file: cron-notify.yml, /new-repo and cicd-setup.md
+  // installed path names this file: cron-notify.yml, cmd new repo and cicd-setup.md
   // Step 9f all write `.github/scripts/package.json` since #398.
   'templates/scripts/package.json': ['nodemailer', '.github/scripts/package.json'],
-  // /new-repo copies every composite action by one generic instruction,
+  // cmd new repo copies every composite action by one generic instruction,
   // "`templates/actions/<a>/**` → `.github/actions/<a>/**`", which names each.
   'templates/actions/secret-scan/': ['templates/actions/<a>/'],
   'templates/actions/ui-suite/': ['templates/actions/<a>/'],
@@ -209,7 +209,7 @@ function tokensOf(id) {
   const t = [id.replace(/\/$/, '')];
   const base = id.replace(/\/$/, '').split('/').pop();
   const stem = base.replace(/\.(md|ya?ml|js|py|json|sh)$/, '');
-  if (id.includes('/commands/')) t.push('/' + stem);
+  if (id.includes('/commands/')) t.push('cmd ' + stem.replace(/-/g, ' '), '/' + stem);
   else if (id.includes('/agents/')) t.push('directives-toolkit:' + stem, ...(stem === 'supabase' ? [] : [stem]));
   else if (id.includes('/skills/')) t.push(stem);
   else if (id.startsWith('templates/actions/')) t.push('actions/' + stem);
@@ -319,7 +319,7 @@ const delivery = p =>
 const DELIVERY = {
   inh: 'inherited — raw URL, live at the next session start',
   ins: 'installed — the plugin, refreshed every session by the SessionStart hook',
-  cop: 'copied — a snapshot taken at bootstrap (or later, when a condition adds it); resync with /refresh-repo',
+  cop: 'copied — a snapshot taken at bootstrap (or later, when a condition adds it); resync with cmd refresh repo',
   cal: 'called — a project workflow calls it by `uses:` at a pinned tag; nothing is copied (#460 step 4)',
   ref: 'referenced — read on demand, nothing stored downstream',
   int: 'internal — never leaves this repo',
@@ -349,7 +349,7 @@ const labelOf = id => {
   if (custom[id]) return custom[id];
   const base = id.replace(/\/$/, '').split('/').pop();
   const stem = base.replace(/\.md$/, '');
-  if (id.includes('/commands/')) return '/' + stem;
+  if (id.includes('/commands/')) return 'cmd ' + stem.replace(/-/g, ' ');
   if (id.includes('/agents/') || id.includes('/skills/') || id.startsWith('templates/actions/')) return stem;
   return base;
 };
@@ -394,26 +394,26 @@ const FLOW = [
   ['evals/', 'doc-comp', 'val', 'tests when it fires', 'a', 'must fire'],
   // bootstrap
   ['NEW-REPO-USER-INSTRUCTIONS.md', 'install-toolkit.sh', 'seq', 'Step 0: add to the Setup script', 'a', 'Setup script'],
-  ['NEW-REPO-USER-INSTRUCTIONS.md', '/new-repo', 'seq', 'or, for a bare scaffold, run', 'a', 'Run `/new-repo` instead'],
-  ['NEW-REPO-USER-INSTRUCTIONS.md', '/kickoff', 'seq', 'then start building with', 'a', 'scaffolds the repo'],
+  ['NEW-REPO-USER-INSTRUCTIONS.md', 'cmd new repo', 'seq', 'or, for a bare scaffold, run', 'a', 'Run `cmd new repo` instead'],
+  ['NEW-REPO-USER-INSTRUCTIONS.md', 'cmd kickoff', 'seq', 'then start building with', 'a', 'scaffolds the repo'],
   ['NEW-REPO-USER-INSTRUCTIONS.md', 'MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'seq', 'after bootstrap, maintain with', 'a', 'ongoing runbook'],
   ['NEW-REPO-USER-INSTRUCTIONS.md', 'cron-email-notifications.md', 'det', 'scheduled email: details in'],
-  ['/new-repo', 'CLAUDE-template.md', 'cop', 'copies', 'a', 'Create `CLAUDE.md`'],
-  ['/new-repo', 'templates/project/', 'cop', 'copies to .main/', 'a', 'templates/project/'],
-  ['/new-repo', 'claude-settings.json', 'cop', 'copies', 'a', 'Also copy'],
-  ['/new-repo', 'session-start.sh', 'cop', 'copies and makes executable', 'a', 'so copy'],
-  ['/new-repo', 'styles/', 'cop', 'copies the design starter', 'a', 'Design starter'],
+  ['cmd new repo', 'CLAUDE-template.md', 'cop', 'copies', 'a', 'Create `CLAUDE.md`'],
+  ['cmd new repo', 'templates/project/', 'cop', 'copies to .main/', 'a', 'templates/project/'],
+  ['cmd new repo', 'claude-settings.json', 'cop', 'copies', 'a', 'Also copy'],
+  ['cmd new repo', 'session-start.sh', 'cop', 'copies and makes executable', 'a', 'so copy'],
+  ['cmd new repo', 'styles/', 'cop', 'copies the design starter', 'a', 'Design starter'],
   // The callers (Phase E of #460 step 4): the composites and the scripts they
   // run are read from this repo at the called commit, never copied.
-  ['/new-repo', 'qa.yml', 'cop', 'copies the caller', 'a', 'copy these files from'],
-  ['/new-repo', 'qa-live.yml', 'cop', 'copies the caller', 'a', 'copy these files from'],
-  ['/new-repo', 'pages-deploy.yml', 'cop', 'copies the caller (Actions-source only)', 'a', 'copy these files from'],
+  ['cmd new repo', 'qa.yml', 'cop', 'copies the caller', 'a', 'copy these files from'],
+  ['cmd new repo', 'qa-live.yml', 'cop', 'copies the caller', 'a', 'copy these files from'],
+  ['cmd new repo', 'pages-deploy.yml', 'cop', 'copies the caller (Actions-source only)', 'a', 'copy these files from'],
   // The scripts a directive names are DERIVED, never hand-listed (batch 5).
-  ['/new-repo', '/refresh-repo', 'det', 'derives the scripts to copy as', 'a', 'derivation `/refresh-repo` runs'],
-  ['/new-repo', 'browser-ladder.js', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
-  ['/new-repo', 'package.json', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
-  ['/new-repo', 'check-contrast.js', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
-  ['/new-repo', 'ui-tests/', 'cop', 'copies the kit', 'a', 'Install the Playwright kit'],
+  ['cmd new repo', 'cmd refresh repo', 'det', 'derives the scripts to copy as', 'a', 'derivation `cmd refresh repo` runs'],
+  ['cmd new repo', 'browser-ladder.js', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
+  ['cmd new repo', 'package.json', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
+  ['cmd new repo', 'check-contrast.js', 'cop', 'copies, as a directive names it', 'a', 'DERIVE the set'],
+  ['cmd new repo', 'ui-tests/', 'cop', 'copies the kit', 'a', 'Install the Playwright kit'],
   ['cicd-setup.md', 'notify-task.js', 'add', 'adds with cron-notify.yml', 'a', '-o .github/scripts/notify-task.js'],
   ['cicd-setup.md', 'cron-notify.yml', 'add', 'adds when a scheduled task needs it', 'a', '-o .github/workflows/cron-notify.yml'],
   ['CLAUDE-template.md', '.main/', 'imp', 'reads its index first'],
@@ -426,15 +426,15 @@ const FLOW = [
   ['claude-settings.json', 'session-start.sh', 'run', 'registers the SessionStart hook', 'a', '"command"'],
   ['session-start.sh', 'install-toolkit.sh', 'run', 'runs every session', 'a', 'RAW_URL'],
   ['ai-first-principles.md', 'global.md', 'exp', 'the reasoning behind'],
-  ['dev-pipeline.md', '/sdd-loop', 'exp', 'walks through'],
-  ['usage-guide.md', '/sdd-loop', 'exp', 'quickstart for'],
+  ['dev-pipeline.md', 'cmd sdd loop', 'exp', 'walks through'],
+  ['usage-guide.md', 'cmd sdd loop', 'exp', 'quickstart for'],
   // session start
-  ['global.md', '/env-chk', 'gov', 'Session Start: run'],
+  ['global.md', 'cmd env chk', 'gov', 'Session Start: run'],
   ['global.md', 'session-mechanics.md', 'det', 'details in'],
-  ['/env-chk', 'scope-chk', 'run', 'runs', 'a', 'run the `scope-chk`'],
-  ['global.md', '/diagnose', 'det', 'finds a cause with'],
-  ['global.md', '/sdd-loop', 'gov', 'builds with'],
-  ['global.md', '/commit-chk', 'gov', 'verifies with'],
+  ['cmd env chk', 'scope-chk', 'run', 'runs', 'a', 'run the `scope-chk`'],
+  ['global.md', 'cmd diagnose', 'det', 'finds a cause with'],
+  ['global.md', 'cmd sdd loop', 'gov', 'builds with'],
+  ['global.md', 'cmd commit chk', 'gov', 'verifies with'],
   ['.main/', 'hosting-mechanics.md', 'det', 'details in'],
   ['global.md', 'automations.md', 'det', 'details in'],
   ['automations.md', 'inboxes.md', 'det', 'messages between projects: details in', 'a', 'Messages between projects'],
@@ -442,13 +442,13 @@ const FLOW = [
   ['.main/', 'qa.yml', 'gov', 'requires'],
   ['global.md', 'qa-live.yml', 'gov', 'requires'],
   ['.main/', 'cron-notify.yml', 'gov', 'only with a scheduled task'],
-  ['global.md', '/learn', 'gov', 'record lessons with'],
-  ['global.md', '/handoff-session', 'gov', 'hand off with'],
-  ['global.md', '/do-repo', 'det', 'reading other repos: packaged as'],
+  ['global.md', 'cmd learn', 'gov', 'record lessons with'],
+  ['global.md', 'cmd handoff session', 'gov', 'hand off with'],
+  ['global.md', 'cmd do repo', 'det', 'reading other repos: packaged as'],
   ['git.md', 'pr-mechanics.md', 'det', 'details in'],
   ['git.md', 'qa.yml', 'gov', 'merge needs green'],
   ['git.md', 'update-pages', 'gov', 'after merge, run'],
-  ['design.md', '/design-intake', 'gov', 'establish the look with'],
+  ['design.md', 'cmd design intake', 'gov', 'establish the look with'],
   ['.main/', 'design-tooling.md', 'det', 'tool setup in'],
   ['design.md', 'styles/', 'gov', 'tokens contract'],
   ['design.md', 'check-contrast.js', 'gov', 'contrast guardrail'],
@@ -468,30 +468,30 @@ const FLOW = [
   ['test.md', 'cicd-setup.md', 'det', 'details in'],
   ['data.md', 'supabase', 'gov', 'rules for', 'b'],
   ['hooks.json', 'update-pages', 'seq', 'after a Pages edit, prompts to apply', 'a', 'apply the'],
-  ['/env-chk', '/refresh-repo', 'seq', 'on drift', 'a', 'run `/refresh-repo`'],
+  ['cmd env chk', 'cmd refresh repo', 'seq', 'on drift', 'a', 'run `cmd refresh repo`'],
   // build
-  ['/kickoff', '/new-repo', 'run', 'runs first when CLAUDE.md is absent', 'a', 'Bootstrap if needed'],
-  ['/kickoff', '/design-intake', 'seq', 'hands off to', 'a', 'Establish the look'],
-  ['/kickoff', '/sdd-loop', 'seq', 'hands off to', 'a', 'Drive the loop'],
-  ['/diagnose', '/sdd-loop', 'seq', 'hands the brief to', 'a', 'Hand off'],
-  ['/diagnose', '/learn', 'det', 'reads the lessons /learn records'],
-  ['design-tooling.md', '/design-intake', 'exp', 'tools for'],
-  ['/design-intake', '/sdd-loop', 'seq', 'hands off to', 'a', 'Next: `/sdd-loop`'],
-  ['/design-intake', 'styles/', 'pro', 'writes the project\'s tokens.css', 'a', 'Writes:'],
-  ['/sdd-loop', 'test-verifier', 'run', 'runs', 'a', 'Batch verification'],
-  ['/sdd-loop', 'ui-tester', 'run', 'runs', 'a', 'Batch verification'],
-  ['/sdd-loop', 'pr-readiness-reviewer', 'run', 'ends with', 'a', 'Batch verification'],
-  ['/sdd-loop', '/commit-chk', 'seq', 'before pushing', 'a', 'Pre-Push gate'],
+  ['cmd kickoff', 'cmd new repo', 'run', 'runs first when CLAUDE.md is absent', 'a', 'Bootstrap if needed'],
+  ['cmd kickoff', 'cmd design intake', 'seq', 'hands off to', 'a', 'Establish the look'],
+  ['cmd kickoff', 'cmd sdd loop', 'seq', 'hands off to', 'a', 'Drive the loop'],
+  ['cmd diagnose', 'cmd sdd loop', 'seq', 'hands the brief to', 'a', 'Hand off'],
+  ['cmd diagnose', 'cmd learn', 'det', 'reads the lessons cmd learn records'],
+  ['design-tooling.md', 'cmd design intake', 'exp', 'tools for'],
+  ['cmd design intake', 'cmd sdd loop', 'seq', 'hands off to', 'a', 'Next: `cmd sdd loop`'],
+  ['cmd design intake', 'styles/', 'pro', 'writes the project\'s tokens.css', 'a', 'Writes:'],
+  ['cmd sdd loop', 'test-verifier', 'run', 'runs', 'a', 'Batch verification'],
+  ['cmd sdd loop', 'ui-tester', 'run', 'runs', 'a', 'Batch verification'],
+  ['cmd sdd loop', 'pr-readiness-reviewer', 'run', 'ends with', 'a', 'Batch verification'],
+  ['cmd sdd loop', 'cmd commit chk', 'seq', 'before pushing', 'a', 'Pre-Push gate'],
   ['ui-tester', 'ui-tests/', 'run', 'drives', 'a', 'Runnable source of truth'],
   // pr & review
   // The workflows run the kit: the arrow starts at the actor (Codex audit, #393).
   ['qa.yml', 'ui-tests/', 'run', 'runs the kit in CI (tests-dir)', 'a', 'tests-dir:'],
   ['qa-live.yml', 'ui-tests/', 'run', 'runs the kit against the live site (tests-dir)', 'a', 'tests-dir:'],
   // upkeep
-  ['/refresh-repo', 'kit-defects.md', 'run', 'checks against', 'a', 'Fetch the list'],
-  ['/refresh-repo', 'scripts/', 'run', 'runs Phase 3 (applied-check + stamp)', 'a', 'scripts/refresh-stamp.sh'],
-  ['/do-repo', '/audit-repo', 'run', "runs its checklist on another repo", 'a', 'checklist'],
-  ['MAINTAIN-REPO-USER-INSTRUCTIONS.md', '/refresh-repo', 'seq', 'resync with', 'a', 'Run `/refresh-repo`'],
+  ['cmd refresh repo', 'kit-defects.md', 'run', 'checks against', 'a', 'Fetch the list'],
+  ['cmd refresh repo', 'scripts/', 'run', 'runs Phase 3 (applied-check + stamp)', 'a', 'scripts/refresh-stamp.sh'],
+  ['cmd do repo', 'cmd audit repo', 'run', "runs its checklist on another repo", 'a', 'checklist'],
+  ['MAINTAIN-REPO-USER-INSTRUCTIONS.md', 'cmd refresh repo', 'seq', 'resync with', 'a', 'Run `cmd refresh repo`'],
   ['notify-task.js', 'notify-email.js', 'run', 'sends through', 'a', 'require('],
   ['cron-email-notifications.md', 'cron-notify.yml', 'exp', 'sets up'],
   ['cron-email-notifications.md', 'notify-task.js', 'exp', 'sets up'],
@@ -499,9 +499,9 @@ const FLOW = [
   ['cron-email-notifications.md', 'package.json', 'exp', 'sets up'],
   // Phase 0 re-reads global.md always and any other directive the session has
   // already read, so all five are drawn.
-  ['/refresh-repo', 'global.md', 'ret', 'Phase 0 re-reads it', 'a', "`directives/global.md`, the project's"],
+  ['cmd refresh repo', 'global.md', 'ret', 'Phase 0 re-reads it', 'a', "`directives/global.md`, the project's"],
   ...['git.md', 'design.md', 'test.md', 'data.md'].map(d =>
-    ['/refresh-repo', d, 'ret', 'Phase 0 re-reads it when the session has read it', 'a', 'or home file this']),
+    ['cmd refresh repo', d, 'ret', 'Phase 0 re-reads it when the session has read it', 'a', 'or home file this']),
 ];
 
 /* ----------------------------------------------------- derived connections */
@@ -635,7 +635,7 @@ for (const id of stageOf.keys()) {
     derived.push([`${P}/.claude-plugin/plugin.json`, id, 'ins', 'installs', 'plugin', id]);
   }
 }
-// (c3) what /refresh-repo re-syncs: every row of its Phase 2 path table whose
+// (c3) what cmd refresh repo re-syncs: every row of its Phase 2 path table whose
 // policy is not "Never overwrite", matched against the map's templates. The
 // table is the operation, so it is read, not restated (Codex, #393). A file this
 // repo ships only to retire is not re-synced.

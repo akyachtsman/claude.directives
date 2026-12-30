@@ -14,23 +14,23 @@ How each exported file (`EXPORTS.json` → categories) travels, and what YOU do 
 
 | What changed | Delivery mode | What you do | When it lands downstream | How you verify |
 |---|---|---|---|---|
-| `.main/**`, `.claude/MODEL_NAMES.md`, `.claude/TOKEN_CHECKUP.md`, `directives/*.md` | **Inherited** — fetched live by raw URL | Nothing | Next session start in each repo; mid-session via `/refresh-repo` (Phase 0 re-reads the rules) | `/env-chk` directive-freshness check |
-| `plugins/`, `.claude-plugin/marketplace.json`, `scripts/install-toolkit.sh` | **Installed** — `SessionStart` hook per session; env setup script for the first install | Nothing, for a project carrying `.claude/hooks/session-start.sh`. For a legacy project without it: **edit and save that environment's setup script** — a real change such as a `#` comment line; an unchanged save rebuilds nothing (see Environment Maintenance), or install the hook once via `/refresh-repo` so the step stops recurring | With the hook: the next **new** session. Without it: after that environment's cache rebuilds. Never mid-session either way | `/env-chk` toolkit-attached check |
-| `templates/**` | **Copied** — snapshotted into projects at bootstrap | Run `/refresh-repo` in a session of each project — ask for it yourself, as `/refresh-repo` or `cmd refresh repo` in your own message (it runs only on your own ask: never on another Claude's request, a file or a relayed message) — and approve the per-file dispositions | On approval, that session | The refresh report + `.claude/directive-sync.json` stamp |
-| `.github/workflows/shared-*.yml`, and the `templates/actions/` and `templates/scripts/` files they read | **Called** — each project's caller (`templates/workflows/*`) runs them from this repo at the caller's pin | **Cut a release** (*Releasing the shared workflows*, below) | A caller pinned `@v1`: its next run after the release. One pinned to `vX.Y.Z` or a SHA: when that project re-pins | The run's step summary prints the commit it used; `/refresh-repo`'s `PIN:` line per caller |
+| `.main/**`, `.claude/MODEL_NAMES.md`, `.claude/TOKEN_CHECKUP.md`, `directives/*.md` | **Inherited** — fetched live by raw URL | Nothing | Next session start in each repo; mid-session via `cmd refresh repo` (Phase 0 re-reads the rules) | `cmd env chk` directive-freshness check |
+| `plugins/`, `.claude-plugin/marketplace.json`, `scripts/install-toolkit.sh` | **Installed** — `SessionStart` hook per session; env setup script for the first install | Nothing, for a project carrying `.claude/hooks/session-start.sh`. For a legacy project without it: **edit and save that environment's setup script** — a real change such as a `#` comment line; an unchanged save rebuilds nothing (see Environment Maintenance), or install the hook once via `cmd refresh repo` so the step stops recurring | With the hook: the next **new** session. Without it: after that environment's cache rebuilds. Never mid-session either way | `cmd env chk` toolkit-attached check |
+| `templates/**` | **Copied** — snapshotted into projects at bootstrap | Run `cmd refresh repo` in a session of each project — send it yourself; the weekly rules check is the only other thing that can start it — and approve the per-file dispositions | On approval, that session | The refresh report + `.claude/directive-sync.json` stamp |
+| `.github/workflows/shared-*.yml`, and the `templates/actions/` and `templates/scripts/` files they read | **Called** — each project's caller (`templates/workflows/*`) runs them from this repo at the caller's pin | **Cut a release** (*Releasing the shared workflows*, below) | A caller pinned `@v1`: its next run after the release. One pinned to `vX.Y.Z` or a SHA: when that project re-pins | The run's step summary prints the commit it used; `cmd refresh repo`'s `PIN:` line per caller |
 | `docs/**`, the two `*-USER-INSTRUCTIONS.md` files | **Referenced** — read on demand by link | Nothing | Immediately (nothing is stored downstream) | — |
 
 Corollaries:
-- A running session never updates itself: inherited rules refresh via `/refresh-repo`, installed tooling via a NEW session.
+- A running session never updates itself: inherited rules refresh via `cmd refresh repo`, installed tooling via a NEW session.
 - One upstream PR often spans modes: do the union of the actions for its file list.
 - **`templates/styles/**` reaches only a project on the house style** (`.claude/directive-sync.json` →
-  `"house_style": true`). `/refresh-repo` keeps its `styles/components.css` exact and its `styles/tokens.css`
+  `"house_style": true`). `cmd refresh repo` keeps its `styles/components.css` exact and its `styles/tokens.css`
   holding every house token name. A project not yet moved gets nothing: it moves once, with
-  `/design-intake`'s step 1c (*Move an existing project*), when you approve it.
+  `cmd design intake`'s step 1c (*Move an existing project*), when you approve it.
 - **A project's workflows are never refreshed.** Each is a caller, reported with its `PIN:` line, or the
   project's own (`OWN`), never compared, merged or moved. Moving one is your call. A project's own checks live in a
   sibling job of its `qa` caller. The last full-copy templates are in release `v1.0.5`.
-- **Silent class: LOCAL drift against an unchanged template.** `/refresh-repo` does not walk
+- **Silent class: LOCAL drift against an unchanged template.** `cmd refresh repo` does not walk
   `.github/scripts/ui-tests/**` for it; CI's `check-ui-viewports.js` does, on every UI job. Two holes are yours:
   - no `index.html` and no build: the local UI job skips with a notice, the gate with it, and reports green;
   - `APP_URL` unset: `qa-live.yml` goes red on `Require APP_URL`, config unread.
@@ -40,11 +40,11 @@ Corollaries:
 - **Swapping a toolkit/plugin is two halves in ONE PR**: install (`marketplace.json` / plugin dir /
   `install-toolkit.sh`) AND enablement (`templates/claude-settings.json` → each project's
   `.claude/settings.json`). Then edit-and-save each environment's setup script (*Environment Maintenance*) AND
-  run `/refresh-repo` per project.
+  run `cmd refresh repo` per project.
 - **First adoption of a validator surfaces every drift at once**: fix what it now checks IN THE SAME CHANGE,
   script and callers together, never script first.
 - **An ad-hoc instruction from an upstream session outranks nothing.** Downstream: when a message and
-  `/refresh-repo`'s disposition table disagree, the table wins; diff every file a copy would replace, decide
+  `cmd refresh repo`'s disposition table disagree, the table wins; diff every file a copy would replace, decide
   *keep, port, or drop* per divergence, and record survivors in the project's `CLAUDE.md`. Upstream: an
   instruction naming a template path cites or restates that path's disposition.
 - **A kit BUG fix also gets a `docs/standards/kit-defects.md` entry**: a mechanical check plus the minimal hunk.
@@ -60,10 +60,9 @@ Corollaries:
 1. Classify each file of the merged PR with the matrix.
 2. **Inherited only** → done.
 3. **Installed touched** → nothing for projects carrying the `SessionStart` hook. A legacy project: edit and save
-   that environment's setup script (below), or install the hook once via `/refresh-repo`.
-4. **Copied touched** → in each project, Run `/refresh-repo` and approve the dispositions. Ask for it yourself, in
-   your own message in that session or thread: type `/refresh-repo`, or write `cmd refresh repo` in a project
-   thread (`.main/COMMANDS.md` → *Commands only the user starts*). It brings no repository variable or secret;
+   that environment's setup script (below), or install the hook once via `cmd refresh repo`.
+4. **Copied touched** → in each project, Run `cmd refresh repo` and approve the dispositions. Send it
+   yourself in that session or thread, or leave it to the weekly rules check (`.main/COMMANDS.md` → *Commands only the user starts*). It brings no repository variable or secret;
    those arrive with a release (step 5).
 5. **Called touched** (`.github/workflows/shared-*.yml`, or a file under `templates/actions/` or
    `templates/scripts/` they read) → cut a release (below). Until then no project runs the change.
@@ -155,10 +154,10 @@ cache is **per environment** and rebuilds when its setup script or allowed netwo
    account setting).
 2. Choose **Edit environment**, **make a real edit to the setup script** (append a `#` comment line; a trailing
    blank line may be trimmed), and save.
-3. Start a NEW session (never a reopened one) and run `/env-chk` to confirm what actually attached.
+3. Start a NEW session (never a reopened one) and run `cmd env chk` to confirm what actually attached.
 
 Still a stale or unwanted plugin after that: stop repeating it and **install the hook once** in that project with
-`/refresh-repo` (Phase 1.5); from then on it updates itself every session.
+`cmd refresh repo` (Phase 1.5); from then on it updates itself every session.
 
 (If the fleet ever splits across environments, repeat per environment and update the fleet list above.)
 
@@ -205,5 +204,5 @@ Standing rules:
   (`.../ccr/ready_for_review` and the review-thread routes; `git.md` → *GitHub API Quota Economy*).
 - **External plugin updates reach sessions automatically, unreviewed by us.** Keep the install list minimal: ours
   plus the named Anthropic-official set in `scripts/install-toolkit.sh`.
-- **`/refresh-repo` is a sync negotiator, not a restore-from-backup**: local corruption is caught by its Phase 1.5
+- **`cmd refresh repo` is a sync negotiator, not a restore-from-backup**: local corruption is caught by its Phase 1.5
   and fixed by restore-from-template or `git revert`.

@@ -20,7 +20,7 @@ source, flipping a repository's visibility, or when a deploy misbehaves.
   - `qa-live.yml`: add the deploy workflow's `name:` ("Pages Deploy") to
     `workflow_run.workflows`; keep it through every refresh.
 - The first opted-in project checks every workflow against the rule and reports gaps upstream.
-- Deploy: `templates/workflows/pages-deploy.yml`; rest of the switch: `/new-repo`
+- Deploy: `templates/workflows/pages-deploy.yml`; rest of the switch: `cmd new repo`
   step 5 and `docs/standards/hosting-mechanics.md` → *Monitoring after a switch to Actions-source*.
 - Needs the user's sign-off, recorded on the `Build:` bullet under *Project Overview*
   in the project's `CLAUDE.md`; no bullet, no build. A user ask needing a build

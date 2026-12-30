@@ -22,10 +22,10 @@ Self-scheduling resumes work after CI; never schedule a wake for liveness alone
   `list_commits`, `get_commit`, `list_pull_requests`, `pull_request_read`,
   `list_issues`, `issue_read`, `get_check_run`, `get_job_logs`, `actions_get`,
   `actions_list`, each `mcp__github__<name>`, with reason "private repository"
-  for `/refresh-repo`. Going public removes them in the same change.
+  for `cmd refresh repo`. Going public removes them in the same change.
 - **`search_*` stays gated everywhere**: a search spans all of GitHub.
   Residual: https://github.com/akyachtsman/claude.directives/blob/main/docs/internal/accepted-residuals.md.
-- A project keeps every template entry (`/refresh-repo` holds its stamp while one is
+- A project keeps every template entry (`cmd refresh repo` holds its stamp while one is
   missing); leaving one out is a deviation ([REPO_RULES.md](REPO_RULES.md) section 4),
   recorded in `refresh_declined` once agreed.
 - Remote-server entries carry both spellings (`mcp__Claude_Code_Remote__*`,

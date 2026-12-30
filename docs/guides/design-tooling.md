@@ -19,11 +19,11 @@ rules a project gets its own. Browser-only.
   the markup); the official Figma codegen MCP is React/Tailwind-biased.
 
 ## The flow
-`/design-intake` (called by `/kickoff`): **adopt** the house `styles/tokens.css` +
+`cmd design intake` (called by `cmd kickoff`): **adopt** the house `styles/tokens.css` +
 `styles/components.css` (or, by owner ruling, **import** a palette into their
 values) → build a reference page → **look-gate**
-(sign off on the reference page) → `/sdd-loop` **builds the rest** against the
-contract. Re-run `/design-intake` to re-theme when the owner rules one.
+(sign off on the reference page) → `cmd sdd loop` **builds the rest** against the
+contract. Re-run `cmd design intake` to re-theme when the owner rules one.
 
 ## Accessibility guardrail
 `templates/scripts/check-contrast.js` (copied into each project's

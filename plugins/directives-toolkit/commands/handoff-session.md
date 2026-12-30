@@ -62,7 +62,7 @@ Framing rules for UNRESOLVED items:
 - **Carry the numbers**: measurements, breakpoints, IDs.
 - **A claim about an UPSTREAM file names the SHA it was verified at**, re-resolved from the upstream tip as the item is written: `global.md` → *One Session, One Repo*.
 - **A next step that is a user-only command is the USER's to ask for** (`owner-request-only: true`:
-  `/refresh-repo`, `/kickoff`; `.main/COMMANDS.md` → *Commands only the user starts*). Say it in the chat reply,
+  `cmd refresh repo`, `cmd kickoff`; `.main/COMMANDS.md` → *Commands only the user starts*). Say it in the chat reply,
   outside the block: the user sends `cmd refresh repo` in the receiving session or thread.
 
 Self-check every line against §0. Already in a rule file (`CLAUDE.md`, `.main/`, a directive), the README, a

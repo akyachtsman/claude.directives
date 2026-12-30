@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# refresh-delta.sh — /refresh-repo Phase 2: list the upstream delta since the
+# refresh-delta.sh — cmd refresh repo Phase 2: list the upstream delta since the
 # stamp over git transport, and leave the verdict for Phase 3 in marker files
 # (every Bash call is a fresh shell). Run from the project root:
 #   bash "${CLAUDE_PLUGIN_ROOT}/scripts/refresh-delta.sh"

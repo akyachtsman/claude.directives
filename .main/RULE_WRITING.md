@@ -63,7 +63,7 @@ out the same way:
 
 | File | Holds |
 | --- | --- |
-| `CLAUDE.md` | The entry only: read the shared [GLOBAL_INDEX.md](GLOBAL_INDEX.md), then the project's own `.main/GLOBAL_INDEX.md`; plus the directive URL list and its fallback, which `/env-chk` reads. Nothing else. |
+| `CLAUDE.md` | The entry only: read the shared [GLOBAL_INDEX.md](GLOBAL_INDEX.md), then the project's own `.main/GLOBAL_INDEX.md`; plus the directive URL list and its fallback, which `cmd env chk` reads. Nothing else. |
 | `.main/GLOBAL_INDEX.md` | The project index: the files every session reads, a "Read before the work" table routing each kind of work to one file, and the project's "Exceptions" ([REPO_RULES.md](REPO_RULES.md) section 8). |
 | `.main/PROJECT.md` | A code project, always read: scope, stack, live URL, required commands, accepted security residuals. |
 | `.main/RULINGS.md` | Always read, when the project has rulings: the user's standing rulings, the rule alone. |

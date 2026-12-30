@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# house-style-inventory.sh — /design-intake → Move an existing project (#470):
+# house-style-inventory.sh — cmd design intake → Move an existing project (#470):
 # what stands between THIS project's stylesheets and the house style. Run from
 # the project root, before step 1 (to learn what to rename) and after it (to
 # prove nothing is left):
@@ -108,5 +108,5 @@ if [ "$n" -eq 0 ]; then
   echo "SUMMARY: no collision -- $nfiles own stylesheet(s) share no class name with the house components.css at $pin"
   exit 0
 fi
-echo "SUMMARY: $n collision(s) in $nfiles own stylesheet(s) -- rename each to legacy-<name> in the project's CSS, HTML and JS (/design-intake -> Move an existing project)"
+echo "SUMMARY: $n collision(s) in $nfiles own stylesheet(s) -- rename each to legacy-<name> in the project's CSS, HTML and JS (cmd design intake -> Move an existing project)"
 exit 1

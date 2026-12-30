@@ -16,7 +16,7 @@ and re-run the negatives whenever a description is widened. It costs real tokens
 
 ## Toolkit changes
 
-**Authoring authority (owner ruling, 2026-09-24).** `plugin-dev` (Anthropic) is the spec for plugin structure (commands,
+**Authoring authority.** `plugin-dev` (Anthropic) is the spec for plugin structure (commands,
 agents, hooks, MCP, settings, frontmatter; `hook-development` for hook events and matchers). Read it before
 hand-writing either. `hookify` is deliberately not installed (`EXPORTS.json` → `considered`).
 

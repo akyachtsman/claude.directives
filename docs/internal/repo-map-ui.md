@@ -3,7 +3,7 @@
 Internal. Read before changing `docs/site/logical-map.html`, `docs/site/logical-map.js`,
 `.github/scripts/build-logical-map.js`, or `.github/scripts/check-repo-map-ui.js`.
 
-## What the map is (owner ruling, 2026-10-05)
+## What the map is
 
 A **lifecycle flow**: *Publish → Bootstrap → Session start → Build → PR & review → Merge & deploy → Upkeep*, with the
 vendors as a last column. Every exported file sits in exactly one stage, where it first acts. The arrows are the
@@ -18,7 +18,7 @@ A connection is drawn only if the files say so.
   text, no line number) and shown in the side panel, cut around the name past 180 characters.
 - Code is preferred to comments. A **negated** mention before the name in the same clause never counts.
 - Declare the evidence on the side that performs the connection.
-- **Every ACTIVE connection must carry a quote** (owner ruling, 2026-10-05): publishes, copies, adds when needed,
+- **Every ACTIVE connection must carry a quote**: publishes, copies, adds when needed,
   installs, hands off, runs, fills in, checks, retires, re-syncs. A SPECIFIC phrase from the instruction that makes it
   happen, on the name's line or in the same paragraph. Reword that instruction and the build fails. Passive kinds
   (governs, details in, imports, explains) need only the mention.

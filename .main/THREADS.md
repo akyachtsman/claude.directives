@@ -45,11 +45,9 @@ How a thread is started, titled, kept waiting and closed, in every project.
 
 ## 4. A thread held up by anything else
 
-A thread whose work waits on something that is not the user (another thread, a tool, a connector
-or a device that is down, a long run) sends the coordinator what waits, on what, since when and
-what would free it, and says the same in its own thread: at once when the wait is expected to pass
-10 minutes, otherwise as soon as it has. The coordinator posts it in the project chat without
-`QUESTION` when nothing is asked of the user.
+- The thread tells the coordinator, and says in its own thread, what waits, on what, since when and what
+  would free it: at once when the wait is expected to pass 10 minutes, otherwise as soon as it has.
+- The coordinator posts it in the project chat, without `QUESTION` when nothing is asked of the user.
 
 ## 5. Closing a thread
 
@@ -63,5 +61,3 @@ what would free it, and says the same in its own thread: at once when the wait i
   thread open longer.
 - **Record before closing.** A thread whose work changed its project's status, blockers or next
   step records it in the project's state file before it resolves.
-- A thread that waits on a date stays open until the waited-for step is done
-  ([GLOBAL_INDEX.md](GLOBAL_INDEX.md)).

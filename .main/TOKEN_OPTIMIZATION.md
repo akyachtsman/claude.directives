@@ -91,8 +91,8 @@ The thread title carries the category id ([THREADS.md](THREADS.md)), never the l
 
 - A level-1 thread that fails the same step twice stops retrying (the third attempt is the level-2
   thread's) and does not push the step onto the user. It asks its coordinator for a continuation
-  thread on level 2, with a brief that carries what was done, what failed, what was tried and the files and ids needed. The old thread
-  stops after the brief.
+  thread on level 2, with a brief: what was done, what failed, what was tried, the files and ids needed.
+  Then it stops.
 - A level-2 thread that fails twice reports what was tried to its coordinator. Level 3 needs the
   user's word, except for a tool that worked and has stopped working.
 - A coordinator watches for this without being asked.

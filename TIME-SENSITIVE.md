@@ -25,7 +25,7 @@ A topic found missing is added by the pass that finds it.
 
 ## When to re-check
 - **Every `cmd audit repo` run** walks the list (`CLAUDE.md` → *Session Start*, step
-  5): it runs every check that is not ⏳, and reports the age of the ⏳ rows.
+  3): it runs every check that is not ⏳, and reports the age of the ⏳ rows.
 - **At once, for the rows it touches**, when Anthropic ships a model or a Claude
   Code release touching agents, plugins, skills, hooks, settings or cloud
   sessions; when GitHub changes Actions, Pages, the API, rulesets or webhooks;

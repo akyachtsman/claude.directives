@@ -40,7 +40,7 @@ words, icons, buttons, colours, messages, phones, accessibility).
 - **A table wider than the screen scrolls inside its own box** with a visible scroll bar;
   the page never scrolls sideways.
 - The header row stays visible on vertical scroll.
-- A missing number shows `–`, never `0`.
+- A missing number shows `—`, never `0`.
 - An editable grid (spreadsheet-style table) saves as you type (section 12).
 
 ## 7. Archive and restore: the one pattern

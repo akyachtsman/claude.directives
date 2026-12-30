@@ -14,7 +14,8 @@
      §3   House.icon(name)            one Lucide line-icon set; <span data-icon="archive"> too
      §4   the aria-disabled guard     cancels click, Enter and Space on [aria-disabled="true"]
                                       and says why (its title) in an inline message
-          House.busy(button, 'Saving…') -> restore()
+          House.busy(button, 'Saving…') -> restore(); the handler's first step,
+                                      before anything it waits for
      §5   House.menu(button)          the ⋮ menu: .menu-btn[aria-controls] -> .menu-pop
      §6   House.compare(a, b, dir)    the one comparator, blanks last both ways
           House.sortable(table)       .th-sort headers, aria-sort, " ▲" / " ▼"
@@ -162,19 +163,29 @@
   }
 
   // §4 While working: natively disabled, showing its busy label ("Saving…").
-  // Returns the function that puts the button back as it was.
+  // An icon-only button has no room for the label: it shows "…" and carries the
+  // label in aria-label and title. Returns the function that puts the button
+  // back as it was.
   function busy(button, label) {
     const kids = [...button.childNodes];
     const was = button.disabled;
+    const iconOnly = !button.textContent.trim();
+    const names = iconOnly ? ['aria-label', 'title'].map(n => [n, button.getAttribute(n)]) : [];
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
-    button.textContent = label;
+    button.textContent = iconOnly ? '…' : label;
+    for (const [n] of names) button.setAttribute(n, label);
     return () => {
       button.replaceChildren(...kids);
+      for (const [n, v] of names) { if (v === null) button.removeAttribute(n); else button.setAttribute(n, v); }
       button.disabled = was;
       button.removeAttribute('aria-busy');
     };
   }
+
+  // §4 Every press answers at once: iPhone Safari draws :active, the pressed
+  // look in components.css, only on a page that listens for touchstart.
+  document.addEventListener('touchstart', () => {}, { passive: true });
 
   /* ── §4 The aria-disabled guard ─────────────────────────────────────────────
      A button that will become pressable stays focusable with

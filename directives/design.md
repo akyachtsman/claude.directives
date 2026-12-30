@@ -142,8 +142,21 @@ Permanently archive confirmation.
   and forms.
 - Size: → *Cross-platform & responsive*. Full-width only on a
   phone-width sign-in form.
-- **While working:** natively `disabled`, showing its busy label until the answer
-  arrives; on error, enabled again with its label.
+- **Every press answers at once:** within 100 ms, before any request or work starts, on
+  everything pressable (button, icon button, link, card, row, tab, menu item, switch),
+  by touch, mouse and keyboard. The screen never stands still after a press.
+  - **Pressed look:** it sinks in while held. The house draws it; a control outside the
+    house set gets the same.
+  - **The act finishes at once:** its result is the answer.
+  - **The act waits** (a request, a file, a long calculation): *While working*, set as the
+    handler's first step, before anything it waits for. Work that freezes the page starts
+    only after the busy look is painted.
+  - **It opens a page or view:** that view, or its "Loading…" (section 17), shows at once.
+  - **A switch** moves at once, and moves back with an error if the change fails.
+- **While working:** natively `disabled` and still pressed in, showing its busy label until
+  the answer arrives (`House.busy`); an icon-only button shows "…" and carries the busy label
+  in its `aria-label` and `title`. On error, enabled again with its label, and the error
+  beside it (section 18).
 - A button this person can never press is not shown. One that will become pressable stays
   focusable with `aria-disabled="true"` and says why in its `title` and, when pressed, in an
   inline message. `aria-disabled` alone stops nothing: the shared script cancels its
@@ -170,7 +183,7 @@ the product, each from its own token pair in `tokens.css`:
 ## 17. Loading and busy
 - **Loading a list or page:** "Loading…" (or a grey placeholder shape) where the content
   will appear, never a blank area.
-- **A button's act:** section 4, *While working*.
+- **A press:** section 4, *Every press answers at once* and *While working*.
 - **A full-screen spinner** only for acts that must not be interrupted (signing in,
   reading a long document). Uploads use the upload box's own progress.
 - A wait over about 10 s says what it is doing ("Reading the invoice…").

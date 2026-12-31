@@ -219,11 +219,13 @@ the product, each from its own token pair in `tokens.css`:
 ## 20. A screen left open
 A screen showing data another person or device can change updates itself, with no refresh and no
 press: about a second after the save, a minute at most.
-What a scheduled job writes counts as a save; live outside data (prices, news, weather) keeps its own pace.
-- **One shared way per app,** in its shared code; no screen has a timer or listener of its own.
+What a scheduled job writes counts as a save; live outside data (prices, news, weather) keeps its
+own pace.
+- **One piece of update code per app,** as small as it can be, used by all its screens and windows; none
+  has update code, a timer or a listener of its own. Each app has its own piece, never another app's.
   The app listens for changes its database pushes, and one check a minute catches a lost one. A
   database that cannot push: the check alone.
-- **Each screen names the data it shows** to that shared way, data a database function reads for
+- **Each screen names the data it shows** to that piece, data a database function reads for
   it included. A change that adds a screen, or data to one, updates the names in the same PR.
 - **The signal names which data changed,** never a value or a person. The screen reads the data
   itself, with the rights of the person signed in.

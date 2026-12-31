@@ -217,6 +217,7 @@ the product, each from its own token pair in `tokens.css`:
 ## 20. A screen left open
 A screen showing data another person or device can change updates itself, with no refresh and no
 press: about a second after the save, a minute at most.
+What a scheduled job writes counts as a save; live outside data (prices, news, weather) keeps its own pace.
 - **One shared way per app,** in its shared code; no screen has a timer or listener of its own.
   The app listens for changes its database pushes, and one check a minute catches a lost one. A
   database that cannot push: the check alone.
@@ -231,7 +232,8 @@ press: about a second after the save, a minute at most.
   beside a control (section 18). "Loading…" never replaces what is shown.
 - **The person's own request goes first:** an update never delays, restarts or overwrites it.
 - **A failed read changes nothing on the screen** and is tried again until it succeeds. An answer
-  from the device's offline copy is a failed read.
+  from the device's offline copy is a failed read. An answer that the person's access has ended is
+  not: what they may no longer see leaves the screen at once, a form or a question open or not.
 - **A change that lands during a read** is read again after it.
 - **An update only reads;** it never saves.
 - **Every act finds its row by its id,** Undo included, never by its place in the list.

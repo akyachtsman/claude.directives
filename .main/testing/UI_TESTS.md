@@ -93,8 +93,8 @@ runnable source: the `NAV:`/`CTRL:` tests in `templates/ui-tests/tests/app.spec.
 - **Every press answers at once** (`design.md` section 4) — per control whose act waits, in the
   project's own scenario: hold its request open, press, assert the busy look **while the request
   is still held**; press again, assert no second request; release, assert the result. Repeat with
-  the request failing, and with no answer until the time limit: the control is enabled again and
-  the message shows beside it.
+  the request failing: the control is enabled again and the error shows beside it. Once per app,
+  on one control: no answer until the time limit, the same outcome.
 
 Any new client-side navigation or back affordance **requires a back-flow test** (back
 returns to the page you came from, via a nav stack, not the last page visited).

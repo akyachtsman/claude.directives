@@ -135,6 +135,7 @@ const page = await open({ width: 1280, height: 800 });
   await page.evaluate(() => {
     const d = document.createElement('div');
     d.id = 'press';
+    d.style.cssText = 'display: flex; flex-wrap: wrap; gap: 8px';   // the 8px between targets, so an edge is the button's own
     d.innerHTML = '<button type="button" class="btn" id="p-btn">Press</button>'
       + '<button type="button" class="btn" id="p-off" disabled>Off</button>'
       + '<button type="button" class="link-action" id="p-link">Clear filters</button>'
@@ -155,7 +156,7 @@ const page = await open({ width: 1280, height: 800 });
   const off = await held('#p-off');
   check(off.before === off.down, 'a disabled button shows no pressed look', JSON.stringify(off));
 
-  // The button shrinks under the pointer: a press on its outer pixel still counts.
+  // The look never moves the press area: a press on the outer pixel still counts.
   const r = await page.locator('#p-btn').boundingBox();
   const edges = [[r.x + 0.5, r.y + r.height / 2], [r.x + r.width - 0.5, r.y + r.height / 2],
     [r.x + r.width / 2, r.y + 0.5], [r.x + r.width / 2, r.y + r.height - 0.5]];
@@ -163,10 +164,41 @@ const page = await open({ width: 1280, height: 800 });
   const presses = await page.evaluate(() => window.pressed);
   check(presses === edges.length, 'a press on a button\'s outer edge still clicks it', `${presses} of ${edges.length}`);
 
+  // A control may cover its whole card with its own ::after. A pressed look that
+  // moves, scales or filters the control becomes that ::after's frame, so the
+  // cover shrinks to the control mid-press and the click is lost (RSO, 2026-12-30).
+  await page.evaluate(() => {
+    const st = document.createElement('style');
+    st.id = 'cover-css';
+    st.textContent = '.p-cover::after { content: ""; position: absolute; inset: 0; }';
+    document.head.append(st);
+    const kinds = { 'btn p-cover': '', 'link-action p-cover': '', 'row-open p-cover': '', 'card-open': '', 'p-cover': 'tab' };
+    window.covered = [];
+    for (const [cls, role] of Object.entries(kinds)) {
+      const c = document.createElement('div');
+      c.className = 'card p-covered' + (role ? ' segmented' : '');
+      c.style.minHeight = '160px';
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = cls; b.textContent = 'Open';
+      if (role) b.setAttribute('role', role);
+      b.addEventListener('click', () => window.covered.push(cls + role));
+      c.append(b);
+      document.getElementById('press').append(c);
+    }
+  });
+  const cards = page.locator('.p-covered'), n = await cards.count();
+  for (let i = 0; i < n; i++) {
+    await cards.nth(i).scrollIntoViewIfNeeded();
+    const c = await cards.nth(i).boundingBox();
+    await page.mouse.click(c.x + c.width - 20, c.y + c.height - 20);
+  }
+  const covered = await page.evaluate(() => { document.getElementById('cover-css').remove(); return window.covered; });
+  check(covered.length === n, 'a press on a control\'s stretched cover still clicks it', `${covered.length} of ${n}: ${covered.join(', ')}`);
+
   const icon = await page.evaluate(() => {
     const b = document.getElementById('p-icon');
     const read = () => ({ text: b.textContent.trim(), label: b.getAttribute('aria-label'), title: b.getAttribute('title'),
-      svg: !!b.querySelector('svg'), w: b.offsetWidth, sunk: getComputedStyle(b).transform !== 'none', opacity: getComputedStyle(b).opacity });
+      svg: !!b.querySelector('svg'), w: b.offsetWidth, sunk: getComputedStyle(b).boxShadow.includes('inset'), opacity: getComputedStyle(b).opacity });
     const was = read(), done = House.busy(b, 'Archiving…'), during = read();
     done();
     return { was, during, after: read() };

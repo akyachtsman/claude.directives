@@ -123,16 +123,16 @@ a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 /* Every press answers at once (§4): a button sinks in while held, and stays in
    while its act runs (aria-busy, set by House.busy), so its busy label reads at
    full strength. The inner shadow stays in the padding, clear of the label.
-   Never transitioned: a fade would delay the answer. */
+   Never transitioned: a fade would delay the answer. A shadow only, never
+   transform, translate, scale or filter: those shrink the press area, and make
+   the control the frame of its own ::after, so a control covering its whole
+   card loses the press. */
 .btn:active:not(:disabled, [aria-disabled="true"]), .btn[aria-busy="true"],
 .segmented [role="tab"]:active:not(:disabled, [aria-disabled="true"]) {
-  transform: scale(.97); box-shadow: inset 0 2px 6px var(--color-backdrop);
+  box-shadow: inset 0 2px 6px var(--color-backdrop);
 }
-/* The sunk button still takes the press at its old edge: without this, a press
-   on the outer pixel is released outside the button and the click is lost. */
-.btn:active::after, .segmented [role="tab"]:active::after { content: ""; position: absolute; inset: calc(-1.6% - 2px); }
 .btn[aria-busy="true"] { opacity: 1; cursor: progress; }
-/* Everything else pressable takes the inner shadow alone, so text never shifts. */
+/* Everything else pressable takes the same inner shadow. */
 .link-action:active, .th-sort:active, .row-open:active, .card-open:active::after,
 button.card:active:not(:disabled, [aria-disabled="true"]), a.card:active,
 .menu-item:active:not(:disabled, [aria-disabled="true"]),

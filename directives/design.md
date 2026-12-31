@@ -146,7 +146,8 @@ Permanently archive confirmation.
   everything pressable (button, icon button, link, card, row, tab, menu item, switch),
   by touch, mouse and keyboard. The screen never stands still after a press.
   - **Pressed look:** it sinks in while held. The house draws it; a control outside the
-    house set gets the same.
+    house set gets the same, drawn with an inner shadow, never `transform`, `translate`,
+    `scale` or `filter` (they move the press area, and the press is lost).
   - **The act finishes at once:** its result is the answer.
   - **The act waits** (a request, a file, a long calculation): *While working*, set as the
     handler's first step, before anything it waits for. Work that freezes the page starts

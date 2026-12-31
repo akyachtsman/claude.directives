@@ -214,6 +214,31 @@ the product, each from its own token pair in `tokens.css`:
 - Undo and redo sit inside the screen they act on, never in the app's top bar.
 - Archive is undone by **Restore** from **Archived (N)** (section 7), not by undo.
 
+## 20. A screen left open
+A screen showing data another person or device can change updates itself, with no refresh and no
+press: about a second after the save, a minute at most.
+- **One shared way per app,** in its shared code; no screen has a timer or listener of its own.
+  The app listens for changes its database pushes, and one check a minute catches a lost one. A
+  database that cannot push: the check alone.
+- **Each screen names the data it shows** to that shared way, data a database function reads for
+  it included. A change that adds a screen, or data to one, updates the names in the same PR.
+- **The signal names which data changed,** never a value or a person. The screen reads the data
+  itself, with the rights of the person signed in.
+- **Never under the person's hands:** the update waits while a press is held or working, a form or
+  a question is open, or something typed or marked is not saved; then it comes at once. One of
+  these begins during the read: drop the answer and read again after.
+- **Nothing jumps:** what is chosen, open, scrolled to or in focus stays, and so does a message
+  beside a control (section 18). "Loading…" never replaces what is shown.
+- **The person's own request goes first:** an update never delays, restarts or overwrites it.
+- **A failed read changes nothing on the screen** and is tried again until it succeeds. An answer
+  from the device's offline copy is a failed read.
+- **A change that lands during a read** is read again after it.
+- **An update only reads;** it never saves.
+- **Every act finds its row by its id,** Undo included, never by its place in the list.
+
+Two people saving the same thing: `.main/SAME_MOMENT_CONFLICTS.md`. The test:
+`.main/testing/UI_TESTS.md` → *Required UI scenario patterns*.
+
 ## Script loading
 An inline `<script>` binding listeners goes at the end of `<body>`, or wraps its bindings
 in `DOMContentLoaded` (with a `document.readyState` fast-path).

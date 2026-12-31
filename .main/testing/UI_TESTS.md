@@ -95,6 +95,12 @@ runnable source: the `NAV:`/`CTRL:` tests in `templates/ui-tests/tests/app.spec.
   is still held**; press again, assert no second request; release, assert the result. Repeat with
   the request failing: the control is enabled again and the error shows beside it. Once per app,
   on one control: no answer until the time limit, the same outcome.
+- **A screen left open updates itself** (`design.md` section 20) — per screen showing data another
+  person or device can change, in the project's own scenario: two sessions, as two people where the
+  app has them; one only watches, the other saves; assert the watcher shows the change with no
+  press or reload. Once per app, on one screen, the same with: a failed read, a slow read
+  overtaken by the watcher's own request, the watcher typing, a lost signal, the connection off
+  and back on, two tabs of one browser.
 
 Any new client-side navigation or back affordance **requires a back-flow test** (back
 returns to the page you came from, via a nav stack, not the last page visited).

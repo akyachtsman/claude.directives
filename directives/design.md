@@ -163,6 +163,8 @@ Permanently archive confirmation.
   finishes at once has none. At the limit the button is enabled again, and the message beside
   it says no answer came and, where repeating the act could do it twice, to check first
   whether it was done. An answer that arrives later still updates the screen.
+  Pressing again after the act did go through says it is done, never that it already exists
+  or that somebody else changed it.
 - A button this person can never press is not shown. One that will become pressable stays
   focusable with `aria-disabled="true"` and says why in its `title` and, when pressed, in an
   inline message. `aria-disabled` alone stops nothing: the shared script cancels its
